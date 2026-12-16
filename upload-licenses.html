@@ -188,34 +188,173 @@
     html.krp-dark-theme .etable tr.f td{background:#1d1418}
     html.krp-dark-theme .etable tbody tr:hover td{background:#132a3a}
     html.krp-dark-theme #entBody{border-color:#284257}
-    /* ===== DARK THEME - baaki chhoti cheezein (light reh gayi thi) ===== */
+    /* ================= NAYA DESIGN (Automation Adda) ================= */
+    body{display:flex;min-height:100vh;background:#eef2f8;margin:0}
+    .sidebar{width:238px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:3px;padding:16px 12px;background:linear-gradient(180deg,#0f2142,#0a1526);color:#c6d2e8}
+    .sb-brand{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 14px;margin-bottom:8px;border-bottom:1px solid #1d2f52}
+    .sb-brand svg{width:48px;height:48px}
+    .sb-brand b{font-size:17px;color:#fff;text-align:center;line-height:1.15;font-weight:800}
+    .sb-nav{display:flex;flex-direction:column;gap:3px}
+    .nav-i{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;color:#b7c5de;font-weight:600;font-size:14px;padding:11px 13px;border-radius:11px;cursor:pointer;font-family:inherit}
+    .nav-i:hover{background:#18294c;color:#fff}
+    .nav-i.on{background:linear-gradient(90deg,#16a34a,#0f8a44);color:#fff;box-shadow:0 4px 14px #16a34a44}
+    .nav-i .ni{width:20px;text-align:center;font-size:15px}
+    .sb-promo{margin-top:14px;background:linear-gradient(160deg,#16294a,#0c1a30);border:1px solid #26406b;border-radius:16px;padding:15px;text-align:center}
+    .sb-promo .rok{font-size:30px;line-height:1}
+    .sb-promo b{display:block;color:#fff;margin:7px 0 1px;font-size:15px}
+    .sb-promo small{color:#9fb0cc;font-size:12px}
+    .sb-promo .btn{margin-top:11px;width:100%;background:#16a34a;color:#fff}
+    .sb-copy{font-size:11px;color:#6f84a6;text-align:center;padding:14px 4px 4px;line-height:1.5}
+    .mainwrap{flex:1;min-width:0;display:flex;flex-direction:column}
+    .mainwrap .wrap{width:min(1180px,calc(100% - 32px));margin:18px auto 8px;flex:1}
+
+    /* header */
+    #ulApp .top{flex-direction:column;align-items:stretch;gap:14px;background:linear-gradient(135deg,#15305a,#0e1f3c);border-radius:18px;padding:18px 22px}
+    .top-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    .top-titles h1{font-size:24px;margin:0;color:#fff}
+    .top-sub{margin:5px 0 0;color:#acbfe0!important;font-size:13px;-webkit-text-fill-color:#acbfe0}
+    .admin-chip{display:flex;align-items:center;gap:10px;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:40px;padding:6px 8px 6px 12px}
+    .admin-chip .ava{width:34px;height:34px;border-radius:50%;background:#ffffff26;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .admin-chip .who b{color:#fff;font-size:13px;font-weight:700}
+    .admin-chip .theme-btn{min-width:38px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:#ffffff26;color:#fff;border-radius:9px}
+    #ulApp .top-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    #ulApp .top-actions .btn{padding:10px 15px;border-radius:10px}
+    #ulApp .top-actions .btn.light{background:#ffffff;color:#15305a;border:0}
+    #ulApp .top-actions .upd{margin-left:auto;font-size:11px;color:#aebfe0;white-space:nowrap}
+
+    /* colored stat tiles */
+    #ulApp .stats{grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 12px}
+    #ulApp .stat{display:flex;align-items:center;gap:13px;border:0!important;border-radius:16px;padding:16px 18px;box-shadow:0 8px 20px #0b1b3914}
+    #ulApp .stat .s-ic{width:48px;height:48px;flex:none;border-radius:13px;background:#ffffff33;display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff}
+    #ulApp .stat small{color:#ffffffd9;font-size:13px}
+    #ulApp .stat strong{display:block;margin-top:2px;font-size:27px;color:#fff}
+    #ulApp .stat.s-blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+    #ulApp .stat.s-green{background:linear-gradient(135deg,#22c55e,#15a048)}
+    #ulApp .stat.s-orange{background:linear-gradient(135deg,#fbaf3a,#f3831a)}
+    #ulApp .stat.s-purple{background:linear-gradient(135deg,#9b6cf3,#7c3aed)}
+
+    /* overview */
+    .overview{background:#fff;border:1px solid #e4eaf3;border-radius:16px;padding:15px 20px;margin:0 0 14px;box-shadow:0 6px 18px #0b1b390d}
+    .overview h3{margin:0 0 6px;font-size:15px;color:#15305a;display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef2f8;padding-bottom:10px}
+    .ov-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-top:8px}
+    .ov{display:flex;align-items:center;gap:12px;padding:6px 2px}
+    .ov-ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+    .ov-ic.green{background:#dcfce7;color:#16a34a}.ov-ic.orange{background:#fef3c7;color:#d97706}
+    .ov small{color:#6a7891;font-size:12px}
+    .ov strong{display:block;font-size:21px;margin-top:1px}
+    .ov.recv strong{color:#16a34a}.ov.due strong{color:#d97706}
+
+    /* tabs row as pill bar */
+    #ulApp .tabs{background:#fff;border:1px solid #e4eaf3;border-radius:14px;padding:6px;gap:4px;box-shadow:0 6px 18px #0b1b390d}
+    #ulApp .tab{background:transparent;border:0;color:#5a6b86;border-radius:9px;padding:9px 13px}
+    #ulApp .tab:hover{background:#f1f5fb;color:#15305a}
+    #ulApp .tab.active{background:#16a34a;color:#fff;border:0}
+    #ulApp .tab.cfg{border:0}
+
+    /* panels + cards */
+    #ulApp .panel{border-radius:16px;border-color:#e4eaf3;box-shadow:0 6px 18px #0b1b390d}
+    #ulApp .card{position:relative;padding:14px 14px 14px 66px;border-radius:14px;border-color:#e7edf6;box-shadow:0 2px 8px #0b1b3910}
+    #ulApp .card::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#e8eefc center/22px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 4-6 8-6s8 2 8 6z'/></svg>")}
+    #ulApp .card:hover{border-color:#cfe0f5;box-shadow:0 6px 16px #2563eb1f}
+    #ulApp .idrow{position:relative;padding-left:66px;border-radius:14px;border-color:#e7edf6}
+    #ulApp .idrow::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#e8eefc center/22px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 4-6 8-6s8 2 8 6z'/></svg>")}
+    #ulApp .purpose{color:#2047b0}
+
+    /* pills + buttons */
+    #ulApp .pill{padding:5px 11px;border-radius:30px;font-size:11px}
+    #ulApp .pill.active{background:#dcfce7;color:#128a43}
+    #ulApp .btn{border-radius:9px}
+    #ulApp .btn.green{background:#16a34a}
+    #ulApp .btn.inv{background:#2563eb;color:#fff}
+    #ulApp .btn.soft{background:#eaf0fb;color:#2358c9}
+    #ulApp .btn.red{background:#ef4444}
+    #ulApp .btn.del{background:#fff;color:#dc2626;border:1px solid #f3c4c2}
+    #ulApp .btn.sm{padding:7px 11px;font-size:11.5px}
+    #ulApp .card .actions .btn,#ulApp .idrow .btn{border-radius:8px}
+
+    /* products gradient section headers (box2 ke heading) */
+    #ulApp #productsPanel .box2 h3,#ulApp #productsForm h3{background:linear-gradient(90deg,#16a34a,#0f8a44);color:#fff;margin:-12px -12px 12px;padding:12px 14px;border-radius:12px 12px 0 0;font-size:15px}
+    #ulApp .prod-row{border-radius:12px;border-color:#e7edf6}
+
+    /* footer */
+    .appfoot{background:#0e1f3c;color:#a9bbda;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .appfoot .f-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800}
+    .appfoot .f-mid{font-size:13px}
+    .appfoot .f-help{color:#4ade80;text-decoration:none;font-weight:700}
+
+    /* dark theme additions */
+    html.krp-dark-theme body{background:#091721}
+    html.krp-dark-theme .overview{background:#10232e;border-color:#294652}
+    html.krp-dark-theme .overview h3{color:#f1f5f9;border-color:#21384a}
+    html.krp-dark-theme .ov small{color:#91a5b2}
+    html.krp-dark-theme .ov-ic.green{background:#0d3b28;color:#6ee7b7}
+    html.krp-dark-theme .ov-ic.orange{background:#4a3a10;color:#fcd34d}
+    html.krp-dark-theme #ulApp .tabs{background:#10232e;border-color:#294652}
+    html.krp-dark-theme #ulApp .tab{color:#b9cbe0}
+    html.krp-dark-theme #ulApp .tab:hover{background:#17303f;color:#fff}
+    html.krp-dark-theme #ulApp .card::before,html.krp-dark-theme #ulApp .idrow::before{background-color:#12283b}
+    html.krp-dark-theme #ulApp .top-actions .btn.light{background:#1c2f45;color:#e2ecff}
+    html.krp-dark-theme .appfoot{background:#0b1a26}
+
+    /* small dark gaps (pehle light reh gaye the) */
     html.krp-dark-theme .yrchip .sw{background:#174a2f;color:#9ff0c2}
     html.krp-dark-theme .yrchip.off .sw{background:#26323c;color:#9fb0bd}
     html.krp-dark-theme .prodoff{background:#3d1513;color:#fecaca}
     html.krp-dark-theme .yrchip button{color:#9fb3c4}
-    html.krp-dark-theme .yrchip button.x:hover{background:#4c1714;color:#fca5a5}
     html.krp-dark-theme .stor small{color:#9fb3c4}
     html.krp-dark-theme .message{background:#0f2231;border:1px solid #284257;color:#e5edf5}
-    html.krp-dark-theme .btn.light{background:#1c2f45;color:#e2ecff;border:1px solid #33506e}
     html.krp-dark-theme .free{background:#22324f;color:#a9c3ff}
-    html.krp-dark-theme .btn.soft{background:#1d3a50;color:#d6ecff;border:1px solid #35607a}
-    html.krp-dark-theme .filters input::placeholder,html.krp-dark-theme .field input::placeholder,html.krp-dark-theme .field textarea::placeholder{color:#6f8597}
-    html.krp-dark-theme .qr .amt{color:#f1f5f9}
-    html.krp-dark-theme table td{color:#d8e2e8}
-    html.krp-dark-theme table th{background:#0d1e28;color:#91a5b2}
+
+    /* responsive */
+    @media(max-width:1100px){#ulApp .stats{grid-template-columns:repeat(2,1fr)!important}}
+    @media(max-width:900px){.sidebar{display:none}body{display:block}.mainwrap .wrap{width:min(1180px,calc(100% - 20px))}}
+    @media(max-width:620px){#ulApp .stats{grid-template-columns:1fr!important}.ov-grid{grid-template-columns:1fr}.top-head{flex-direction:column}.admin-chip{align-self:flex-start}}
 </style>
 </head>
 <body>
+<aside class="sidebar" id="sideNav">
+  <div class="sb-brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v12c0 11 8 19 18 23 10-4 18-12 18-23V10z" fill="#16a34a"/><path d="M24 6 9 12v10c0 9 6.6 15.8 15 19.3C32.4 37.8 39 31 39 22V12z" fill="#15935f"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Automation<br>Adda</b>
+  </div>
+  <nav class="sb-nav">
+    <button class="nav-i" type="button" onclick="location.href='index.html'"><span class="ni">&#127968;</span> Dashboard</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'all')"><span class="ni">&#128100;</span> Users</button>
+    <button class="nav-i on" type="button" onclick="sideGo(this,'pending')"><span class="ni">&#127915;</span> Licenses</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'entries')"><span class="ni">&#129534;</span> Entries</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'products')"><span class="ni">&#128230;</span> Products</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'payment')"><span class="ni">&#128179;</span> Payment Settings</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'alerts')"><span class="ni">&#128276;</span> Alerts</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'storage')"><span class="ni">&#128451;</span> Storage</button>
+    <button class="nav-i" type="button" onclick="location.href='profile.html'"><span class="ni">&#9881;</span> Settings</button>
+    <button class="nav-i" type="button" onclick="location.href='login.html'"><span class="ni">&#8617;</span> Logout</button>
+  </nav>
+  <div class="sb-promo">
+    <div class="rok">&#128640;</div>
+    <b>Grow Your Business</b>
+    <small>with Automation Adda</small>
+    <button class="btn" type="button" onclick="location.href='index.html'">Contact Support</button>
+  </div>
+  <div class="sb-copy">&copy; 2026 Automation Adda<br>All Rights Reserved.</div>
+</aside>
+<div class="mainwrap">
 <main class="wrap" id="ulApp">
   <div class="board" id="board">
   <header class="top">
-    <div><h1>Admin · Upload Licenses</h1><p id="adminIdentity">Admin verification...</p></div>
+    <div class="top-head">
+      <div class="top-titles"><h1>Admin — Upload Licenses</h1><p class="top-sub" id="topSub">Manage users, licenses and payments</p></div>
+      <div class="admin-chip">
+        <span class="ava">&#128100;</span>
+        <span class="who"><b id="adminIdentity">Admin verification...</b></span>
+        <button class="btn light theme-btn" type="button" onclick="toggleKrpTheme()" aria-label="Toggle theme" title="Light / Dark"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
     <div class="top-actions">
-      <button class="btn light" type="button" onclick="toggleKrpTheme()" aria-label="Toggle theme" title="Light / Dark" style="min-width:38px;display:inline-flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       <button class="btn green" type="button" id="newLicenseBtn">+ Activate ID</button>
-      <button class="btn light" type="button" id="refreshBtn" title="Naya data laayein">↻ Refresh</button><span class="upd" id="lastUpd"></span>
+      <button class="btn light" type="button" id="refreshBtn" title="Naya data laayein">↻ Refresh</button>
       <button class="btn light" type="button" onclick="location.href='admin.html'">Access Control</button>
-      <button class="btn light" type="button" onclick="location.href='index.html'">← Dashboard</button>
+      <button class="btn light" type="button" onclick="location.href='index.html'">Dashboard</button>
+      <span class="upd" id="lastUpd"></span>
     </div>
   </header>
 
@@ -230,12 +369,17 @@
   </div>
 
   <section class="stats" id="statsBar">
-    <div class="stat"><small>Pending IDs</small><strong id="sPending">0</strong></div>
-    <div class="stat"><small>Active IDs</small><strong id="sActive">0</strong></div>
-    <div class="stat"><small>Users (Login ID)</small><strong id="sUsers">0</strong></div>
-    <div class="stat"><small>Successful Entries</small><strong id="sEntries">0</strong></div>
-    <div class="stat money"><small>Payment Received</small><strong id="sReceived">₹0</strong></div>
-    <div class="stat due"><small>Pending Amount</small><strong id="sDue">₹0</strong></div>
+    <div class="stat s-blue"><span class="s-ic">&#128101;</span><div class="s-tx"><small>Pending IDs</small><strong id="sPending">0</strong></div></div>
+    <div class="stat s-green"><span class="s-ic">&#10004;</span><div class="s-tx"><small>Active IDs</small><strong id="sActive">0</strong></div></div>
+    <div class="stat s-orange"><span class="s-ic">&#128100;</span><div class="s-tx"><small>Users (Login ID)</small><strong id="sUsers">0</strong></div></div>
+    <div class="stat s-purple"><span class="s-ic">&#8377;</span><div class="s-tx"><small>Successful Entries</small><strong id="sEntries">0</strong></div></div>
+  </section>
+  <section class="overview">
+    <h3><span class="ov-h">&#128101;</span> Payment &amp; Activity Overview</h3>
+    <div class="ov-grid">
+      <div class="ov recv"><span class="ov-ic green">&#128179;</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
+      <div class="ov due"><span class="ov-ic orange">&#9993;</span><div><small>Pending Amount</small><strong id="sDue">₹0</strong></div></div>
+    </div>
   </section>
   </div>
 
@@ -329,6 +473,12 @@
     </div>
   </section>
 </main>
+<footer class="appfoot">
+  <div class="f-brand"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path d="M24 3 6 10v12c0 11 8 19 18 23 10-4 18-12 18-23V10z" fill="#16a34a"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Automation Adda</div>
+  <div class="f-mid">Digital Products &middot; KCC Services &middot; Excel Tools</div>
+  <a class="f-help" href="https://wa.me/919521867142" target="_blank" rel="noopener">&#128172; Need Help? Contact Us</a>
+</footer>
+</div><!--/mainwrap-->
 
 <div id="licModal" class="modal"><form id="licForm" class="box">
   <h2 id="licTitle">Activate ID</h2>
@@ -408,6 +558,16 @@
 </div></div>
 <datalist id="yearList"></datalist>
 
+<script>
+/* sidebar -> page tabs (module ke functions global nahi hote, is liye tab button ko click karte hain) */
+function sideGo(el,tab){
+  document.querySelectorAll('#sideNav .nav-i').forEach(function(x){x.classList.remove('on')});
+  el.classList.add('on');
+  var b=document.querySelector('.tab[data-tab="'+tab+'"]');
+  if(b){b.click();}
+  if(window.innerWidth<=900){window.scrollTo(0,0);}
+}
+</script>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 import QRCode from 'https://esm.sh/qrcode@1.5.4';
