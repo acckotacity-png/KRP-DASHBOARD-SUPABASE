@@ -216,6 +216,7 @@
     .admin-chip{display:flex;align-items:center;gap:10px;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:40px;padding:6px 8px 6px 12px}
     .admin-chip .ava{width:34px;height:34px;border-radius:50%;background:#ffffff26;display:flex;align-items:center;justify-content:center;font-size:17px}
     .admin-chip .who b{color:#fff;font-size:13px;font-weight:700}
+    .admin-chip .eml{color:#ffffffcc;font-size:12px}
     .admin-chip .theme-btn{min-width:38px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:#ffffff26;color:#fff;border-radius:9px}
     #ulApp .top-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
     #ulApp .top-actions .btn{padding:10px 15px;border-radius:10px}
@@ -346,10 +347,12 @@
     @media(max-width:560px){#ulApp .stats{grid-template-columns:repeat(2,1fr)!important}}
     @media(max-width:900px){.sidebar{display:none}body{display:flex;flex-direction:column}.mainwrap .wrap{width:min(1180px,calc(100% - 20px))}}
     @media(max-width:620px){.ov-grid{grid-template-columns:1fr}.top-head{flex-direction:column}.admin-chip{align-self:flex-start}
-      #ulApp .top-actions{flex-wrap:nowrap;overflow-x:auto;gap:7px;scrollbar-width:none}
-      #ulApp .top-actions::-webkit-scrollbar{display:none}
-      #ulApp .top-actions .btn{padding:8px 11px;font-size:12.5px;flex:0 0 auto;white-space:nowrap}
-      #ulApp .top-actions .upd{margin-left:8px;flex:0 0 auto}}
+      .admin-chip .eml{display:none}
+      #ulApp .top-actions{flex-wrap:nowrap;gap:6px;width:100%}
+      #ulApp .top-actions .btn{flex:1 1 0;min-width:0;padding:8px 5px;font-size:11px;white-space:nowrap;justify-content:center;gap:4px}
+      #ulApp .top-actions .upd{display:none}
+      #ulApp .tabs{flex-wrap:wrap;gap:6px}
+      #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
 </head>
@@ -387,7 +390,7 @@
       <div class="top-titles"><h1>Admin — Upload Licenses</h1><p class="top-sub" id="topSub">Manage users, licenses and payments</p></div>
       <div class="admin-chip">
         <span class="ava">&#128100;</span>
-        <span class="who"><b id="adminIdentity">Admin verification...</b></span>
+        <span class="who"><b id="adminIdentity">Admin</b><span class="eml" id="adminEmail"></span></span>
         <button class="btn light theme-btn" type="button" onclick="toggleKrpTheme()" aria-label="Toggle theme" title="Light / Dark"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
       </div>
     </div>
@@ -653,7 +656,8 @@ async function boot(){
   if(error){const {data:r}=await client.auth.refreshSession();if(r?.session)({data:me,error}=await client.from('app_users').select('*').eq('user_id',session.user.id).maybeSingle())}
   if(error){msg('Session verify नहीं हुई। Page refresh करें।');return}
   if(!me?.active||me.role!=='admin'||me.access_status==='blocked'){location.replace('index.html');return}
-  $('adminIdentity').textContent=`${me.full_name||'Admin'} · ${me.email}`;
+  $('adminIdentity').textContent=me.full_name||'Admin';
+  {const _e=$('adminEmail');if(_e)_e.textContent=me.email?(' · '+me.email):'';}
   const years=[];const y0=new Date().getFullYear()+1;for(let y=y0;y>=y0-6;y--)years.push(`${y-1}-${y}`);
   $('yearList').innerHTML=years.map(y=>`<option value="${y}">`).join('');
   await load();
