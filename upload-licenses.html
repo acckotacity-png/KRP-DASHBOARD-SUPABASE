@@ -356,9 +356,9 @@
     <b>Automation<br>Adda</b>
   </div>
   <nav class="sb-nav">
-    <button class="nav-i" type="button" onclick="location.href='index.html'"><span class="ni">&#127968;</span> Dashboard</button>
+    <button class="nav-i on" type="button" onclick="sideGo(this,'dash')"><span class="ni">&#127968;</span> Dashboard</button>
     <button class="nav-i" type="button" onclick="sideGo(this,'all')"><span class="ni">&#128100;</span> Users</button>
-    <button class="nav-i on" type="button" onclick="sideGo(this,'pending')"><span class="ni">&#127915;</span> Licenses</button>
+    <button class="nav-i" type="button" onclick="sideGo(this,'pending')"><span class="ni">&#127915;</span> Licenses</button>
     <button class="nav-i" type="button" onclick="sideGo(this,'entries')"><span class="ni">&#129534;</span> Entries</button>
     <button class="nav-i" type="button" onclick="sideGo(this,'products')"><span class="ni">&#128230;</span> Products</button>
     <button class="nav-i" type="button" onclick="sideGo(this,'payment')"><span class="ni">&#128179;</span> Payment Settings</button>
@@ -397,7 +397,8 @@
   </header>
 
   <div class="tabs">
-    <button class="btn tab active" data-tab="pending">Payment Pending</button>
+    <button class="btn tab active" data-tab="dash">📊 Dashboard</button>
+    <button class="btn tab" data-tab="pending">Payment Pending</button>
     <button class="btn tab" data-tab="all">All Users</button>
     <button class="btn tab" data-tab="entries">Entries (ID-wise)</button>
     <button class="btn tab" data-tab="alerts">⚠ Alerts<span class="badge hidden" id="alertBadge">0</span></button>
@@ -412,7 +413,7 @@
     <div class="stat s-orange"><div class="s-hd"><div><small>Users (Login ID)</small><strong id="sUsers">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="s-sub"><span class="dot"></span>Registered accounts</div></div>
     <div class="stat s-purple"><div class="s-hd"><div><small>Successful Entries</small><strong id="sEntries">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span></div><div class="s-sub"><span class="dot"></span>Across all years</div></div>
   </section>
-  <section class="overview">
+  <section class="overview" id="ovPanel">
     <h3><span class="ov-h">&#128101;</span> Payment &amp; Activity Overview</h3>
     <div class="ov-grid">
       <div class="ov recv"><span class="ov-ic green">&#128179;</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
@@ -613,7 +614,7 @@ import * as XLSX from 'https://esm.sh/xlsx@0.18.5';
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,AUTH_OPTIONS} from './supabase-config.js';
 
 const client=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,storage:localStorage,autoRefreshToken:true}});
-const state={tab:'pending',summary:[],entries:[],settings:{},products:[],alerts:[]};let alertPopupShown=false;
+const state={tab:'dash',summary:[],entries:[],settings:{},products:[],alerts:[]};let alertPopupShown=false;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v?new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v)):'—';
@@ -705,10 +706,13 @@ function render(){
   $('sEntries').textContent=s.reduce((a,r)=>a+Number(r.success_entries||0),0).toLocaleString('en-IN');
   $('sReceived').textContent=money(totals().received);$('sDue').textContent=money(totals().due);
   const page=PAGES[state.tab];
-  $('exportBtn').classList.toggle('hidden',!!page);
-  $('listPanel').classList.toggle('hidden',!!page);
+  const isDash=state.tab==='dash';
+  $('statsBar').classList.toggle('hidden',!isDash);
+  $('ovPanel').classList.toggle('hidden',!isDash);
+  $('exportBtn').classList.toggle('hidden',!!page||isDash);
+  $('listPanel').classList.toggle('hidden',!!page||isDash);
   Object.entries(PAGES).forEach(([t,id])=>$(id).classList.toggle('hidden',state.tab!==t));
-  $('statsBar').classList.toggle('hidden',!!page);
+  if(isDash)return;
   if(page){if(state.tab==='payment')renderPreview();if(state.tab==='storage')loadStorage();return}
   $('ackToggle').classList.toggle('hidden',state.tab!=='alerts');
   if(state.tab==='alerts'){
