@@ -226,12 +226,15 @@
     #ulApp .stats{grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 12px}
     #ulApp .stat{display:flex;align-items:center;gap:11px;border:0!important;border-radius:14px;padding:13px 15px;box-shadow:0 6px 16px #0b1b390f}
     #ulApp .stat .s-ic{width:34px;height:34px;flex:none;border-radius:10px;background:#ffffff2b;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff}
-    #ulApp .stat small{color:#ffffff;font-size:12px;font-weight:600;letter-spacing:.2px;opacity:.95}
-    #ulApp .stat strong{display:block;margin-top:1px;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#fff}
-    #ulApp .stat.s-blue{background:linear-gradient(135deg,#4d86ef,#2a63d8)}
-    #ulApp .stat.s-green{background:linear-gradient(135deg,#27ac5f,#149049)}
-    #ulApp .stat.s-orange{background:linear-gradient(135deg,#f3972f,#e5760f)}
-    #ulApp .stat.s-purple{background:linear-gradient(135deg,#8f61e8,#7430d6)}
+    #ulApp .stat small{color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+    #ulApp .stat strong{display:block;margin-top:1px;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+    #ulApp .stat .s-ic{box-shadow:none}
+    #ulApp .stat.s-blue{background:linear-gradient(135deg,#4d86ef,#2a5fd0)}
+    #ulApp .stat.s-green{background:linear-gradient(135deg,#23a456,#0f7a3c)}
+    #ulApp .stat.s-orange{background:linear-gradient(135deg,#ec8a24,#cf6405)}
+    #ulApp .stat.s-purple{background:linear-gradient(135deg,#8a5ce6,#6a28cc)}
+    /* dark theme: colored tiles ka text hamesha pure white (dark overrides ko beat karne ke liye) */
+    html.krp-dark-theme #ulApp .stat small,html.krp-dark-theme #ulApp .stat strong{color:#fff}
 
     /* overview */
     .overview{background:#fff;border:1px solid #e4eaf3;border-radius:16px;padding:15px 20px;margin:0 0 14px;box-shadow:0 6px 18px #0b1b390d}
