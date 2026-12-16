@@ -344,7 +344,7 @@
 
     /* responsive */
     @media(max-width:560px){#ulApp .stats{grid-template-columns:repeat(2,1fr)!important}}
-    @media(max-width:900px){.sidebar{display:none}body{display:block}.mainwrap .wrap{width:min(1180px,calc(100% - 20px))}}
+    @media(max-width:900px){.sidebar{display:none}body{display:flex;flex-direction:column}.mainwrap .wrap{width:min(1180px,calc(100% - 20px))}}
     @media(max-width:620px){.ov-grid{grid-template-columns:1fr}.top-head{flex-direction:column}.admin-chip{align-self:flex-start}
       #ulApp .top-actions{flex-wrap:nowrap;overflow-x:auto;gap:7px;scrollbar-width:none}
       #ulApp .top-actions::-webkit-scrollbar{display:none}
