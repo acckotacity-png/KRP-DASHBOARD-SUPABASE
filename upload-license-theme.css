@@ -96,3 +96,7 @@ html:not(.krp-dark-theme) #ulApp .page,html:not(.krp-dark-theme) #ulApp .panel.p
 html:not(.krp-dark-theme) .mobile-dock{background:#fff!important;border-color:#dce3ed!important}html:not(.krp-dark-theme) .mobile-dock button,html:not(.krp-dark-theme) .mobile-dock button span{color:#536987!important}
 @media(min-width:901px){html:not(.krp-dark-theme) .mobile-dock{display:none!important}html:not(.krp-dark-theme) #ulApp .tabs{display:none!important}html:not(.krp-dark-theme) body{padding-bottom:0!important}}
 @media(max-width:900px){html:not(.krp-dark-theme) body{display:block!important}html:not(.krp-dark-theme) .sidebar{display:none!important}html:not(.krp-dark-theme) .mainwrap .wrap,#ulApp.wrap{width:calc(100% - 20px)!important}html:not(.krp-dark-theme) #ulApp .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:12px!important}html:not(.krp-dark-theme) .stat{min-height:105px!important;padding:14px!important}.stat strong,#ulApp .stat strong{font-size:24px!important}}
+
+/* Mobile footer is intentionally removed for the License page. */
+.mobile-dock{display:none!important}@media(max-width:900px){body{padding-bottom:0!important}.mainwrap{padding-bottom:0!important}}
+
