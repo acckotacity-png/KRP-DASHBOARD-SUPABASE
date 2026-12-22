@@ -100,3 +100,8 @@ html:not(.krp-dark-theme) .mobile-dock{background:#fff!important;border-color:#d
 /* Mobile footer is intentionally removed for the License page. */
 .mobile-dock{display:none!important}@media(max-width:900px){body{padding-bottom:0!important}.mainwrap{padding-bottom:0!important}}
 
+
+/* Remove only the Automation Adda / Need Help footer. Keep mobile navigation available. */
+.sb-promo,.sb-copy,.appfoot{display:none!important}
+@media(max-width:900px){.mobile-dock{display:flex!important}body{padding-bottom:70px!important}.mainwrap{padding-bottom:0!important}}
+@media(max-width:900px){html:not(.krp-dark-theme),html:not(.krp-dark-theme) body,html:not(.krp-dark-theme) .mainwrap,html:not(.krp-dark-theme) #ulApp,html:not(.krp-dark-theme) #ulApp .board{background:#fff!important}}

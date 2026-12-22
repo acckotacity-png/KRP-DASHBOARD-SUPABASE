@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261223-7">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261223-8">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -375,13 +375,6 @@
     <button class="nav-i" type="button" onclick="location.href='profile.html'"><span class="ni">&#9881;</span> Settings</button>
     <button class="nav-i" type="button" onclick="location.href='login.html'"><span class="ni">&#8617;</span> Logout</button>
   </nav>
-  <div class="sb-promo">
-    <div class="rok">&#128640;</div>
-    <b>Grow Your Business</b>
-    <small>with Automation Adda</small>
-    <button class="btn" type="button" onclick="location.href='index.html'">Contact Support</button>
-  </div>
-  <div class="sb-copy">&copy; 2026 Automation Adda<br>All Rights Reserved.</div>
 </aside>
 <div class="mainwrap">
 <main class="wrap" id="ulApp">
@@ -521,11 +514,6 @@
     </div>
   </section>
 </main>
-<footer class="appfoot">
-  <div class="f-brand"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path d="M24 3 6 10v12c0 11 8 19 18 23 10-4 18-12 18-23V10z" fill="#16a34a"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Automation Adda</div>
-  <div class="f-mid">Digital Products &middot; KCC Services &middot; Excel Tools</div>
-  <a class="f-help" href="https://wa.me/919521867142" target="_blank" rel="noopener">&#128172; Need Help? Contact Us</a>
-</footer>
 </div><!--/mainwrap-->
 
 <div id="licModal" class="modal"><form id="licForm" class="box">
@@ -1240,6 +1228,8 @@ boot();
 </script>
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="more"><span>☰</span>More</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script></body></html>
+
+
 
 
 
