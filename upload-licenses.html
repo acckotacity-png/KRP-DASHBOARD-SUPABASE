@@ -355,6 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
+<link rel="stylesheet" href="upload-license-theme.css?v=20261223-1">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -436,6 +437,7 @@
         <input id="search" placeholder="Mobile / Login ID खोजें">
         <select id="fProduct"><option value="">All Products</option></select>
         <select id="fYear"><option value="">All Years</option></select>
+        <select id="fStatus" aria-label="User status filter"><option value="">All Status</option><option value="active">Active Users</option><option value="inactive">Deactivated Users</option><option value="pending">Payment Pending</option></select>
         <label class="ackrow hidden" id="ackToggle"><input type="checkbox" id="showAcked"> Purane (dekhe hue) bhi</label>
         <button class="btn green" type="button" id="exportBtn">⬇ Excel</button>
       </div>
@@ -700,10 +702,9 @@ async function loadInner(silent=false){
 }
 
 function filtered(rows,isEntry=false){
-  const q=$('search').value.trim().toLowerCase(),p=$('fProduct').value,y=$('fYear').value;
-  return rows.filter(r=>(!q||String(r.mobile).includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y));
+  const q=$('search').value.trim().toLowerCase(),p=$('fProduct').value,y=$('fYear').value,st=$('fStatus').value;
+  return rows.filter(r=>(!q||String(r.mobile).includes(q)||String(r.customer_name||'').toLowerCase().includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y)&&(!st||isEntry||String(r.license_status||'').toLowerCase()===st));
 }
-
 const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel'};
 function render(){
   fitSoon();
@@ -723,6 +724,7 @@ function render(){
   if(isDash)return;
   if(page){if(state.tab==='payment')renderPreview();if(state.tab==='storage')loadStorage();return}
   $('ackToggle').classList.toggle('hidden',state.tab!=='alerts');
+  $('fStatus').classList.toggle('hidden',state.tab!=='all');
   if(state.tab==='alerts'){
     $('listTitle').textContent='Suspicious Activity (last 30 days)';
     const rows=filtered(state.alerts.filter(a=>$('showAcked').checked||!a.acked));
@@ -1214,7 +1216,7 @@ $('newLicenseBtn').onclick=()=>openLicense();
 $('refreshBtn').onclick=async()=>{await load(true);msg('Data refresh ho gaya')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-['search','fProduct','fYear'].forEach(id=>$(id).addEventListener('input',render));
+['search','fProduct','fYear','fStatus'].forEach(id=>$(id).addEventListener('input',render));
 function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;render()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
 $('showAcked').addEventListener('change',render);
@@ -1236,4 +1238,9 @@ window.addEventListener('resize',fitSoon);
 new MutationObserver(fitSoon).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 boot();
 </script>
-</body></html>
+<nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="more"><span>☰</span>More</button></nav>
+<script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script></body></html>
+
+
+
+
