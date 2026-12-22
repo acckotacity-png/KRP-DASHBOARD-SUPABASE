@@ -25,3 +25,19 @@ html body #ulApp .etable th,html body #ulApp table th{background:#111216!importa
 html body #ulApp .etable td,html body #ulApp table td{color:#eef1f6!important;border-color:#2d2f37!important}
 html body #ulApp .etable tr.f td{background:#24161a!important}html body #ulApp .etable tbody tr:hover td{background:#202128!important}
 html body #ulApp .message{background:#17181c!important;border:1px solid #343640!important;color:#f4f6fb!important}
+
+/* High-contrast repair: legacy light rules cannot override License dark UI. */
+html body #ulApp .stat,html body #ulApp .overview,html body #ulApp .toolbar,html body #ulApp .card,html body #ulApp .idrow,html body #ulApp .alert{background:#17181c!important;color:#f5f7fb!important;border-color:#2d3038!important}
+html body #ulApp .card *,html body #ulApp .idrow *,html body #ulApp .alert *{border-color:inherit}
+html body #ulApp .card strong,html body #ulApp .card b,html body #ulApp .idrow strong,html body #ulApp .idrow b,html body #ulApp .stat strong,html body #ulApp .overview strong{color:#f7f9ff!important;text-shadow:none!important}
+html body #ulApp .stat small,html body #ulApp .stat .s-sub,html body #ulApp .overview h3,html body #ulApp .overview small,html body #ulApp .card .muted,html body #ulApp .idrow .muted,html body #ulApp .idrow small,html body #ulApp .toolbar strong,html body #ulApp #listTitle{color:#c1c9d8!important;opacity:1!important}
+html body #ulApp .stat.s-blue strong,html body #ulApp .stat.s-green strong,html body #ulApp .stat.s-orange strong,html body #ulApp .stat.s-purple strong{color:#fff!important}
+html body #ulApp .card .purpose,html body #ulApp .idrow .purpose,html body #ulApp .idrow>div:first-child strong,html body #ulApp .idrow>div:nth-child(2) strong{color:#63a0ff!important}
+html body #ulApp .ok,html body #ulApp .idrow .ok,html body #ulApp .sbig .ok{color:#21e2a1!important}html body #ulApp .bad,html body #ulApp .idrow .bad,html body #ulApp .sbig .bad{color:#ff5c79!important}
+html body #ulApp .card{box-shadow:none!important}html body #ulApp .card .muted{color:#aeb7c6!important}html body #ulApp .card .locktag{background:#103b2e!important;color:#8cf0c6!important}
+html body #ulApp .filters input,html body #ulApp .filters select,html body #ulApp .field input,html body #ulApp .field select,html body #ulApp .field textarea{background:#0d0f14!important;color:#f7f9ff!important;border-color:#47505f!important;color-scheme:dark!important}
+html body #ulApp .filters select option,html body #ulApp .field select option{background:#17181c!important;color:#f7f9ff!important}
+html body #ulApp .pill.active{background:#0d4a39!important;color:#61f2bc!important}html body #ulApp .pill.pending{background:#4b3410!important;color:#ffd066!important}html body #ulApp .pill.inactive{background:#4a1b29!important;color:#ffa6b7!important}html body #ulApp .pill.free{background:#202a47!important;color:#aac8ff!important}
+html body #ulApp .card .btn,html body #ulApp .actions .btn{color:#fff!important;opacity:1!important;filter:none!important}html body #ulApp .card .btn.green{color:#06150f!important}
+html body #ulApp .idrow{background:#14161b!important}html body #ulApp .idrow:hover{background:#1c1f27!important;border-color:#3d8cff!important}
+html body #ulApp .list.pending-list .card{background:#17181c!important}
