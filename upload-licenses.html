@@ -1063,7 +1063,12 @@ td{padding:11px 10px;border-bottom:1px solid #e6ebf2}th:last-child,td:last-child
   .pay{flex-direction:column;align-items:flex-start;gap:10px}.pay img{width:170px;height:170px}
   .sign{font-size:12px}
 }
-</style></head><body>
+</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="krp-shell.css?v=1">
+  <script src="krp-shell.js?v=1" defer></script>
+</head><body>
 <div class="page">
   <div class="row head"><div class="biz">${esc(st.biz_name||st.payee_name||'')}</div>
     <div class="title"><h1>INVOICE</h1><div>Invoice #: ${esc(lic.invoice_no)}</div><div>Date: ${esc(lic.invoice_date||'')}</div>

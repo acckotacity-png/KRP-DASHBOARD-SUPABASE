@@ -1,0 +1,265 @@
+/* ============================================================
+   KRP Shell - dark zinc + emerald theme, sidebar + bottom nav
+   Sirf dikhawat badalta hai. Koi JS/logic nahi chhuta.
+   ============================================================ */
+
+:root{
+  --ks-bg:#fafafa; --ks-surface:#ffffff; --ks-surface2:#f4f4f5;
+  --ks-border:#e4e4e7; --ks-text:#18181b; --ks-muted:#71717a;
+  --ks-accent:#10b981; --ks-accent-dark:#059669; --ks-accent-soft:rgba(16,185,129,.12);
+  --ks-danger:#f43f5e; --ks-warn:#f59e0b; --ks-info:#3b82f6; --ks-violet:#8b5cf6;
+  --ks-r-sm:.5rem; --ks-r:.75rem; --ks-r-lg:1rem; --ks-r-xl:1.25rem;
+  --ks-sidebar:240px; --ks-topbar:64px;
+  --ks-shadow:0 1px 2px rgba(0,0,0,.04);
+  --ks-font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+html.krp-dark-theme{
+  --ks-bg:#09090b; --ks-surface:#18181b; --ks-surface2:#27272a;
+  --ks-border:#27272a; --ks-text:#fafafa; --ks-muted:#a1a1aa;
+  --ks-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+/* user ke apne rang (theme editor) - agar set hon to wahi jeetein */
+html.krp-custom-theme{
+  --ks-bg:var(--krp-user-bg,var(--ks-bg));
+  --ks-surface:var(--krp-user-surface,var(--ks-surface));
+  --ks-text:var(--krp-user-text,var(--ks-text));
+  --ks-accent:var(--krp-user-accent,var(--ks-accent));
+  --ks-border:var(--krp-user-border,var(--ks-border));
+}
+
+body.ks-on{
+  margin:0; background:var(--ks-bg); color:var(--ks-text);
+  font-family:var(--ks-font); -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+body.ks-on ::selection{background:rgba(16,185,129,.3)}
+body.ks-on ::-webkit-scrollbar{width:6px;height:6px}
+body.ks-on ::-webkit-scrollbar-track{background:transparent}
+body.ks-on ::-webkit-scrollbar-thumb{background:rgba(113,113,122,.35);border-radius:9999px}
+body.ks-on ::-webkit-scrollbar-thumb:hover{background:rgba(113,113,122,.55)}
+
+/* ---------------- Sidebar ---------------- */
+.ks-side{
+  position:fixed; inset:0 auto 0 0; width:var(--ks-sidebar); z-index:30;
+  display:none; flex-direction:column;
+  background:var(--ks-surface); border-right:1px solid var(--ks-border);
+  transition:width .2s ease;
+}
+.ks-brand{
+  height:var(--ks-topbar); flex:0 0 auto; display:flex; align-items:center;
+  justify-content:space-between; gap:10px; padding:0 14px;
+  border-bottom:1px solid var(--ks-border);
+}
+.ks-brand-left{display:flex;align-items:center;gap:10px;overflow:hidden}
+.ks-logo{
+  width:36px;height:36px;border-radius:var(--ks-r);flex:0 0 auto;
+  background:var(--ks-accent-soft); border:1px solid rgba(16,185,129,.3);
+  color:var(--ks-accent); display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.ks-brand-txt{min-width:0}
+.ks-brand-txt b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-brand-txt span{display:block;font-size:11px;color:var(--ks-muted)}
+.ks-collapse{
+  border:0;background:transparent;color:var(--ks-muted);cursor:pointer;
+  padding:6px;border-radius:var(--ks-r-sm);line-height:0;
+}
+.ks-collapse:hover{background:var(--ks-surface2);color:var(--ks-text)}
+
+.ks-nav{flex:1 1 auto;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.ks-nav a,.ks-nav button{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border:0;border-radius:var(--ks-r);background:transparent;
+  color:var(--ks-muted);font:600 13px/1.2 var(--ks-font);cursor:pointer;
+  text-decoration:none;text-align:left;transition:background .15s,color .15s;
+}
+.ks-nav a:hover,.ks-nav button:hover{background:var(--ks-surface2);color:var(--ks-text)}
+.ks-nav .ks-cur{background:var(--ks-accent);color:#fff;box-shadow:0 1px 3px rgba(16,185,129,.3)}
+.ks-nav .ks-cur:hover{background:var(--ks-accent-dark);color:#fff}
+.ks-nav i{width:16px;text-align:center;flex:0 0 auto;font-size:14px}
+.ks-nav .ks-lbl{display:flex;align-items:center;gap:12px;min-width:0}
+.ks-nav .ks-lbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.ks-side-foot{flex:0 0 auto;padding:12px;border-top:1px solid var(--ks-border)}
+.ks-user{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--ks-r);background:var(--ks-surface2)}
+.ks-ava{width:32px;height:32px;border-radius:50%;flex:0 0 auto;background:var(--ks-accent-soft);
+  color:var(--ks-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.ks-user-txt{min-width:0;flex:1}
+.ks-user-txt b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-user-txt span{display:block;font-size:11px;color:var(--ks-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------------- Topbar ---------------- */
+.ks-main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.ks-top{
+  position:sticky;top:0;z-index:20;height:var(--ks-topbar);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 16px; background:color-mix(in srgb,var(--ks-bg) 90%,transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--ks-border);
+}
+.ks-top-l{display:flex;align-items:center;gap:12px;min-width:0}
+.ks-top-logo{width:32px;height:32px;border-radius:var(--ks-r-sm);background:var(--ks-accent-soft);
+  border:1px solid rgba(16,185,129,.3);color:var(--ks-accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ks-ttl{min-width:0}
+.ks-ttl h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-ttl p{margin:0;font-size:11px;color:var(--ks-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-top-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ks-ico{
+  border:1px solid var(--ks-border);background:var(--ks-surface);color:var(--ks-text);
+  width:38px;height:38px;border-radius:var(--ks-r);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .15s;
+}
+.ks-ico:hover{background:var(--ks-surface2)}
+
+.ks-body{flex:1 1 auto;padding:16px;padding-bottom:96px;max-width:1280px;width:100%;margin:0 auto}
+
+/* ---------------- Mobile bottom nav ---------------- */
+.ks-bot{
+  position:fixed;inset:auto 0 0 0;z-index:30;
+  background:color-mix(in srgb,var(--ks-surface) 95%,transparent);
+  backdrop-filter:blur(10px); border-top:1px solid var(--ks-border);
+  padding:0 6px calc(env(safe-area-inset-bottom));
+}
+.ks-bot-in{display:grid;grid-template-columns:repeat(5,1fr);height:62px;align-items:center}
+.ks-bot a,.ks-bot button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  height:100%;border:0;background:transparent;cursor:pointer;text-decoration:none;
+  font:600 10px/1.1 var(--ks-font);color:var(--ks-muted);padding:0 2px;
+}
+.ks-bot .ks-pip{padding:4px 12px;border-radius:9999px;line-height:0}
+.ks-bot .ks-cur{color:var(--ks-accent)}
+.ks-bot .ks-cur .ks-pip{background:var(--ks-accent-soft)}
+.ks-bot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------------- Drawer (More) ---------------- */
+.ks-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:40;display:none}
+.ks-backdrop.open{display:block}
+.ks-drawer{
+  position:fixed;inset:0 0 0 auto;width:288px;max-width:85vw;z-index:50;
+  background:var(--ks-surface);border-left:1px solid var(--ks-border);
+  transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;
+}
+.ks-drawer.open{transform:translateX(0)}
+.ks-drawer-head{height:var(--ks-topbar);display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;border-bottom:1px solid var(--ks-border);font-weight:700;font-size:14px}
+
+/* ---------------- Responsive ---------------- */
+@media(min-width:1024px){
+  .ks-side{display:flex}
+  .ks-main{padding-left:var(--ks-sidebar)}
+  .ks-bot{display:none}
+  .ks-top-logo{display:none}
+  .ks-body{padding:24px;padding-bottom:32px}
+}
+body.ks-collapsed .ks-side{width:76px}
+body.ks-collapsed .ks-main{padding-left:76px}
+body.ks-collapsed .ks-brand-txt,
+body.ks-collapsed .ks-nav .ks-lbl span,
+body.ks-collapsed .ks-nav .ks-badge,
+body.ks-collapsed .ks-user-txt{display:none}
+body.ks-collapsed .ks-nav a,body.ks-collapsed .ks-nav button{justify-content:center}
+body.ks-collapsed .ks-user{justify-content:center}
+
+/* ============================================================
+   Purane page ke elements ko naya roop - naam wahi, look naya
+   ============================================================ */
+body.ks-on .wrap{width:100%;margin:0}
+body.ks-on .top{display:none}           /* purana navy bar - ab topbar hai */
+/* index.html ka apna header + tabs - ab sidebar unka kaam karta hai.
+   chhupate hain, hatate nahi: andar ke naam/meta ko JS padhta hai. */
+body.ks-on .profile-header{display:none!important}
+body.ks-on .container{max-width:none;width:100%;padding:0;margin:0}
+
+body.ks-on .btn{
+  border:0;border-radius:var(--ks-r);padding:9px 14px;font:600 13px/1.2 var(--ks-font);
+  cursor:pointer;transition:filter .15s,background .15s;
+}
+body.ks-on .btn:hover{filter:brightness(1.08)}
+body.ks-on .btn.green{background:var(--ks-accent);color:#fff}
+body.ks-on .btn.light{background:var(--ks-surface);color:var(--ks-text);border:1px solid var(--ks-border)}
+body.ks-on .btn.soft{background:var(--ks-surface2);color:var(--ks-text)}
+body.ks-on .btn.red{background:var(--ks-danger);color:#fff}
+body.ks-on .btn.orange{background:var(--ks-warn);color:#fff}
+body.ks-on .btn.sm{padding:6px 10px;font-size:11px;border-radius:var(--ks-r-sm)}
+
+body.ks-on .tabs{gap:8px;margin:0 0 16px}
+body.ks-on .tab{
+  background:var(--ks-surface);border:1px solid var(--ks-border);color:var(--ks-muted);
+  border-radius:9999px;padding:7px 14px;font-size:12px;font-weight:600;
+}
+body.ks-on .tab.active{background:var(--ks-accent);color:#fff;border-color:var(--ks-accent)}
+
+body.ks-on .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+body.ks-on .stat{
+  background:var(--ks-surface);border:1px solid var(--ks-border);border-radius:var(--ks-r-lg);
+  padding:16px;box-shadow:var(--ks-shadow);transition:border-color .15s;
+}
+body.ks-on .stat:hover{border-color:rgba(16,185,129,.4)}
+body.ks-on .stat small{color:var(--ks-muted);font-size:11px;font-weight:500}
+body.ks-on .stat strong{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+body.ks-on .stat.money strong{color:var(--ks-accent)}
+body.ks-on .stat.due strong{color:var(--ks-warn)}
+
+body.ks-on .panel{
+  background:var(--ks-surface);border:1px solid var(--ks-border);
+  border-radius:var(--ks-r-lg);box-shadow:var(--ks-shadow);
+}
+body.ks-on .toolbar{padding:14px;border-bottom:1px solid var(--ks-border)}
+body.ks-on .filters input,body.ks-on .filters select,
+body.ks-on .field input,body.ks-on .field select,body.ks-on .field textarea{
+  background:var(--ks-bg);border:1px solid var(--ks-border);color:var(--ks-text);
+  border-radius:var(--ks-r);padding:10px 12px;font:500 13px var(--ks-font);outline:none;
+}
+body.ks-on .filters input:focus,body.ks-on .filters select:focus,
+body.ks-on .field input:focus,body.ks-on .field select:focus,body.ks-on .field textarea:focus{
+  border-color:var(--ks-accent);box-shadow:0 0 0 3px var(--ks-accent-soft);
+}
+body.ks-on .field label{color:var(--ks-muted);font-size:11px;font-weight:600}
+
+body.ks-on .card{
+  border:1px solid var(--ks-border);border-radius:var(--ks-r-lg);padding:14px;
+  background:var(--ks-surface);transition:background .15s;
+}
+body.ks-on .card:hover{background:var(--ks-surface2)}
+body.ks-on .muted{color:var(--ks-muted)}
+body.ks-on .purpose{color:var(--ks-info);font-weight:700}
+body.ks-on .extra{color:var(--ks-accent)}
+
+body.ks-on .pill{border-radius:9999px;padding:4px 10px;font-size:10px;font-weight:700}
+body.ks-on .pill.active{background:var(--ks-accent-soft);color:var(--ks-accent)}
+body.ks-on .pill.pending{background:rgba(245,158,11,.15);color:var(--ks-warn)}
+body.ks-on .pill.inactive{background:rgba(244,63,94,.15);color:var(--ks-danger)}
+body.ks-on .pill.free{background:rgba(59,130,246,.15);color:var(--ks-info)}
+body.ks-on .utrtag{background:rgba(245,158,11,.15);color:var(--ks-warn);border-radius:var(--ks-r-sm)}
+
+body.ks-on table{font-size:13px}
+body.ks-on th{
+  background:var(--ks-surface2);color:var(--ks-muted);font-size:11px;font-weight:700;
+  padding:12px;border-bottom:1px solid var(--ks-border);
+}
+body.ks-on td{padding:12px;border-bottom:1px solid var(--ks-border)}
+body.ks-on tbody tr:hover{background:var(--ks-surface2)}
+body.ks-on .ok{color:var(--ks-accent)}
+body.ks-on .bad{color:var(--ks-danger)}
+body.ks-on .empty{color:var(--ks-muted);padding:40px}
+
+body.ks-on .box2{background:var(--ks-surface);border:1px solid var(--ks-border);border-radius:var(--ks-r-lg);padding:16px}
+body.ks-on .prod-row{border:1px solid var(--ks-border);border-radius:var(--ks-r);background:var(--ks-surface)}
+
+body.ks-on .modal{background:rgba(0,0,0,.6);backdrop-filter:blur(2px);z-index:60}
+body.ks-on .box{
+  background:var(--ks-surface);border:1px solid var(--ks-border);
+  border-radius:var(--ks-r-xl);box-shadow:0 20px 50px rgba(0,0,0,.35);padding:20px;
+}
+body.ks-on .box h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+body.ks-on .qr img{border:1px solid var(--ks-border);border-radius:var(--ks-r-lg);background:#fff}
+body.ks-on .qr .amt{color:var(--ks-accent)}
+
+body.ks-on .message{
+  background:var(--ks-surface);color:var(--ks-text);border:1px solid var(--ks-border);
+  border-radius:var(--ks-r);box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:600;
+  right:16px;bottom:96px;z-index:70;
+}
+@media(min-width:1024px){body.ks-on .message{bottom:20px}}
+
+/* iframe wale pages: sirf rang, koi shell nahi */
+body.ks-plain{background:var(--ks-bg);color:var(--ks-text);font-family:var(--ks-font)}
