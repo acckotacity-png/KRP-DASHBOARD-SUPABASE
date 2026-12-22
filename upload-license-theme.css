@@ -56,3 +56,25 @@ html body #ulApp .card,html body #ulApp .idrow{padding-left:16px!important}
   html body #ulApp .card strong{font-size:13px!important}.card .purpose{font-size:12px!important;line-height:1.25!important}.card .muted{font-size:9px!important;line-height:1.35!important}.card .btn{font-size:10px!important;padding:6px 8px!important}
   html body #ulApp .idrow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:13px!important}.idrow .chips,.idrow .sbig,.idrow>div:last-child{grid-column:1/-1!important}.idrow .chip{font-size:10px!important}
 }
+
+/* Theme toggle + mobile shell repair. Dark stays dark, while Light gets a real readable light palette. */
+html.krp-dark-theme,html.krp-dark-theme body{background:#08090b!important;overscroll-behavior:none!important}
+html.krp-dark-theme body::before{content:"";position:fixed;inset:0;z-index:-1;background:#08090b!important}
+html.krp-dark-theme #ulApp .card::before,html.krp-dark-theme #ulApp .card::after,html body #ulApp .card::before,html body #ulApp .card::after{display:none!important;visibility:hidden!important;content:none!important}
+html.krp-dark-theme #ulApp .card .avatar,html.krp-dark-theme #ulApp .card .user-avatar,html.krp-dark-theme #ulApp .card [class*="avatar"],html.krp-dark-theme #ulApp .card [class*="profile-icon"]{display:none!important}
+
+/* Light mode: use the theme button to return to this clean white/blue/green layout. */
+html:not(.krp-dark-theme),html:not(.krp-dark-theme) body{background:#f2f6f5!important;color:#19324a!important;overscroll-behavior:none!important}
+html:not(.krp-dark-theme) body::before{content:"";position:fixed;inset:0;z-index:-1;background:#f2f6f5!important}
+html:not(.krp-dark-theme) .mainwrap,html:not(.krp-dark-theme) #ulApp,html:not(.krp-dark-theme) #ulApp .board{background:#f2f6f5!important}
+html:not(.krp-dark-theme) #ulApp .top{background:#123158!important;border-color:#1b416e!important}
+html:not(.krp-dark-theme) #ulApp .top h1,html:not(.krp-dark-theme) #ulApp .top p{color:#fff!important}
+html:not(.krp-dark-theme) #ulApp .top-actions .btn{background:#fff!important;color:#183454!important;border-color:#d2dce7!important}
+html:not(.krp-dark-theme) #ulApp .top-actions .btn.green{background:#10a66b!important;color:#fff!important;border-color:#10a66b!important}
+html:not(.krp-dark-theme) #ulApp .panel,html:not(.krp-dark-theme) #ulApp .panel.page,html:not(.krp-dark-theme) #ulApp .page,html:not(.krp-dark-theme) #ulApp .overview,html:not(.krp-dark-theme) #ulApp .box2,html:not(.krp-dark-theme) #ulApp .box,html:not(.krp-dark-theme) #ulApp .addbox,html:not(.krp-dark-theme) #ulApp .toolbar,html:not(.krp-dark-theme) #ulApp .card,html:not(.krp-dark-theme) #ulApp .idrow{background:#fff!important;color:#19324a!important;border-color:#d2dedb!important}
+html:not(.krp-dark-theme) #ulApp .card strong,html:not(.krp-dark-theme) #ulApp .card b,html:not(.krp-dark-theme) #ulApp .idrow strong,html:not(.krp-dark-theme) #ulApp .idrow b,html:not(.krp-dark-theme) #ulApp .toolbar strong,html:not(.krp-dark-theme) #ulApp .field label,html:not(.krp-dark-theme) #ulApp .pagehead h2,html:not(.krp-dark-theme) #ulApp .box2 h3{color:#17324a!important}
+html:not(.krp-dark-theme) #ulApp .muted,html:not(.krp-dark-theme) #ulApp .card .muted,html:not(.krp-dark-theme) #ulApp .idrow .muted{color:#637388!important}
+html:not(.krp-dark-theme) #ulApp .card .purpose,html:not(.krp-dark-theme) #ulApp .idrow .purpose{color:#1769d5!important}
+html:not(.krp-dark-theme) #ulApp .filters input,html:not(.krp-dark-theme) #ulApp .filters select,html:not(.krp-dark-theme) #ulApp .field input,html:not(.krp-dark-theme) #ulApp .field select,html:not(.krp-dark-theme) #ulApp .field textarea{background:#fff!important;color:#17324a!important;border-color:#aebfcd!important;color-scheme:light!important}
+html:not(.krp-dark-theme) #ulApp .mobile-dock{background:#fff!important;border-color:#ccd8df!important}html:not(.krp-dark-theme) .mobile-dock button,html:not(.krp-dark-theme) .mobile-dock button span{color:#52647a!important}
+@media(max-width:680px){html,body{min-height:100dvh!important;overflow-x:hidden!important;overscroll-behavior-y:none!important}.mainwrap{min-height:100dvh!important}.mobile-dock{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}}
