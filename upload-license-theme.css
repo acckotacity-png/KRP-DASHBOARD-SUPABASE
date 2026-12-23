@@ -110,3 +110,8 @@ html:not(.krp-dark-theme) .mobile-dock{background:#fff!important;border-color:#d
 .payment-message-preview{margin-top:14px;padding:12px;border-radius:10px;border:1px solid #2b745a;background:#102b23;color:#dcffee;font-size:12px;line-height:1.55}.payment-message-preview b{display:block;color:#7df1bd;margin-bottom:5px}.payment-message-preview p{margin:0;color:#d8eee4}
 html:not(.krp-dark-theme) .payment-message-preview{background:#effcf6!important;border-color:#a9e7d0!important;color:#1e4b3c!important}html:not(.krp-dark-theme) .payment-message-preview b{color:#087b55!important}html:not(.krp-dark-theme) .payment-message-preview p{color:#365f53!important}
 @media(max-width:680px){#paymentSettingsBtn{display:none!important}}
+
+/* Payment overview: force readable contrast in dark mode. */
+html.krp-dark-theme #ulApp .overview h3{color:#f7f9ff!important}html.krp-dark-theme #ulApp .overview h3 *{color:inherit!important}
+html.krp-dark-theme #ulApp .ov,html.krp-dark-theme #ulApp .ov.recv{background:#102b27!important;border-color:#1f7b63!important}html.krp-dark-theme #ulApp .ov.due{background:#2a2215!important;border-color:#896114!important}
+html.krp-dark-theme #ulApp .ov small,html.krp-dark-theme #ulApp .ov .muted{color:#c9d5e3!important;opacity:1!important}html.krp-dark-theme #ulApp .ov strong,html.krp-dark-theme #ulApp .ov.recv strong{display:block!important;color:#61f0bd!important;font-size:25px!important;opacity:1!important}html.krp-dark-theme #ulApp .ov.due strong{color:#ffd06a!important}
