@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261224-21">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261224-22">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -750,7 +750,7 @@ function card(r){
     ?`<button class="btn red sm" onclick="quickSet(${k},'inactive')">Deactivate</button>`
     :`<button class="btn green sm" onclick="openLicense(${k},'active')">Activate</button>`;
   return `<article class="card">
-    <div><strong>${esc(r.mobile)}</strong><span class="muted">Last upload: ${fmt(r.last_upload)}</span>${[r.district,r.login_state,r.bank_pacs,r.crop].some(Boolean)?`<span class="muted">${esc([r.district,r.login_state].filter(Boolean).join(', '))}${r.bank_pacs?' · '+esc(r.bank_pacs):''}${r.crop?' · '+esc(r.crop):''}</span>`:''}${r.last_login?`<span class="muted">Excel login: ${fmt(r.last_login)}</span>`:''}${isLocked(r.mobile,r.product,r.fin_year)?`<span class="locktag">📌 Excel lock: ${esc(shortYear(r.fin_year))}</span>`:''}</div>
+    <div><span class="user-id-line"><strong>${esc(r.mobile)}</strong><i class="user-live-dot ${r.license_status==='active'?'online':'offline'}" title="${r.license_status==='active'?'Active':'Offline'}"></i></span><span class="muted">Last upload: ${fmt(r.last_upload)}</span>${[r.district,r.login_state,r.bank_pacs,r.crop].some(Boolean)?`<span class="muted">${esc([r.district,r.login_state].filter(Boolean).join(', '))}${r.bank_pacs?' · '+esc(r.bank_pacs):''}${r.crop?' · '+esc(r.crop):''}</span>`:''}${r.last_login?`<span class="muted">Excel login: ${fmt(r.last_login)}</span>`:''}${isLocked(r.mobile,r.product,r.fin_year)?`<span class="locktag">📌 Excel lock: ${esc(shortYear(r.fin_year))}</span>`:''}</div>
     <div><span class="purpose">${esc(r.title||`${r.product_label}: ${shortYear(r.fin_year)}`)}</span><span class="muted">${esc(r.breakdown||'')}</span></div>
     <div><strong>${used.toLocaleString('en-IN')} <small class="muted" style="display:inline">success</small></strong><span class="muted">${Number(r.failed_entries||0)} failed · free ${free}${Number(r.extra_free)>0?`<b class="extra">+${Number(r.extra_free)}</b>`:''}</span></div>
     <div><span class="pill ${esc(r.license_status)}">${esc(r.license_status)}</span><span class="muted">${r.activated_at?'Active: '+fmt(r.activated_at):r.requested_at?'Request: '+fmt(r.requested_at):''}</span></div>
@@ -1277,6 +1277,7 @@ boot();
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script></body></html>
+
 
 
 
