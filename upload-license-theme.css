@@ -192,3 +192,7 @@ html:not(.krp-dark-theme) body #ulApp #storagePanel .stor b{color:#10233e!import
 }
 html:not(.krp-dark-theme) #mCustomerHint{color:#087b55!important}
 @media(max-width:680px){html:not(.krp-dark-theme) #licModal #licForm .modal-actions{background:#fff!important;border-color:#d9e2ed!important;box-shadow:0 -8px 18px rgba(25,50,80,.1)!important}}
+
+/* Settings: currently live registered IDs. */
+.live-users-box{grid-column:1/-1!important}.live-users-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.live-users-head h3{margin-bottom:5px!important}.live-users-head p{margin:0!important}.live-count{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:38px;padding:0 12px;border-radius:11px;background:#0d4a39;color:#61f2bc!important;font-size:19px!important}.live-user-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.live-user-id{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #1a6d53;border-radius:8px;background:#102b23;color:#b8f5d9;font-size:12px;font-weight:700}.live-user-id::first-letter{color:#43e6a3}@media(max-width:680px){.live-users-head{align-items:center}.live-users-head p{font-size:11px!important}.live-user-list{max-height:210px;overflow:auto;padding-right:2px}.live-user-id{font-size:11px;padding:7px 9px}}
+html:not(.krp-dark-theme) .live-count{background:#e0f8ec!important;color:#087b55!important;border:1px solid #a5e6c7!important}html:not(.krp-dark-theme) .live-user-id{background:#effbf5!important;color:#087b55!important;border-color:#bdebd2!important}

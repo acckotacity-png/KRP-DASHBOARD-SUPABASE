@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261224-18">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261224-19">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -486,7 +486,10 @@
         </div>
         <div class="field"><label>Terms &amp; Conditions (har line ek point)</label><textarea id="terms" rows="4" maxlength="2000"></textarea></div>
         <div class="modal-actions"><button class="btn green" type="submit">Payment Settings save karein</button></div>
-      </form>
+      </form>      <div class="box2 live-users-box">
+        <div class="live-users-head"><div><h3>🟢 Live Users</h3><p class="muted">Sirf Active registered Login IDs. Pending, Free aur Inactive IDs is list mein nahi aayenge.</p></div><b id="liveUserCount" class="live-count">0</b></div>
+        <div id="liveUserList" class="live-user-list"><span class="muted">Loading...</span></div>
+      </div>
       <div class="box2">
         <h3>QR Preview</h3>
         <div class="field"><label>Product</label><select id="previewProduct"></select></div>
@@ -1142,12 +1145,17 @@ function renderPaymentMessagePreview(){
   const whatsapp=$('whatsappNo')?.value.replace(/\D/g,'')||'aapka WhatsApp number';
   target.textContent=`Payment complete karne ke liye UPI ID ${upi} par payment karein. Payment screenshot aur Login ID WhatsApp ${whatsapp} par bhejein. Payee: ${name}. Payment verify hote hi ID activate ho jayegi.`;
 }
+function renderLiveUsers(){
+  const ids=[...new Set((state.summary||[]).filter(r=>String(r.license_status||'').toLowerCase()==='active').map(r=>String(r.mobile||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  $('liveUserCount').textContent=ids.length;
+  $('liveUserList').innerHTML=ids.length?ids.map(id=>`<span class="live-user-id">● ${esc(id)}</span>`).join(''):'<span class="muted">Abhi koi Active registered ID nahi hai.</span>';
+}
 function fillSettings(){
   const s=state.settings;$('upiId').value=s.upi_id||'';$('payeeName').value=s.payee_name||'';$('whatsappNo').value=s.whatsapp_no||'';$('freeLimit').value=s.free_limit??18;
   $('bizName').value=s.biz_name||'';$('bizAddress').value=s.biz_address||'';$('bizPhones').value=s.biz_phones||'';
   $('retention').value=s.retention_months??6;
   $('invPrefix').value=s.invoice_prefix||'INV';$('invNext').value=s.invoice_next??1001;$('terms').value=s.terms||'';
-  $('prodCount').textContent=`(${state.products.length})`;
+  $('prodCount').textContent=`(${state.products.length})`;renderLiveUsers();
   renderPaymentMessagePreview();
   renderYears();
   $('productRows').innerHTML=state.products.map(p=>`<div class="prod-row" data-code="${esc(p.code)}">
@@ -1254,6 +1262,7 @@ boot();
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script></body></html>
+
 
 
 
