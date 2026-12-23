@@ -105,3 +105,8 @@ html:not(.krp-dark-theme) .mobile-dock{background:#fff!important;border-color:#d
 .sb-promo,.sb-copy,.appfoot{display:none!important}
 @media(max-width:900px){.mobile-dock{display:flex!important}body{padding-bottom:70px!important}.mainwrap{padding-bottom:0!important}}
 @media(max-width:900px){html:not(.krp-dark-theme),html:not(.krp-dark-theme) body,html:not(.krp-dark-theme) .mainwrap,html:not(.krp-dark-theme) #ulApp,html:not(.krp-dark-theme) #ulApp .board{background:#fff!important}}
+
+/* Payment Settings access and live user-message preview. */
+.payment-message-preview{margin-top:14px;padding:12px;border-radius:10px;border:1px solid #2b745a;background:#102b23;color:#dcffee;font-size:12px;line-height:1.55}.payment-message-preview b{display:block;color:#7df1bd;margin-bottom:5px}.payment-message-preview p{margin:0;color:#d8eee4}
+html:not(.krp-dark-theme) .payment-message-preview{background:#effcf6!important;border-color:#a9e7d0!important;color:#1e4b3c!important}html:not(.krp-dark-theme) .payment-message-preview b{color:#087b55!important}html:not(.krp-dark-theme) .payment-message-preview p{color:#365f53!important}
+@media(max-width:680px){#paymentSettingsBtn{display:none!important}}

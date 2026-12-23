@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261223-8">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261223-9">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -392,7 +392,7 @@
       <button class="btn green" type="button" id="newLicenseBtn">+ Activate ID</button>
       <button class="btn light" type="button" id="refreshBtn" title="Naya data laayein">↻ Refresh</button>
       <button class="btn light" type="button" onclick="location.href='admin.html'">Access Control</button>
-      <button class="btn light" type="button" onclick="location.href='index.html'">Dashboard</button>
+      <button class="btn light" type="button" id="paymentSettingsBtn">Payment Settings</button><button class="btn light" type="button" onclick="location.href='index.html'">Dashboard</button>
       <span class="upd" id="lastUpd"></span>
     </div>
   </header>
@@ -492,6 +492,7 @@
         <div class="field"><label>Product</label><select id="previewProduct"></select></div>
         <div class="qr" id="previewQr"><div class="empty">UPI ID aur rate save karein</div></div>
         <p class="muted">User ke QR mein note ke saath product, year aur Login ID bhi jata hai, taaki aap payment pehchaan sakein.</p>
+        <div class="payment-message-preview"><b>User ko dikhne wala payment message</b><p id="userPaymentPreview">Payment settings load ho rahi hain...</p></div>
       </div>
     </div>
   </section>
@@ -1120,12 +1121,20 @@ window.showQr=async(m,p,y)=>{
 };
 $('copyLink').onclick=async()=>{if(!lastLink)return;try{await navigator.clipboard.writeText(lastLink);msg('UPI link copy ho gaya')}catch{prompt('UPI link',lastLink)}};
 
+function renderPaymentMessagePreview(){
+  const target=$('userPaymentPreview');if(!target)return;
+  const upi=$('upiId')?.value.trim()||'aapki UPI ID';
+  const name=$('payeeName')?.value.trim()||'KRP Services';
+  const whatsapp=$('whatsappNo')?.value.replace(/\D/g,'')||'aapka WhatsApp number';
+  target.textContent=`Payment complete karne ke liye UPI ID ${upi} par payment karein. Payment screenshot aur Login ID WhatsApp ${whatsapp} par bhejein. Payee: ${name}. Payment verify hote hi ID activate ho jayegi.`;
+}
 function fillSettings(){
   const s=state.settings;$('upiId').value=s.upi_id||'';$('payeeName').value=s.payee_name||'';$('whatsappNo').value=s.whatsapp_no||'';$('freeLimit').value=s.free_limit??18;
   $('bizName').value=s.biz_name||'';$('bizAddress').value=s.biz_address||'';$('bizPhones').value=s.biz_phones||'';
   $('retention').value=s.retention_months??6;
   $('invPrefix').value=s.invoice_prefix||'INV';$('invNext').value=s.invoice_next??1001;$('terms').value=s.terms||'';
   $('prodCount').textContent=`(${state.products.length})`;
+  renderPaymentMessagePreview();
   renderYears();
   $('productRows').innerHTML=state.products.map(p=>`<div class="prod-row" data-code="${esc(p.code)}">
     <div class="field"><label>${esc(p.code)} · Purposes: ${esc((p.purposes||[]).join(', '))}</label><input data-k="label" value="${esc(p.label)}" required></div>
@@ -1135,6 +1144,8 @@ function fillSettings(){
 }
 async function renderPreview(){const c=$('previewProduct').value;$('previewQr').innerHTML=c?await qrHtml(c,upiLink('',c,''),'Preview (user QR mein uska mobile/year bhi hoga)'):''}
 $('previewProduct').addEventListener('change',renderPreview);
+['upiId','payeeName','whatsappNo'].forEach(id=>$(id).addEventListener('input',renderPaymentMessagePreview));
+$('paymentSettingsBtn').onclick=()=>selectTab('payment');
 $('settingsForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!e.currentTarget.reportValidity())return;
   const {error}=await client.from('upload_settings').update({upi_id:$('upiId').value.trim(),payee_name:$('payeeName').value.trim(),whatsapp_no:$('whatsappNo').value.trim(),free_limit:Number($('freeLimit').value),
@@ -1226,8 +1237,11 @@ window.addEventListener('resize',fitSoon);
 new MutationObserver(fitSoon).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 boot();
 </script>
-<nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="more"><span>☰</span>More</button></nav>
+<nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script></body></html>
+
+
+
 
 
 
