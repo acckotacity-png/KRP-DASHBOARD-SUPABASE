@@ -207,3 +207,9 @@ html:not(.krp-dark-theme) .user-live-dot.online{background:#0ca969!important;box
 
 /* Let the complete page scroll naturally on every tab. */
 #listPanel.locked,#ulApp .page.locked{height:auto!important;overflow:visible!important}#listPanel.locked #list{overflow:visible!important;min-height:0!important}
+
+/* Final scroll recovery: the document is the only vertical scroll container. */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+body{display:block!important;position:static!important;touch-action:pan-y!important}
+.mainwrap,#ulApp,#ulApp .board,#listPanel,#ulApp .page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+@media(max-width:900px){body{padding-bottom:82px!important}.mainwrap{padding-bottom:0!important}.mobile-dock{position:fixed!important}}
