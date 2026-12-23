@@ -141,3 +141,11 @@ html:not(.krp-dark-theme) body #ulApp .ov.recv{background:#eafbf4!important;bord
   html:not(.krp-dark-theme) body #ulApp .card .btn{font-size:11px!important;padding:7px 10px!important;min-height:31px!important}
   html:not(.krp-dark-theme) body #ulApp .card .locktag{font-size:10px!important;display:inline-block!important}
 }
+
+/* White theme action buttons: no dark/black button backgrounds. */
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn.soft,html:not(.krp-dark-theme) body #ulApp .card .actions .btn:not(.green):not(.red):not(.inv):not(.del){background:#edf4ff!important;color:#195fc6!important;border:1px solid #b8d0f5!important}
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn.inv{background:#e9f0ff!important;color:#1f62cf!important;border:1px solid #b8cdf8!important}
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn.del{background:#fff0f2!important;color:#d62f4c!important;border:1px solid #f3b8c2!important}
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn.red{background:#ffe9ee!important;color:#d92e4d!important;border:1px solid #f3bdc7!important}
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn.green{background:#dcf8eb!important;color:#087c55!important;border:1px solid #9ce2c2!important}
+html:not(.krp-dark-theme) body #ulApp .card .actions .btn:hover{filter:brightness(.97)!important;box-shadow:0 2px 6px rgba(31,70,120,.12)!important}
