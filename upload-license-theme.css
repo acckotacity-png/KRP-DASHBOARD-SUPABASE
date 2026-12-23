@@ -181,3 +181,14 @@ html:not(.krp-dark-theme) body #ulApp #storagePanel .stor b{color:#10233e!import
 #ulApp .idrow[data-entry-mobile]{cursor:pointer}
 #ulApp .idrow[data-entry-mobile]:focus-visible{outline:3px solid #24c98b!important;outline-offset:2px!important}
 #storagePanel .box2 p.muted b{font-weight:800!important}
+
+/* Activation: keep customer actions visible on phones. */
+#mCustomerHint{margin:-2px 0 9px!important;min-height:16px;color:#38d99a!important;font-size:11px!important}
+@media(max-width:680px){
+  #licModal{align-items:flex-start!important;overflow-y:auto!important;padding:8px 8px calc(82px + env(safe-area-inset-bottom))!important}
+  #licModal #licForm{width:100%!important;max-height:calc(100dvh - 92px)!important;margin:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;padding:14px!important}
+  #licModal #licForm .modal-actions{position:sticky!important;bottom:-14px!important;z-index:5!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin:14px -14px -14px!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important;background:#17181c!important;border-top:1px solid #30333b!important;box-shadow:0 -8px 18px rgba(0,0,0,.28)!important}
+  #licModal #licForm .modal-actions .btn{min-height:46px!important;font-size:15px!important}
+}
+html:not(.krp-dark-theme) #mCustomerHint{color:#087b55!important}
+@media(max-width:680px){html:not(.krp-dark-theme) #licModal #licForm .modal-actions{background:#fff!important;border-color:#d9e2ed!important;box-shadow:0 -8px 18px rgba(25,50,80,.1)!important}}
