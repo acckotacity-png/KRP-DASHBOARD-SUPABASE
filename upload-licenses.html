@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261223-15">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261224-16">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -468,7 +468,7 @@
 
   <!-- ===== PAGE: PAYMENT SETTINGS ===== -->
   <section class="panel page hidden" id="paymentPanel">
-    <div class="pagehead"><div><h2>💳 Payment Settings</h2><p class="muted">UPI, QR, free entries aur invoice ki details.</p></div></div>
+    <div class="pagehead"><div><h2>💳 Payment Settings</h2><p class="muted">UPI, QR, free entries aur invoice ki details.</p></div><button class="btn soft" type="button" id="openStorageBtn">🗄 Storage &amp; Auto-delete</button></div>
     <div class="settings">
       <form class="box2" id="settingsForm">
         <h3>UPI &amp; Free entries</h3>
@@ -499,7 +499,7 @@
 
   <!-- ===== PAGE: STORAGE ===== -->
   <section class="panel page hidden" id="storagePanel">
-    <div class="pagehead"><div><h2>🗄 Storage &amp; Auto-delete</h2><p class="muted">Supabase ka kitna space use ho raha hai aur purani entries kab hatein.</p></div><button class="btn soft" type="button" id="storRefresh">↻ Refresh</button></div>
+    <div class="pagehead"><div><h2>🗄 Storage &amp; Auto-delete</h2><p class="muted">Supabase ka kitna space use ho raha hai aur purani entries kab hatein.</p></div><div class="pagehead-actions"><button class="btn soft" type="button" id="storRefresh">↻ Refresh</button><button class="btn soft" type="button" id="backPaymentBtn">← Payment Settings</button></div></div>
     <div class="settings">
       <div class="box2">
         <h3>Database usage</h3>
@@ -1239,6 +1239,7 @@ boot();
 </script>
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script></body></html>
+
 
 
 

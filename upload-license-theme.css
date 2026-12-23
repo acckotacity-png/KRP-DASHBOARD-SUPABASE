@@ -168,3 +168,11 @@ html:not(.krp-dark-theme) body #ulApp .idrow .ok,html:not(.krp-dark-theme) body 
 html:not(.krp-dark-theme) body #ulApp .idrow .bad,html:not(.krp-dark-theme) body #ulApp .sbig .bad{color:#d92e4d!important}
 html:not(.krp-dark-theme) body #ulApp .idrow .sep{color:#8495aa!important}
 html:not(.krp-dark-theme) body #ulApp .idrow .btn.soft{background:#edf4ff!important;color:#1c62c8!important;border:1px solid #b8d0f5!important}
+
+/* Storage is reachable from Payment Settings too, especially on mobile. */
+.pagehead-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:680px){#paymentPanel .pagehead,#storagePanel .pagehead{align-items:flex-start!important;gap:10px!important}#openStorageBtn,#storagePanel .pagehead-actions{width:100%!important}#storagePanel .pagehead-actions .btn{flex:1 1 auto!important}}
+html:not(.krp-dark-theme) body #ulApp #storagePanel .box2{background:#fff!important;color:#162b47!important;border-color:#d9e2ed!important}
+html:not(.krp-dark-theme) body #ulApp #storagePanel #storageBox,html:not(.krp-dark-theme) body #ulApp #storagePanel #storageBox *{color:#29435e!important;opacity:1!important}
+html:not(.krp-dark-theme) body #ulApp #storagePanel .stor>div{background:#f6f9fc!important;border:1px solid #d9e5ef!important;color:#29435e!important}
+html:not(.krp-dark-theme) body #ulApp #storagePanel .stor b{color:#10233e!important}
