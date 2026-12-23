@@ -122,3 +122,22 @@ html:not(.krp-dark-theme) body #ulApp .stat.s-blue{border-top:3px solid #4b83f5!
 html:not(.krp-dark-theme) body #ulApp .stat small,html:not(.krp-dark-theme) body #ulApp .stat .s-sub,html:not(.krp-dark-theme) body #ulApp .overview h3,html:not(.krp-dark-theme) body #ulApp .overview small,html:not(.krp-dark-theme) body #ulApp .toolbar strong,html:not(.krp-dark-theme) body #ulApp #listTitle{color:#4a5e78!important;opacity:1!important}
 html:not(.krp-dark-theme) body #ulApp .stat strong,html:not(.krp-dark-theme) body #ulApp .overview strong{color:#10233e!important;opacity:1!important;text-shadow:none!important}html:not(.krp-dark-theme) body #ulApp .stat.s-blue strong{color:#2775ff!important}html:not(.krp-dark-theme) body #ulApp .stat.s-green strong{color:#10a96d!important}html:not(.krp-dark-theme) body #ulApp .stat.s-orange strong{color:#df9700!important}html:not(.krp-dark-theme) body #ulApp .stat.s-purple strong{color:#8055e9!important}
 html:not(.krp-dark-theme) body #ulApp .ov.recv{background:#eafbf4!important;border-color:#9ee3c7!important}html:not(.krp-dark-theme) body #ulApp .ov.due{background:#fff6e8!important;border-color:#ffd18a!important}html:not(.krp-dark-theme) body #ulApp .ov small{color:#58708a!important}html:not(.krp-dark-theme) body #ulApp .ov.recv strong{color:#087b55!important}html:not(.krp-dark-theme) body #ulApp .ov.due strong{color:#bd7800!important}
+
+/* All Users: readable white-theme cards on phones and small tablets. */
+@media(max-width:680px){
+  html:not(.krp-dark-theme) body #ulApp .list{gap:12px!important}
+  html:not(.krp-dark-theme) body #ulApp .card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:11px 13px!important;padding:15px!important;border-radius:14px!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div{min-width:0!important;overflow-wrap:anywhere!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div:nth-child(1){grid-column:1!important;grid-row:1!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div:nth-child(2){grid-column:2!important;grid-row:1!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div:nth-child(3){grid-column:1!important;grid-row:2!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div:nth-child(4){grid-column:2!important;grid-row:2!important}
+  html:not(.krp-dark-theme) body #ulApp .card>div:nth-child(5){grid-column:1/-1!important;grid-row:3!important;padding-top:8px!important;border-top:1px solid #e1e7ef!important}
+  html:not(.krp-dark-theme) body #ulApp .card .actions{grid-column:1/-1!important;grid-row:4!important;display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px!important;padding-top:2px!important}
+  html:not(.krp-dark-theme) body #ulApp .card strong{font-size:14px!important;line-height:1.3!important;color:#10233e!important}
+  html:not(.krp-dark-theme) body #ulApp .card .purpose{font-size:13px!important;line-height:1.3!important;color:#1d69de!important}
+  html:not(.krp-dark-theme) body #ulApp .card .muted{font-size:10.5px!important;line-height:1.42!important;color:#526781!important;opacity:1!important}
+  html:not(.krp-dark-theme) body #ulApp .card .pill{font-size:10px!important;padding:5px 9px!important}
+  html:not(.krp-dark-theme) body #ulApp .card .btn{font-size:11px!important;padding:7px 10px!important;min-height:31px!important}
+  html:not(.krp-dark-theme) body #ulApp .card .locktag{font-size:10px!important;display:inline-block!important}
+}
