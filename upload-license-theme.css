@@ -213,3 +213,12 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!impo
 body{display:block!important;position:static!important;touch-action:pan-y!important}
 .mainwrap,#ulApp,#ulApp .board,#listPanel,#ulApp .page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
 @media(max-width:900px){body{padding-bottom:82px!important}.mainwrap{padding-bottom:0!important}.mobile-dock{position:fixed!important}}
+
+/* Desktop-only scroll recovery: remove the inherited flex shell. */
+@media(min-width:901px){
+  html,body{height:auto!important;min-height:100%!important;overflow-y:scroll!important;overflow-x:hidden!important}
+  body{display:block!important}
+  .mainwrap{display:block!important;flex:none!important;width:100%!important;height:auto!important;min-height:100vh!important;overflow:visible!important}
+  .mainwrap .wrap,#ulApp.wrap{display:block!important;flex:none!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important}
+  #ulApp .board,#listPanel,#ulApp .page{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+}
