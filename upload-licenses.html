@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261224-20">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261224-21">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -420,6 +420,10 @@
       <div class="ov recv"><span class="ov-ic green">&#128179;</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
       <div class="ov due"><span class="ov-ic orange">&#9993;</span><div><small>Pending Amount</small><strong id="sDue">₹0</strong></div></div>
     </div>
+  </section>
+  <section class="overview recent-activity" id="recentActivityPanel">
+    <h3><span class="ov-h">◷</span> Recent Activity</h3>
+    <div id="recentActivityList" class="recent-activity-list"><span class="muted">Loading...</span></div>
   </section>
   </div>
 
@@ -706,6 +710,8 @@ function render(){
   $('sUsers').textContent=new Set(s.map(r=>r.mobile)).size;
   $('sEntries').textContent=s.reduce((a,r)=>a+Number(r.success_entries||0),0).toLocaleString('en-IN');
   $('sReceived').textContent=money(totals().received);$('sDue').textContent=money(totals().due);
+  const recent=[...s].sort((a,b)=>new Date(b.requested_at||b.activated_at||b.last_upload||0)-new Date(a.requested_at||a.activated_at||a.last_upload||0)).slice(0,6);
+  $('recentActivityList').innerHTML=recent.length?recent.map(r=>`<div class="recent-row"><span class="recent-dot ${esc(r.license_status||'free')}"></span><div><b>${esc(r.customer_name||r.mobile)}</b><small>${esc(r.mobile)} · ${esc(String(r.license_status||'free').toUpperCase())} · ${fmt(r.requested_at||r.activated_at||r.last_upload)}</small></div></div>`).join(''):'<span class="muted">Abhi koi registration activity nahi hai.</span>';
   const page=PAGES[state.tab];
   const isDash=state.tab==='dash';
   $('statsBar').classList.toggle('hidden',!isDash);
@@ -966,17 +972,25 @@ window.openLicense=(mobile='',product='',year='',status='active')=>{
 function updateRate(){const p=prod($('mProduct').value);$('mRate').textContent=`${p.label||''} (${(p.purposes||[]).join(', ')}) rate: ${money(p.amount)} · एक mobile + product + year की एक ही ID बनेगी।`}
 $('mProduct').addEventListener('change',()=>{updateRate();$('mAmount').value=Number(prod($('mProduct').value).amount||0)});
 function mobileKey(v){const d=String(v||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):d}
-function restoreCustomerDetails(){
-  const key=mobileKey($('mMobile').value);
+let customerLookupSeq=0;
+function applyCustomerDetails(known,key){
+  if(!known)return false;
+  const fill=(id,value)=>{const el=$(id);if(value&&(!el.value||el.dataset.autofill==='yes')){el.value=value;el.dataset.autofill='yes'}};
+  fill('mCustName',known.customer_name);fill('mCustState',known.customer_state);fill('mCustPhone',known.customer_phone||key);
+  if(known.customer_name||known.customer_state)$('mCustomerHint').textContent='✓ Purane registration se customer details bhar di gayi hain.';
+  return !!(known.customer_name||known.customer_state||known.customer_phone);
+}
+async function restoreCustomerDetails(){
+  const raw=$('mMobile').value.trim(),key=mobileKey(raw);
   if(key.length!==10)return;
   const matches=(state.summary||[]).filter(r=>mobileKey(r.mobile)===key||mobileKey(r.customer_phone)===key);
   const known=matches.find(r=>r.customer_name||r.customer_state||r.customer_phone);
-  if(!known)return;
-  const fill=(id,value)=>{const el=$(id);if(value&&(!el.value||el.dataset.autofill==='yes')){el.value=value;el.dataset.autofill='yes'}};
-  fill('mCustName',known.customer_name);fill('mCustState',known.customer_state);fill('mCustPhone',known.customer_phone||key);
-  $('mCustomerHint').textContent='✓ Purane registration se customer details bhar di gayi hain.';
-}
-$('mMobile').addEventListener('input',restoreCustomerDetails);
+  if(applyCustomerDetails(known,key))return;
+  const seq=++customerLookupSeq;
+  const {data,error}=await client.from('upload_summary').select('customer_name,customer_phone,customer_state,requested_at,activated_at').eq('mobile',raw).order('requested_at',{ascending:false}).limit(1);
+  if(seq!==customerLookupSeq||error||!data?.length)return;
+  applyCustomerDetails(data[0],key);
+}$('mMobile').addEventListener('input',restoreCustomerDetails);
 $('mMobile').addEventListener('blur',restoreCustomerDetails);
 ['mCustName','mCustPhone','mCustState'].forEach(id=>$(id).addEventListener('input',()=>{$(id).dataset.autofill='no'}));
 
@@ -1263,6 +1277,7 @@ boot();
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script></body></html>
+
 
 
 
