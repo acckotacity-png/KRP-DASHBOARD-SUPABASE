@@ -149,3 +149,10 @@ html:not(.krp-dark-theme) body #ulApp .card .actions .btn.del{background:#fff0f2
 html:not(.krp-dark-theme) body #ulApp .card .actions .btn.red{background:#ffe9ee!important;color:#d92e4d!important;border:1px solid #f3bdc7!important}
 html:not(.krp-dark-theme) body #ulApp .card .actions .btn.green{background:#dcf8eb!important;color:#087c55!important;border:1px solid #9ce2c2!important}
 html:not(.krp-dark-theme) body #ulApp .card .actions .btn:hover{filter:brightness(.97)!important;box-shadow:0 2px 6px rgba(31,70,120,.12)!important}
+
+/* White theme status badges: no dark backgrounds. */
+html:not(.krp-dark-theme) body #ulApp .card .locktag{background:#e4f9ef!important;color:#087d55!important;border:1px solid #a7e6c8!important}
+html:not(.krp-dark-theme) body #ulApp .card .pill.active,html:not(.krp-dark-theme) body #ulApp .pill.active{background:#e0f8ec!important;color:#087d55!important;border:1px solid #a2e4c4!important}
+html:not(.krp-dark-theme) body #ulApp .card .pill.free,html:not(.krp-dark-theme) body #ulApp .pill.free{background:#e8efff!important;color:#285fc4!important;border:1px solid #b8caf4!important}
+html:not(.krp-dark-theme) body #ulApp .card .pill.pending,html:not(.krp-dark-theme) body #ulApp .pill.pending{background:#fff2d9!important;color:#bd7800!important;border:1px solid #ffd28d!important}
+html:not(.krp-dark-theme) body #ulApp .card .pill.inactive,html:not(.krp-dark-theme) body #ulApp .pill.inactive{background:#ffe8ed!important;color:#d62f4c!important;border:1px solid #f3bbc6!important}
