@@ -204,3 +204,6 @@ html:not(.krp-dark-theme) .recent-row{background:#f8fafc!important;border-color:
 /* All Users: clear online / offline dot beside every registered ID. */
 .user-id-line{display:inline-flex!important;align-items:center!important;gap:7px!important}.user-live-dot{display:inline-block!important;width:10px!important;height:10px!important;border-radius:50%!important;flex:none!important}.user-live-dot.online{background:#28d994!important;box-shadow:0 0 0 3px rgba(40,217,148,.16),0 0 9px rgba(40,217,148,.55)!important}.user-live-dot.offline{background:#f34d68!important;box-shadow:0 0 0 3px rgba(243,77,104,.15)!important}
 html:not(.krp-dark-theme) .user-live-dot.online{background:#0ca969!important;box-shadow:0 0 0 3px rgba(12,169,105,.14)!important}html:not(.krp-dark-theme) .user-live-dot.offline{background:#df3d59!important;box-shadow:0 0 0 3px rgba(223,61,89,.13)!important}
+
+/* Let the complete page scroll naturally on every tab. */
+#listPanel.locked,#ulApp .page.locked{height:auto!important;overflow:visible!important}#listPanel.locked #list{overflow:visible!important;min-height:0!important}
