@@ -156,3 +156,15 @@ html:not(.krp-dark-theme) body #ulApp .card .pill.active,html:not(.krp-dark-them
 html:not(.krp-dark-theme) body #ulApp .card .pill.free,html:not(.krp-dark-theme) body #ulApp .pill.free{background:#e8efff!important;color:#285fc4!important;border:1px solid #b8caf4!important}
 html:not(.krp-dark-theme) body #ulApp .card .pill.pending,html:not(.krp-dark-theme) body #ulApp .pill.pending{background:#fff2d9!important;color:#bd7800!important;border:1px solid #ffd28d!important}
 html:not(.krp-dark-theme) body #ulApp .card .pill.inactive,html:not(.krp-dark-theme) body #ulApp .pill.inactive{background:#ffe8ed!important;color:#d62f4c!important;border:1px solid #f3bbc6!important}
+
+/* White theme: Entries (ID-wise) needs the same readable contrast as All Users. */
+html:not(.krp-dark-theme) body #ulApp .idrow{background:#fff!important;border-color:#d7e1ed!important;box-shadow:0 1px 2px rgba(22,43,71,.03)!important}
+html:not(.krp-dark-theme) body #ulApp .idrow:hover{background:#f8fbff!important;border-color:#a9c8ed!important}
+html:not(.krp-dark-theme) body #ulApp .idrow>div>strong{color:#1d69de!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .muted,html:not(.krp-dark-theme) body #ulApp .idrow small{color:#5a6f89!important;opacity:1!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .chip{background:#f1f6fc!important;color:#254767!important;border:1px solid #d3dfec!important;border-radius:7px!important;padding:5px 7px!important;line-height:1.35!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .chip b,html:not(.krp-dark-theme) body #ulApp .idrow .sbig b{font-weight:800!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .ok,html:not(.krp-dark-theme) body #ulApp .sbig .ok{color:#07885c!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .bad,html:not(.krp-dark-theme) body #ulApp .sbig .bad{color:#d92e4d!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .sep{color:#8495aa!important}
+html:not(.krp-dark-theme) body #ulApp .idrow .btn.soft{background:#edf4ff!important;color:#1c62c8!important;border:1px solid #b8d0f5!important}
