@@ -176,3 +176,8 @@ html:not(.krp-dark-theme) body #ulApp #storagePanel .box2{background:#fff!import
 html:not(.krp-dark-theme) body #ulApp #storagePanel #storageBox,html:not(.krp-dark-theme) body #ulApp #storagePanel #storageBox *{color:#29435e!important;opacity:1!important}
 html:not(.krp-dark-theme) body #ulApp #storagePanel .stor>div{background:#f6f9fc!important;border:1px solid #d9e5ef!important;color:#29435e!important}
 html:not(.krp-dark-theme) body #ulApp #storagePanel .stor b{color:#10233e!important}
+
+/* Clickable Entries rows and safe-cleanup explanation. */
+#ulApp .idrow[data-entry-mobile]{cursor:pointer}
+#ulApp .idrow[data-entry-mobile]:focus-visible{outline:3px solid #24c98b!important;outline-offset:2px!important}
+#storagePanel .box2 p.muted b{font-weight:800!important}

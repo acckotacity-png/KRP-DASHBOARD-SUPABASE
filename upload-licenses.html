@@ -355,7 +355,7 @@
       #ulApp .tab{flex:1 1 21%;justify-content:center;text-align:center;padding:8px 6px;font-size:11px;white-space:nowrap}}
     @media(max-width:360px){#ulApp .stats{grid-template-columns:1fr!important}}
 </style>
-<link rel="stylesheet" href="upload-license-theme.css?v=20261224-16">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261224-17">
 </head>
 <body>
 <aside class="sidebar" id="sideNav">
@@ -468,7 +468,7 @@
 
   <!-- ===== PAGE: PAYMENT SETTINGS ===== -->
   <section class="panel page hidden" id="paymentPanel">
-    <div class="pagehead"><div><h2>💳 Payment Settings</h2><p class="muted">UPI, QR, free entries aur invoice ki details.</p></div><button class="btn soft" type="button" id="openStorageBtn">🗄 Storage &amp; Auto-delete</button></div>
+    <div class="pagehead"><div><h2>💳 Payment Settings</h2><p class="muted">UPI, QR, free entries aur invoice ki details.</p></div><button class="btn soft" type="button" id="openStorageBtn" onclick="document.querySelector('.tab[data-tab=storage]').click()">🗄 Storage &amp; Auto-delete</button></div>
     <div class="settings">
       <form class="box2" id="settingsForm">
         <h3>UPI &amp; Free entries</h3>
@@ -499,7 +499,7 @@
 
   <!-- ===== PAGE: STORAGE ===== -->
   <section class="panel page hidden" id="storagePanel">
-    <div class="pagehead"><div><h2>🗄 Storage &amp; Auto-delete</h2><p class="muted">Supabase ka kitna space use ho raha hai aur purani entries kab hatein.</p></div><div class="pagehead-actions"><button class="btn soft" type="button" id="storRefresh">↻ Refresh</button><button class="btn soft" type="button" id="backPaymentBtn">← Payment Settings</button></div></div>
+    <div class="pagehead"><div><h2>🗄 Storage &amp; Auto-delete</h2><p class="muted">Supabase ka kitna space use ho raha hai aur purani entries kab hatein.</p></div><div class="pagehead-actions"><button class="btn soft" type="button" id="storRefresh">↻ Refresh</button><button class="btn soft" type="button" id="backPaymentBtn" onclick="document.querySelector('.tab[data-tab=payment]').click()">← Payment Settings</button></div></div>
     <div class="settings">
       <div class="box2">
         <h3>Database usage</h3>
@@ -507,9 +507,9 @@
       </div>
       <form class="box2" id="storageForm">
         <h3>Auto-delete</h3>
-        <div class="field"><label>Detail entries kitne mahine baad apne aap hatein (0 = kabhi nahi)</label>
+        <div class="field"><label>Sirf detail upload entries kitne mahine baad apne aap hatein (0 = kabhi nahi)</label>
           <input id="retention" type="number" min="0" max="120" step="1" required></div>
-        <p class="muted">Sirf andar ki detail rows (application no., remark) hatti hain. Har ID ka success/failed total aur free entries ki ginti <b>hamesha</b> rehti hai.</p>
+        <p class="muted"><b>User, Login ID, license, payment, ID-wise totals aur free-entry history kabhi delete nahi honge.</b> Sirf andar ki detailed upload rows (application no., remark) hatengi. Yeh records tab tak rahenge jab tak aap khud user/profile na hatayein.</p>
         <div class="modal-actions" style="justify-content:flex-start"><button class="btn green" type="submit">Save</button><button class="btn soft" type="button" id="purgeBtn">Purani entries abhi saaf karein</button></div>
       </form>
     </div>
@@ -805,7 +805,7 @@ function idGroups(rows){
   return [...m.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)));
 }
 function idRow(g){
-  return `<article class="idrow" onclick="openEntries('${esc(g.mobile)}','${esc(g.fin_year)}')">
+  return `<article class="idrow" data-entry-mobile="${esc(g.mobile)}" data-entry-year="${esc(g.fin_year)}" role="button" tabindex="0">
     <div><strong>${esc(g.mobile)}</strong><span class="muted">Last: ${fmt(g.last)}</span></div>
     <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year</span></div>
     <div class="chips">${Object.entries(g.by).sort().map(([p,v])=>`<span class="chip">${esc(p)}: <b class="ok">${v.s}</b> / <b class="bad">${v.f}</b></span>`).join('')}</div>
@@ -872,7 +872,7 @@ $('storRefresh').onclick=loadStorage;
 $('purgeBtn').onclick=async()=>{
   const m=Number(state.settings.retention_months||0);
   if(!m){msg('Auto-delete band hai (0). Pehle mahine set karke Save karein.');return}
-  if(!confirm(`${m} mahine se purani detail entries abhi delete hongi (ginti bani rahegi). Aage badhein?`))return;
+  if(!confirm(`${m} mahine se purani sirf detailed upload entries delete hongi. User, Login ID, license, payment aur totals kabhi delete nahi honge. Aage badhein?`))return;
   const {data,error}=await client.rpc('upload_purge_now');
   if(error){msg(error.message);return}
   msg(`${data.entries} purani entries saaf hui`);loadStorage();
@@ -1238,7 +1238,9 @@ new MutationObserver(fitSoon).observe(document.documentElement,{attributes:true,
 boot();
 </script>
 <nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
-<script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script></body></html>
+<script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script>
+<script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script></body></html>
+
 
 
 
