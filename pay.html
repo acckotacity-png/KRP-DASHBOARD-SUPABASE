@@ -1,40 +1,17 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>ID Activation Payment · KRP</title>
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh">
-  <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(145deg,#eee7da,#faf7f0 48%,#e7efe8);color:#26364a;font-family:"Segoe UI",Arial,sans-serif}
-    .card{width:min(100%,430px);padding:24px;background:#fffdf8;border:1px solid #fff;border-radius:22px;box-shadow:16px 18px 40px #5448342b;text-align:center}
-    .logo{width:58px;height:58px;border-radius:16px}h1{margin:10px 0 4px;font-size:21px}
-    .sub{margin:0 0 14px;color:#687788;font-size:13px}
-    .info{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin:12px 0}
-    .info div{background:#f1efe8;border-radius:10px;padding:8px 4px}.info small{display:block;color:#7b8794;font-size:10px}.info b{font-size:13px}
-    .qr img{width:250px;height:250px;border:1px solid #e1e7ef;border-radius:12px;padding:6px;background:#fff}
-    .amt{font-size:28px;font-weight:800;margin:8px 0 2px;color:#0b6b40}
-    .muted{color:#7b8794;font-size:12px;line-height:1.5}
-    .btn{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
-    .upi{background:#15245b;color:#fff}.wa{background:#1fa855;color:#fff}.light{background:#fff;color:#26364a;border:1px solid #d6dce5}
-    .steps{text-align:left;font-size:12.5px;line-height:1.6;background:#f6f4ee;border-radius:12px;padding:10px 12px 10px 28px;margin:14px 0 0}
-    .ok{background:#dcf8e7;color:#08753b;border-radius:12px;padding:14px;font-weight:700}
-    .err{background:#fee8e7;color:#b42720;border-radius:12px;padding:14px;font-weight:700}
-    .utr{text-align:left;margin-top:14px;padding:12px;border:1.5px solid #15245b33;border-radius:12px;background:#fff}
-    .utr label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
-    .utr input{width:100%;height:46px;padding:0 12px;border:1px solid #cfd6e0;border-radius:10px;font-size:17px;letter-spacing:1px}
-    .utr input:focus{outline:3px solid #15245b22;border-color:#15245b}
-    .utr .btn{margin-top:8px}
-    .okmsg{margin-top:8px;color:#08753b;font-size:12.5px;font-weight:700;line-height:1.5}
-    .errmsg{margin-top:8px;color:#b42720;font-size:12.5px;font-weight:700;line-height:1.5}
-  </style>
+  <link rel="stylesheet" href="upload-license-theme.css?v=20261224-responsive">
 </head>
-<body>
-<main class="card">
-  <img class="logo" src="icon-192.png" alt="KRP">
-  <h1>ID Activation</h1>
-  <p class="sub" id="sub">Loading...</p>
-  <div id="body"></div>
+<body class="krp-page krp-pay-page">
+<main class="pay-wrap">
+  <header class="pay-header"><img class="logo" src="icon-192.png" alt="KRP"><div><h1>License &amp; Payment</h1><p class="sub" id="sub" aria-live="polite">Checking your license...</p></div></header>
+  <div id="body" aria-live="polite"></div>
+  <footer class="pay-footer">KRP Excel Automation · License Management</footer>
 </main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
@@ -47,72 +24,65 @@ const q=new URLSearchParams(location.search);
 const rawId=(q.get('m')||'').trim(),mobile=/^[+0-9 ()-]+$/.test(rawId)?rawId.replace(/\D/g,'').slice(-10):rawId.toLowerCase(),purpose=(q.get('p')||'').toUpperCase().replace(/[^A-Z0-9_]/g,''),year=q.get('y')||'';
 const client=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 
-function fail(t){$('sub').textContent='';$('body').innerHTML=`<div class="err">${esc(t)}</div>`}
-
+function fail(t){$('sub').textContent='License unavailable';$('body').innerHTML=`<section class="pay-section"><div class="err">${esc(t)}</div></section>`}
+const numeric=v=>v===null||v===undefined||v===''?null:Number.isFinite(Number(v))?Number(v):null;
+const metric=(label,value)=>`<div class="pay-metric"><small>${label}</small><b>${value===null?'—':esc(value)}</b></div>`;
+const money=v=>numeric(v)===null?'—':'₹'+Number(v).toLocaleString('en-IN');
+const refreshButton='<button class="btn light" type="button" onclick="location.reload()">Refresh license status</button>';
 async function load(){
   if(!(/^[6-9]\d{9}$/.test(mobile)||/^[a-z0-9_.@-]{3,60}$/.test(mobile))||!purpose||!/^\d{4}-\d{4}$/.test(year)){
-    fail('Link adhoora hai. Excel se dobara "Payment" kholein.');return;
+    fail('Incomplete payment link. Open the Payment page again from Excel.');return;
   }
   const {data:d,error}=await client.rpc('upload_check_license',{p_mobile:mobile,p_purpose:purpose,p_year:year});
-  if(error){fail('Server se jaankari nahi mili. Thodi der baad try karein.');return}
-
-  const title=d.title||`${d.product_label}: ${d.fin_year}`;
-  const info=`<div class="info"><div><small>Login ID</small><b>${esc(d.mobile)}</b></div><div><small>Product · Year</small><b>${esc(title)}</b></div></div>`;
-
-  if(d.status==='active'){
-    $('sub').textContent='Aapki ID active hai';
-    $('body').innerHTML=info+`<div class="ok">✓ ${esc(title)} ke liye ID ACTIVE hai.<br>Excel mein upload dobara start karein.</div>`;
+  if(error||!d){fail('License information is currently unavailable. Please try again later.');return}
+  const title=d.title||`${d.product_label||purpose}: ${d.fin_year||year}`;
+  const limit=numeric(d.free_limit),used=numeric(d.used),failed=numeric(d.failed_entries??d.failed_count??d.failed),remaining=limit===null||used===null?null:Math.max(0,limit-used);
+  const status=d.status==='active'?'Active — paid':d.status==='inactive'?'Inactive':d.allowed?'Active — free':d.utr_submitted?'Verification pending':'Payment required';
+  const tone=d.status==='active'?'active':d.status==='inactive'?'inactive':d.allowed?'free':'pending';
+  const payment=d.status==='active'?'Approved':d.status==='inactive'?'Contact admin':d.allowed?'Not required':d.utr_submitted?'Awaiting verification':'Payment required';
+  const pct=limit===null||used===null?0:limit===0?100:Math.max(0,Math.min(100,used/limit*100));
+  const info=`<section class="pay-section pay-summary"><h2>License overview</h2><div class="info"><div><small>Login ID</small><b>${esc(d.mobile||mobile)}</b></div><div><small>Product / Financial Year</small><b>${esc(title)}</b></div><div><small>License status</small><span class="pill ${tone}">${status}</span></div><div><small>Payment status</small><b>${payment}</b></div></div><div class="pay-metrics">${metric('Successful entries',used)}${metric('Failed entries',failed)}${metric('Free entries remaining',remaining)}</div><div class="quota-mini"><small>Free quota: ${used===null?'—':Math.min(used,limit??used)} / ${limit??'—'}</small><div class="quota-track" role="progressbar" aria-label="Free quota used" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small>Only successful entries count toward the free quota. ${failed===null?'Failed-entry total is not provided by this server response.':''}</small></div></section>`;
+  if(d.status==='active'||d.status==='inactive'||d.allowed){
+    $('sub').textContent=d.status==='active'?'Your paid license is active':d.status==='inactive'?'Your license is inactive':'Your free license is active';
+    const explain=d.status==='active'?'You can resume uploads in Excel for this product and year.':d.status==='inactive'?'This license has been deactivated. Contact the administrator.':remaining===null?'You can continue uploading while the server permits free access.':`You can complete ${remaining} more successful entries before payment is required.`;
+    $('body').innerHTML=`<div class="pay-shell">${info}<section class="pay-section pay-summary"><div class="pay-banner ${d.status==='inactive'?'warn':''}"><div><b>${status}</b><p>${explain}</p></div></div>${d.status==='inactive'?wa(d,'My ID is inactive. Please check my license.'):''}${refreshButton}</section></div>`;
     return;
   }
-  if(d.status==='inactive'){
-    $('sub').textContent='ID band hai';
-    $('body').innerHTML=info+`<div class="err">Ye ID admin ne band ki hai. Admin se sampark karein.</div>`+wa(d,'ID inactive hai, kripya check karein.');
-    return;
+  $('sub').textContent=d.utr_submitted?'Your payment reference is awaiting verification':'Free quota exhausted — payment required';
+  let qr='<div class="err">Payment details are unavailable. Contact the administrator.</div>';
+  const validUpi=typeof d.upi_link==='string'&&/^upi:\/\/pay\?/i.test(d.upi_link);
+  if(validUpi){
+    try{const img=await QRCode.toDataURL(d.upi_link,{width:500,margin:1});
+      qr=`<div class="qr"><img src="${img}" alt="UPI payment QR"></div><div class="amt">${money(d.amount)}</div><div class="muted">Payee: ${esc(d.payee_name||'—')}</div><a class="btn upi" href="${esc(d.upi_link)}">Pay with UPI app</a>`;
+    }catch{qr=`<div class="amt">${money(d.amount)}</div><div class="muted">QR could not be generated. Use the UPI app or contact admin.</div><a class="btn upi" href="${esc(d.upi_link)}">Pay with UPI app</a>`}
   }
-
-  $('sub').textContent=d.allowed?`Abhi ${d.free_limit-d.used} free entries baaki hain`:`${d.free_limit} free entries poori ho gayi hain`;
-  let qr=`<div class="err">QR abhi nahi ban saka: ${esc(d.pay_issue||'payment details set nahi hain')}.<br>Admin se sampark karein.</div>`;
-  if(d.upi_link){
-    const img=await QRCode.toDataURL(d.upi_link,{width:500,margin:1});
-    qr=`<div class="qr"><img src="${img}" alt="UPI QR"></div><div class="amt">₹${Number(d.amount).toLocaleString('en-IN')}</div><div class="muted">${esc(d.payee_name)}</div>
-        <a class="btn upi" href="${esc(d.upi_link)}">UPI App se Pay karein</a>`;
-  }
-  const payStep=d.upi_link?`QR scan karke <b>₹${Number(d.amount||0).toLocaleString('en-IN')}</b> pay karein.`:'Admin se payment details lekar pay karein.';
-  const utrBox=d.allowed?'':`<form class="utr" id="utrForm">
-      <label for="utr">Payment ke baad UTR / Reference No. (12 digit)</label>
-      <input id="utr" inputmode="numeric" autocomplete="off" maxlength="26" placeholder="जैसे 412345678901" required>
-      <button class="btn upi" id="utrBtn" type="submit">UTR Submit karein</button>
-      <div id="utrMsg" class="${d.utr_submitted?'okmsg':'muted'}">${d.utr_submitted?`✓ UTR ••••${esc(d.utr_last4)} mil chuka hai. Admin verify karke ID active karega. Galat ho to sahi UTR dobara bhejein.`:'UTR aapke UPI app mein payment details mein milta hai.'}</div>
-    </form>`;
-  $('body').innerHTML=info+qr+
-    `<ol class="steps"><li>${payStep}</li><li>Neeche UTR No. bharkar <b>Submit</b> karein.</li><li>Payment ka screenshot WhatsApp karein (verify ke liye).</li><li>Admin ID active karega, phir Excel mein upload dobara start karein.</li></ol>`+
-    utrBox+`<div id="waBox">${wa(d,waText(d,''))}</div>`+
-    `<button class="btn light" onclick="location.reload()">Status check karein</button>`;
-
+  const utrBox=`<form class="utr" id="utrForm"><label for="utr">Payment UTR / Reference number</label><input id="utr" inputmode="text" autocomplete="off" maxlength="26" placeholder="e.g. 412345678901" required><button class="btn upi" id="utrBtn" type="submit">Submit payment reference</button><div id="utrMsg" class="${d.utr_submitted?'okmsg':'muted'}">${d.utr_submitted?`Reference ending ••••${esc(d.utr_last4)} received. Admin verification is pending. Only correct it if necessary.`:'Find the reference number in your UPI app payment details.'}</div></form>`;
+  $('body').innerHTML=`<div class="pay-shell">${info}<section class="pay-section"><h2>${d.utr_submitted?'Payment submitted':'Complete payment'}</h2>${d.utr_submitted?'<div class="pay-banner">Do not pay again while verification is pending.</div>':qr}<ol class="steps"><li>Verify the payee and amount before paying.</li><li>Submit your UTR after payment.</li><li>Wait for admin verification before resuming uploads.</li></ol></section><section class="pay-section"><h2>Manual verification</h2>${utrBox}<div id="waBox">${wa(d,waText(d,''))}</div>${refreshButton}</section></div>`;
   const f=$('utrForm');
-  if(f)f.addEventListener('submit',async e=>{
+  f.addEventListener('submit',async e=>{
     e.preventDefault();
     const utr=$('utr').value.replace(/[^0-9A-Za-z]/g,'').toUpperCase();
-    if(!/^[0-9]{12}$/.test(utr)&&!/^[A-Z0-9]{12,22}$/.test(utr)){setUtrMsg('UTR galat lag raha hai. 12 digit UTR / Reference No. daalein.',false);return}
-    $('utrBtn').disabled=true;$('utrBtn').textContent='Bhej rahe hain...';
-    const {data:r,error:er}=await client.rpc('upload_submit_utr',{p_mobile:mobile,p_purpose:purpose,p_year:year,p_utr:utr});
-    $('utrBtn').disabled=false;$('utrBtn').textContent='UTR Submit karein';
-    if(er||r?.error){setUtrMsg(er?.message||r.error||'UTR save nahi hua',false);return}
-    setUtrMsg(`✓ UTR ••••${utr.slice(-4)} save ho gaya. Ab payment ka screenshot WhatsApp karein. Admin verify karke ID active karega.`,true);
-    $('utr').value='';
-    $('waBox').innerHTML=wa(d,waText(d,utr));
+    if(!/^[0-9]{12}$/.test(utr)&&!/^[A-Z0-9]{12,22}$/.test(utr)){setUtrMsg('Enter a valid 12-digit UTR or payment reference.',false);return}
+    $('utrBtn').disabled=true;$('utrBtn').textContent='Submitting...';
+    try{
+      const {data:r,error:er}=await client.rpc('upload_submit_utr',{p_mobile:mobile,p_purpose:purpose,p_year:year,p_utr:utr});
+      if(er||r?.error){setUtrMsg(er?.message||r.error||'Payment reference was not saved.',false);return}
+      setUtrMsg(`Reference ending ••••${utr.slice(-4)} saved. Send the payment screenshot to the admin for verification.`,true);
+      $('utr').value='';$('waBox').innerHTML=wa(d,waText(d,utr));$('sub').textContent='Your payment reference is awaiting verification';const paySection=document.querySelector('.pay-shell > section:nth-child(2)');if(paySection)paySection.innerHTML='<h2>Payment submitted</h2><div class="pay-banner">Do not pay again while admin verification is pending.</div>';
+    }catch{setUtrMsg('Unable to submit right now. Please try again.',false)}
+    finally{$('utrBtn').disabled=false;$('utrBtn').textContent='Submit payment reference'}
   });
 }
 function setUtrMsg(t,ok){const m=$('utrMsg');m.textContent=t;m.className=ok?'okmsg':'errmsg'}
 function waText(d,utr){
   const title=d.title||`${d.product_label}: ${d.fin_year}`;
-  return `Payment kar diya hai.\nLogin ID: ${d.mobile}\nProduct: ${title}\nAmount: ₹${d.amount}\nUTR: ${utr}\n(Screenshot attach hai)`;
+  return `Payment completed.\nLogin ID: ${d.mobile}\nProduct: ${title}\nAmount: ₹${d.amount}\nUTR: ${utr}\n(I will attach the screenshot)`;
 }
 function wa(d,text){
   const n=String(d.whatsapp||'').replace(/\D/g,'');
   if(!n)return '';
-  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${n.slice(-10)}?text=${encodeURIComponent(text)}">WhatsApp par bhejein</a>`;
+  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${n.slice(-10)}?text=${encodeURIComponent(text)}">Send screenshot via WhatsApp</a>`;
 }
-load();
+load().catch(()=>fail("Unable to load license information. Please try again."));
 </script>
 </body></html>

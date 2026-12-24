@@ -1,7 +1,7 @@
 // ============================================================
 // KRP · Suspicious upload activity popup (sirf ADMIN ko)
 // Dashboard khulte hi naye (bina dekhe) alerts ka popup.
-// "Baad mein" dabane par is session mein dobara nahi dikhega,
+// "Later" dabane par is session mein dobara nahi dikhega,
 // jab tak koi naya alert na aaye.
 // ============================================================
 (function () {
@@ -28,7 +28,7 @@
       const color = high ? "#dc3a34" : "#ef941b";
       const box = document.createElement("div");
       box.setAttribute("role", "alert");
-      box.style.cssText = `position:fixed;z-index:99999;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));background:#fff;color:#24364a;border:1px solid #e1e7ef;border-left:6px solid ${color};border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.25);padding:14px 14px 12px;font:13px/1.45 "Segoe UI",Arial,sans-serif`;
+      box.style.cssText = `position:fixed;z-index:99999;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;overflow-wrap:anywhere;background:#fff;color:#24364a;border:1px solid #e1e7ef;border-left:6px solid ${color};border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.25);padding:14px 14px 12px;font:13px/1.45 "Segoe UI",Arial,sans-serif`;
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <b style="font-size:15px;color:${color}">⚠ Suspicious Activity</b>
@@ -37,10 +37,10 @@
         <div style="margin:4px 0 8px;color:#53617a">${open.length} naye alert${open.length > 1 ? "s" : ""}${high ? ` · <b style="color:#dc3a34">${high} high</b>` : ""} (upload licenses)</div>
         <ul style="margin:0 0 10px;padding-left:18px">${open.slice(0, 4).map(a =>
           `<li style="margin:3px 0"><b>${esc(a.title)}</b> · ${esc(a.mobile)} <span style="color:#7a8598;font-size:11px">${esc(fmt(a.last_seen))}</span></li>`).join("")}
-          ${open.length > 4 ? `<li style="color:#7a8598">...aur ${open.length - 4}</li>` : ""}</ul>
+          ${open.length > 4 ? `<li style="color:#7a8598">...and ${open.length - 4}</li>` : ""}</ul>
         <div style="display:flex;gap:7px;justify-content:flex-end">
-          <button type="button" data-later style="border:1px solid #d6dce5;background:#fff;color:#344256;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer">Baad mein</button>
-          <button type="button" data-go style="border:0;background:${color};color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer">Alerts dekhein</button>
+          <button type="button" data-later style="border:1px solid #d6dce5;background:#fff;color:#344256;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer">Later</button>
+          <button type="button" data-go style="border:0;background:${color};color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer">View alerts</button>
         </div>`;
       const close = () => { try { sessionStorage.setItem(seenKey, `${open.length}|${latest}`); } catch (_) {} box.remove(); };
       box.querySelector("[data-x]").onclick = close;
