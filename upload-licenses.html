@@ -6,45 +6,52 @@
   <title>Upload Licenses · KRP Dashboard</title>
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh"><link rel="stylesheet" href="theme.css?v=47"><script src="theme.js?v=3"></script>
   
-<link rel="stylesheet" href="upload-license-theme.css?v=20261224-responsive">
+<link rel="stylesheet" href="upload-license-theme.css?v=20261225-premium">
 </head>
 <body class="krp-page krp-license-page">
+<div class="mobile-top"><button type="button" id="krpMenuToggle" class="mobile-menu-button" aria-label="Open navigation" aria-controls="sideNav" aria-expanded="false">☰</button><div class="mobile-brand"><span class="mobile-mark">K</span><b>KRP Automation</b></div><button type="button" class="mobile-menu-button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme"><span data-theme-icon>☾</span></button></div>
+<button type="button" id="krpNavBackdrop" class="nav-backdrop" aria-label="Close navigation" hidden></button>
 <aside class="sidebar" id="sideNav">
   <div class="sb-brand">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v12c0 11 8 19 18 23 10-4 18-12 18-23V10z" fill="#16a34a"/><path d="M24 6 9 12v10c0 9 6.6 15.8 15 19.3C32.4 37.8 39 31 39 22V12z" fill="#15935f"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b>Automation<br>Adda</b>
+    <div class="brand-title"><b>Automation Adda</b><small>KRP LICENSE MANAGER</small></div><button id="krpMenuClose" type="button" class="drawer-close" aria-label="Close navigation">×</button>
   </div>
-  <nav class="sb-nav">
-    <button class="nav-i on" type="button" data-section="dash" onclick="sideGo(this,'dash')"><span class="ni">&#127968;</span> Dashboard</button>
-    <button class="nav-i" type="button" data-section="all" onclick="sideGo(this,'all')"><span class="ni">&#128100;</span> Users</button>
-    <button class="nav-i" type="button" data-section="pending" onclick="sideGo(this,'pending')"><span class="ni">&#127915;</span> Licenses</button>
-    <button class="nav-i" type="button" data-section="entries" onclick="sideGo(this,'entries')"><span class="ni">&#129534;</span> Entries</button>
-    <button class="nav-i" type="button" data-section="products" onclick="sideGo(this,'products')"><span class="ni">&#128230;</span> Products</button>
-    <button class="nav-i" type="button" data-section="payment" onclick="sideGo(this,'payment')"><span class="ni">&#128179;</span> Payment Settings</button>
-    <button class="nav-i" type="button" data-section="alerts" onclick="sideGo(this,'alerts')"><span class="ni">&#128276;</span> Alerts</button>
-    <button class="nav-i" type="button" data-section="audit" onclick="sideGo(this,'audit')"><span class="ni">▤</span> Activity History</button>
-    <button class="nav-i" type="button" data-section="storage" onclick="sideGo(this,'storage')"><span class="ni">&#128451;</span> Storage</button>
+  <nav class="sb-nav" aria-label="Main navigation"><div class="nav-label">WORKSPACE</div>
+    <button class="nav-i on" type="button" data-section="dash" onclick="sideGo(this,'dash')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span> Dashboard</button>
+    <button class="nav-i" type="button" data-section="all" onclick="sideGo(this,'all')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></span> Users</button>
+    <button class="nav-i" type="button" data-section="pending" onclick="sideGo(this,'pending')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span> Payment Requests</button>
+    <button class="nav-i" type="button" data-section="entries" onclick="sideGo(this,'entries')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span> Entries</button>
+    <div class="nav-label">CONFIGURATION</div>
+    <button class="nav-i" type="button" data-section="products" onclick="sideGo(this,'products')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></svg></span> Products</button>
+    <button class="nav-i" type="button" data-section="payment" onclick="sideGo(this,'payment')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h6"/></svg></span> Payment Settings</button>
+    <button class="nav-i" type="button" data-section="alerts" onclick="sideGo(this,'alerts')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zM10 21h4"/></svg></span> Alerts</button>
+    <button class="nav-i" type="button" data-section="audit" onclick="sideGo(this,'audit')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 3"/></svg></span> Activity History</button>
+    <button class="nav-i" type="button" data-section="storage" onclick="sideGo(this,'storage')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 2 4 3 8 3s8-1 8-3V5M4 12v7c0 2 4 3 8 3s8-1 8-3v-7"/></svg></span> Storage</button>
+    <div class="nav-label">ACCOUNT &amp; SYSTEM</div>
+    <button class="nav-i" type="button" onclick="location.href='index.html'"><span class="ni">⌂</span> Main Dashboard</button>
+    <button class="nav-i" type="button" onclick="location.href='admin.html'"><span class="ni">♙</span> Access Control</button>
     <button class="nav-i" type="button" onclick="location.href='profile.html'"><span class="ni">&#9881;</span> Settings</button>
     <button class="nav-i" type="button" onclick="location.href='login.html'"><span class="ni">&#8617;</span> Logout</button>
   </nav>
+  <div class="sidebar-foot"><span class="sidebar-foot-icon">K</span><div><b>KRP Excel Automation</b><small>License administration</small></div></div>
 </aside>
 <div class="mainwrap">
 <main class="wrap" id="ulApp">
   <div class="board" id="board">
   <header class="top">
     <div class="top-head">
-      <div class="top-titles"><h1>License Management</h1><p class="top-sub" id="topSub">Manage users, licenses and payments</p></div>
+      <div class="top-titles"><h1>License Management</h1><p class="top-sub" id="topSub">KRP Excel Automation</p></div>
       <div class="admin-chip">
         <span class="ava">&#128100;</span>
         <span class="who"><b id="adminIdentity">Admin</b><span class="eml" id="adminEmail"></span></span>
-        <button class="btn light theme-btn" type="button" onclick="toggleKrpTheme()" aria-label="Toggle theme" title="Light / Dark"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button class="btn light theme-btn" type="button" data-theme-toggle aria-label="Toggle theme" title="Light / Dark"><span data-theme-icon>☾</span></button>
       </div>
     </div>
     <div class="top-actions">
       <button class="btn green" type="button" id="newLicenseBtn">+ Activate ID</button>
       <button class="btn light" type="button" id="refreshBtn" title="Refresh data">↻ Refresh</button>
-      <button class="btn light" type="button" onclick="location.href='admin.html'">Access Control</button>
-      <button class="btn light" type="button" id="paymentSettingsBtn">Payment Settings</button><button class="btn light" type="button" onclick="location.href='index.html'">Dashboard</button>
+      <button class="btn light compact-destination" type="button" onclick="location.href='admin.html'">Access Control</button>
+      <button class="btn light compact-destination" type="button" id="paymentSettingsBtn">Payment Settings</button><button class="btn light compact-destination" type="button" onclick="location.href='index.html'">Main Dashboard</button>
       <span class="upd" id="lastUpd"></span>
     </div>
   </header>
@@ -62,25 +69,30 @@
     <button class="btn tab cfg" data-tab="storage">🗄 Storage</button>
   </div>
 
+  <section class="dashboard-hero" id="dashHero">
+    <div class="hero-main"><span class="hero-kicker">PAYMENT WORK QUEUE</span><h2 id="heroPendingText">Review payment requests</h2><p>Verify payment references, activate licenses and monitor upload performance for the selected financial year.</p><div class="hero-actions"><button type="button" class="btn hero-primary" onclick="document.querySelector('.tab[data-tab=pending]').click()">Review payments</button><button type="button" class="btn hero-secondary" onclick="document.querySelector('.tab[data-tab=all]').click()">View users</button></div></div>
+    <div class="hero-data"><div class="hero-ring" id="heroRing" role="img" aria-label="Successful entry rate"><div><b id="heroSuccess">0%</b><small>Success rate</small></div></div><div class="hero-legend"><span><i class="legend-dot ok-dot"></i>Successful</span><span><i class="legend-dot bad-dot"></i>Failed</span></div></div>
+  </section>
   <section class="stats" id="statsBar">
     <div class="stat s-blue"><div class="s-hd"><div><small>Pending IDs</small><strong id="sPending">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div><div class="s-sub"><span class="dot"></span>Awaiting verification</div></div>
     <div class="stat s-green"><div class="s-hd"><div><small>Active IDs</small><strong id="sActive">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div><div class="s-sub"><span class="dot"></span>Paid licenses</div></div>
     <div class="stat s-orange"><div class="s-hd"><div><small>Users (Login ID)</small><strong id="sUsers">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="s-sub"><span class="dot"></span>Unique login IDs</div></div>
     <div class="stat s-purple"><div class="s-hd"><div><small>Successful Entries</small><strong id="sEntries">0</strong></div><span class="s-ic"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span></div><div class="s-sub"><span class="dot"></span>Selected financial year</div></div>
-      <div class="stat"><div class="s-hd"><div><small>Failed Entries</small><strong id="sFailed">0</strong></div><span class="s-ic">×</span></div><div class="s-sub">Excluded from quota</div></div>
-    <div class="stat"><div class="s-hd"><div><small>Free Licenses</small><strong id="sFree">0</strong></div><span class="s-ic">✓</span></div><div class="s-sub">Free access</div></div>
+      <div class="stat s-red"><div class="s-hd"><div><small>Failed Entries</small><strong id="sFailed">0</strong></div><span class="s-ic">×</span></div><div class="s-sub">Excluded from quota</div></div>
+    <div class="stat s-cyan"><div class="s-hd"><div><small>Free Licenses</small><strong id="sFree">0</strong></div><span class="s-ic">✓</span></div><div class="s-sub">Free access</div></div>
   </section>
-  <section class="overview" id="ovPanel">
-    <h3><span class="ov-h">&#128101;</span> Payment &amp; Activity Overview</h3>
+  <div class="dashboard-bottom" id="dashBottom"><section class="overview" id="ovPanel">
+    <div class="section-title"><div><h3>Payment overview</h3><p>Paid and outstanding license amounts</p></div><button class="btn sm soft" onclick="document.querySelector('.tab[data-tab=pending]').click()" type="button">Requests</button></div>
     <div class="ov-grid">
-      <div class="ov recv"><span class="ov-ic green">&#128179;</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
-      <div class="ov due"><span class="ov-ic orange">&#9993;</span><div><small>Pending Amount</small><strong id="sDue">₹0</strong></div></div>
+      <div class="ov recv"><span class="ov-ic green">₹</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
+      <div class="ov due"><span class="ov-ic orange">◷</span><div><small>Pending Amount</small><strong id="sDue">₹0</strong></div></div>
     </div>
+    <div class="payment-visual"><div class="payment-legend"><span><i class="legend-dot ok-dot"></i>Received</span><span><i class="legend-dot pending-dot"></i>Pending</span><b id="paymentShare">—</b></div><div class="payment-bar" aria-label="Payment amount distribution" role="img"><i id="receivedBar"></i><i id="dueBar"></i></div></div>
   </section>
   <section class="overview recent-activity" id="recentActivityPanel">
-    <h3><span class="ov-h">◷</span> Recent Activity</h3>
+    <div class="section-title"><div><h3>Recent activity</h3><p>Latest license updates</p></div><button class="btn sm soft" onclick="document.querySelector('.tab[data-tab=audit]').click()" type="button">View history</button></div>
     <div id="recentActivityList" class="recent-activity-list"><span class="muted">Loading...</span></div>
-  </section>
+  </section></div>
   </div>
 
   <section class="panel" id="listPanel">
@@ -377,6 +389,16 @@ function render(){
   const page=PAGES[state.tab];
   const isDash=state.tab==='dash';
   $('statsBar').classList.toggle('hidden',!isDash);
+  $('dashHero').classList.toggle('hidden',!isDash);$('dashBottom').classList.toggle('hidden',!isDash);
+  const succeeded=s.reduce((n,r)=>n+Number(r.success_entries||0),0),failed=s.reduce((n,r)=>n+Number(r.failed_entries||0),0),attempts=succeeded+failed;
+  const rate=attempts?Math.round(succeeded/attempts*100):0;
+  $('heroSuccess').textContent=attempts?rate+'%':'—';
+  const queue=s.filter(r=>r.license_status==='pending').length;$('heroPendingText').textContent=queue===0?'No payments awaiting review':queue===1?'1 payment awaiting review':queue.toLocaleString('en-IN')+' payments awaiting review';
+  $('heroRing').style.setProperty('--rate',rate+'%');$('heroRing').setAttribute('aria-label',attempts?rate+' percent successful entries':'No upload attempts');
+  const payTotals=totals(s),totalAmount=payTotals.received+payTotals.due,share=totalAmount?Math.round(payTotals.received/totalAmount*100):0;
+  $('paymentShare').textContent=totalAmount?share+'% received':'No amount recorded';
+  $('receivedBar').style.width=(totalAmount?share:0)+'%';$('dueBar').style.width=(totalAmount?100-share:0)+'%';
+  document.querySelectorAll('.mobile-dock [data-go],.mobile-dock [data-more]').forEach(b=>{const active=b.dataset.go===state.tab||(b.hasAttribute('data-more')&&!['dash','all','pending','entries'].includes(state.tab));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});
   $('ovPanel').classList.toggle('hidden',!isDash);$('recentActivityPanel').classList.toggle('hidden',!isDash);
   $('exportBtn').classList.toggle('hidden',!!page||isDash);
   $('listPanel').classList.toggle('hidden',!!page||isDash);
@@ -534,15 +556,15 @@ async function loadStorage(){
   const lim=500*1048576,db=Number(d.database_bytes||0),pct=Math.min(100,db/lim*100);
   const per=d.entries_rows?Math.round(d.entries_bytes/d.entries_rows):220;
   $('storageBox').innerHTML=`<div class="meter"><i style="width:${pct.toFixed(1)}%;${pct>80?'background:#dc3a34':''}"></i></div>
-    <div>Poora database: <b>${bytes(db)}</b> / 500 MB (Free plan) · ${pct.toFixed(1)}%</div>
+    <div>Total database: <b>${bytes(db)}</b> / 500 MB (Free plan) · ${pct.toFixed(1)}%</div>
     <div class="stor">
       <div><small>Detail entries</small><b>${Number(d.entries_rows).toLocaleString('en-IN')}</b> · ${bytes(d.entries_bytes)}</div>
-      <div><small>ID-wise totals (hamesha)</small><b>${Number(d.totals_rows).toLocaleString('en-IN')}</b> · ${bytes(d.totals_bytes)}</div>
+      <div><small>Retained ID-wise totals</small><b>${Number(d.totals_rows).toLocaleString('en-IN')}</b> · ${bytes(d.totals_bytes)}</div>
       <div><small>Licenses</small><b>${Number(d.licenses_rows).toLocaleString('en-IN')}</b> · ${bytes(d.licenses_bytes)}</div>
       <div><small>Alert events</small><b>${Number(d.events_rows).toLocaleString('en-IN')}</b> · ${bytes(d.events_bytes)}</div>
     </div>
-    <div>Sabse purani entry: <b>${d.oldest_entry?fmt(d.oldest_entry):'—'}</b> · Aakhri safai: ${d.last_purge_at?fmt(d.last_purge_at):'abhi nahi'}</div>
-    <div>Lagbhag <b>${per} bytes</b> per entry → 1 lakh entries ≈ <b>${bytes(per*100000)}</b></div>`;
+    <div>Oldest entry: <b>${d.oldest_entry?fmt(d.oldest_entry):'—'}</b> · Last cleanup: ${d.last_purge_at?fmt(d.last_purge_at):'Not yet'}</div>
+    <div>Approx. <b>${per} bytes</b> per entry → 100,000 entries ≈ <b>${bytes(per*100000)}</b></div>`;
 }
 $('storRefresh').onclick=loadStorage;
 $('purgeBtn').onclick=async()=>{
@@ -573,7 +595,7 @@ function entryRows(rows){
   return rows.map(r=>({'Time':xdt(r.created_at),'Mobile / Login ID':r.mobile,'Purpose':r.purpose,'Year':r.fin_year,'Application No.':r.app_no||'',
     'Result':r.success?'Success':'Failed','Claim ID':r.claim_id||'','Remark':r.remark||''}));
 }
-function sheet(rows){const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'':'Koi record nahi'}]);
+function sheet(rows){const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'':'No records found'}]);
   const keys=Object.keys(rows[0]||{'':''});ws['!cols']=keys.map(k=>({wch:Math.min(45,Math.max(k.length,...rows.slice(0,300).map(r=>String(r[k]??'').length))+2)}));return ws}
 async function fetchAllEntries(){
   const all=[];const size=1000;
@@ -935,10 +957,10 @@ window.addEventListener('resize',fitSoon);
 new MutationObserver(fitSoon).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 boot();
 </script>
-<nav class="mobile-dock" aria-label="License navigation"><button type="button" data-go="dash"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>◷</span>Pending</button><button type="button" data-go="entries"><span>▧</span>Entries</button><button type="button" data-go="payment"><span>⚙</span>Settings</button></nav>
-<script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab)tab.click();});</script>
+<nav class="mobile-dock" aria-label="Quick navigation"><button type="button" data-go="dash" class="active" aria-current="page"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>₹</span>Payments</button><button type="button" data-go="entries"><span>▤</span>Entries</button><button type="button" data-more><span>☰</span>More</button></nav>
+<script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab){tab.click();window.scrollTo({top:0,behavior:"auto"});}});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script>
-</body></html>
+<script src="krp-ui.js?v=20261225"></script></body></html>
 
 
 

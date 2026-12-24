@@ -25,22 +25,24 @@
       if (dismissed === `${open.length}|${latest}`) return;
 
       const high = open.filter(a => a.severity === "high").length;
-      const color = high ? "#dc3a34" : "#ef941b";
+      const dark = document.documentElement.classList.contains("krp-dark-theme");
+      const color = high ? (dark ? "#ff9ab1" : "#bd3855") : (dark ? "#ffc675" : "#9a6018");
+      const surface=dark?"#172337":"#fff",ink=dark?"#eaf1ff":"#192b44",muted=dark?"#a2b2c8":"#61738c",line=dark?"#34455e":"#d9e3ec";
       const box = document.createElement("div");
       box.setAttribute("role", "alert");
-      box.style.cssText = `position:fixed;z-index:99999;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;overflow-wrap:anywhere;background:#fff;color:#24364a;border:1px solid #e1e7ef;border-left:6px solid ${color};border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.25);padding:14px 14px 12px;font:13px/1.45 "Segoe UI",Arial,sans-serif`;
+      box.style.cssText = `position:fixed;z-index:99999;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;overflow-wrap:anywhere;background:${surface};color:${ink};border:1px solid ${line};border-left:6px solid ${color};border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:17px 17px 15px;font:14px/1.5 "Segoe UI",Arial,sans-serif`;
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <b style="font-size:15px;color:${color}">⚠ Suspicious Activity</b>
-          <button type="button" data-x style="border:0;background:none;font-size:18px;cursor:pointer;color:#7a8598">×</button>
+          <button type="button" data-x style="border:0;background:none;font-size:18px;cursor:pointer;color:${muted}">×</button>
         </div>
-        <div style="margin:4px 0 8px;color:#53617a">${open.length} naye alert${open.length > 1 ? "s" : ""}${high ? ` · <b style="color:#dc3a34">${high} high</b>` : ""} (upload licenses)</div>
+        <div style="margin:4px 0 8px;color:${muted}">${open.length} new alert${open.length > 1 ? "s" : ""}${high ? ` · <b style="color:${color}">${high} high</b>` : ""} (upload licenses)</div>
         <ul style="margin:0 0 10px;padding-left:18px">${open.slice(0, 4).map(a =>
-          `<li style="margin:3px 0"><b>${esc(a.title)}</b> · ${esc(a.mobile)} <span style="color:#7a8598;font-size:11px">${esc(fmt(a.last_seen))}</span></li>`).join("")}
-          ${open.length > 4 ? `<li style="color:#7a8598">...and ${open.length - 4}</li>` : ""}</ul>
+          `<li style="margin:3px 0"><b>${esc(a.title)}</b> · ${esc(a.mobile)} <span style="color:${muted};font-size:11px">${esc(fmt(a.last_seen))}</span></li>`).join("")}
+          ${open.length > 4 ? `<li style="color:${muted}">...and ${open.length - 4}</li>` : ""}</ul>
         <div style="display:flex;gap:7px;justify-content:flex-end">
-          <button type="button" data-later style="border:1px solid #d6dce5;background:#fff;color:#344256;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer">Later</button>
-          <button type="button" data-go style="border:0;background:${color};color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer">View alerts</button>
+          <button type="button" data-later style="border:1px solid ${line};background:${surface};color:${ink};border-radius:8px;min-height:42px;padding:9px 13px;font-weight:700;cursor:pointer">Later</button>
+          <button type="button" data-go style="border:0;background:${color};color:${dark?"#151c28":"#fff"};border-radius:8px;min-height:42px;padding:9px 13px;font-weight:800;cursor:pointer">View alerts</button>
         </div>`;
       const close = () => { try { sessionStorage.setItem(seenKey, `${open.length}|${latest}`); } catch (_) {} box.remove(); };
       box.querySelector("[data-x]").onclick = close;

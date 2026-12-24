@@ -5,11 +5,11 @@
   <meta name="robots" content="noindex">
   <title>ID Activation Payment · KRP</title>
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh">
-  <link rel="stylesheet" href="upload-license-theme.css?v=20261224-responsive">
+  <link rel="stylesheet" href="upload-license-theme.css?v=20261225-premium">
 </head>
 <body class="krp-page krp-pay-page">
 <main class="pay-wrap">
-  <header class="pay-header"><img class="logo" src="icon-192.png" alt="KRP"><div><h1>License &amp; Payment</h1><p class="sub" id="sub" aria-live="polite">Checking your license...</p></div></header>
+  <header class="pay-header"><div class="pay-brand"><span class="pay-brand-mark" aria-hidden="true">K</span><div><span class="page-kicker">KRP EXCEL AUTOMATION</span><h1>License &amp; Payment</h1><p class="sub" id="sub" aria-live="polite">Checking your license...</p></div></div><button type="button" class="btn theme-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon>☾</span></button></header>
   <div id="body" aria-live="polite"></div>
   <footer class="pay-footer">KRP Excel Automation · License Management</footer>
 </main>
@@ -41,7 +41,7 @@ async function load(){
   const tone=d.status==='active'?'active':d.status==='inactive'?'inactive':d.allowed?'free':'pending';
   const payment=d.status==='active'?'Approved':d.status==='inactive'?'Contact admin':d.allowed?'Not required':d.utr_submitted?'Awaiting verification':'Payment required';
   const pct=limit===null||used===null?0:limit===0?100:Math.max(0,Math.min(100,used/limit*100));
-  const info=`<section class="pay-section pay-summary"><h2>License overview</h2><div class="info"><div><small>Login ID</small><b>${esc(d.mobile||mobile)}</b></div><div><small>Product / Financial Year</small><b>${esc(title)}</b></div><div><small>License status</small><span class="pill ${tone}">${status}</span></div><div><small>Payment status</small><b>${payment}</b></div></div><div class="pay-metrics">${metric('Successful entries',used)}${metric('Failed entries',failed)}${metric('Free entries remaining',remaining)}</div><div class="quota-mini"><small>Free quota: ${used===null?'—':Math.min(used,limit??used)} / ${limit??'—'}</small><div class="quota-track" role="progressbar" aria-label="Free quota used" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small>Only successful entries count toward the free quota. ${failed===null?'Failed-entry total is not provided by this server response.':''}</small></div></section>`;
+  const info=`<section class="pay-section pay-summary"><h2>License overview</h2><div class="info"><div><small>Login ID</small><b>${esc(d.mobile||mobile)}</b></div><div><small>Product / Financial Year</small><b>${esc(title)}</b></div><div><small>License status</small><span class="pill ${tone}">${status}</span></div><div><small>Payment status</small><b>${payment}</b></div></div><div class="pay-metrics">${metric('Successful entries',used)}${metric('Failed entries',failed)}${metric('Free entries remaining',remaining)}</div><div class="pay-quota"><div class="quota-mini"><small>Free quota: ${used===null?'—':Math.min(used,limit??used)} / ${limit??'—'}</small><div class="quota-track" role="progressbar" aria-label="Free quota used" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small>Only successful entries count toward the free quota. ${failed===null?'Failed-entry total is not provided by this server response.':''}</small></div></div></section>`;
   if(d.status==='active'||d.status==='inactive'||d.allowed){
     $('sub').textContent=d.status==='active'?'Your paid license is active':d.status==='inactive'?'Your license is inactive':'Your free license is active';
     const explain=d.status==='active'?'You can resume uploads in Excel for this product and year.':d.status==='inactive'?'This license has been deactivated. Contact the administrator.':remaining===null?'You can continue uploading while the server permits free access.':`You can complete ${remaining} more successful entries before payment is required.`;
@@ -85,4 +85,4 @@ function wa(d,text){
 }
 load().catch(()=>fail("Unable to load license information. Please try again."));
 </script>
-</body></html>
+<script src="krp-ui.js?v=20261225"></script></body></html>

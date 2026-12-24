@@ -5,11 +5,11 @@
   <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
   <title>Access Control · KRP Dashboard</title>
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh"><link rel="stylesheet" href="theme.css?v=47"><script src="theme.js?v=3"></script>
-  <link rel="stylesheet" href="upload-license-theme.css?v=20261224-responsive">
+  <link rel="stylesheet" href="upload-license-theme.css?v=20261225-premium">
 </head>
 <body class="krp-page krp-access-page">
 <main class="wrap">
-  <header class="top"><div><h1>Admin · Access Control</h1><p id="adminIdentity">Admin verification...</p></div><div class="top-actions"><button class="btn light theme-admin" type="button" onclick="toggleKrpTheme()" aria-label="Toggle theme">◐</button><button class="btn light" onclick="location.href='upload-licenses.html'">Upload Licenses</button><button class="btn light" onclick="location.href='index.html'">← Dashboard</button></div></header>
+  <header class="top"><div><div class="page-kicker">KRP / ADMINISTRATION</div><h1>Access Control</h1><p id="adminIdentity">Admin verification...</p></div><div class="top-actions"><button class="btn light theme-admin" type="button" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon>☾</span></button><button class="btn light" onclick="location.href='upload-licenses.html'">Upload Licenses</button><button class="btn light" onclick="location.href='index.html'">← Dashboard</button></div></header>
   <div class="tabs"><button class="btn tab active" data-filter="requests">Requests</button><button class="btn tab" data-filter="users">All Users</button></div>
   <section class="stats"><div class="stat"><small>Pending</small><strong id="sPending">0</strong></div><div class="stat"><small>Approved</small><strong id="sApproved">0</strong></div><div class="stat"><small>Declined</small><strong id="sDeclined">0</strong></div><div class="stat"><small>Blocked</small><strong id="sBlocked">0</strong></div></section>
   <section class="panel"><div class="toolbar"><strong id="listTitle">Access Requests</strong><input id="search" placeholder="Search name or email"></div><div id="list" class="list"><div class="empty">Loading...</div></div></section>
@@ -72,6 +72,6 @@ window.manage=(uid,decision,isUser)=>{
 $('accessForm').addEventListener('submit',async e=>{e.preventDefault();const args={target_user:$('targetUser').value,new_status:$('status').value,expiry_at:$('expiry').value?new Date($('expiry').value).toISOString():null,contact_mobile:$('mobile').value.trim(),allow_view:$('canView').checked,allow_create:$('canCreate').checked,allow_edit:$('canEdit').checked,allow_delete:$('canDelete').checked,allow_settings:$('canSettings').checked,section_data_entry:$('secEntry').checked,section_tracker:$('secTracker').checked,section_dashboard:$('secDashboard').checked,section_notepad:$('secNotepad').checked,section_transactions:$('secTransactions').checked,section_udhari:$('secUdhari').checked,section_expenses:$('secExpenses').checked,note_text:$('note').value.trim()};const {error}=await client.rpc('admin_set_user_access',args);if(error){msg(error.message);return}$('modal').classList.remove('open');msg('Access updated');await load()});
 $('cancel').onclick=()=>$('modal').classList.remove('open');$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});$('search').addEventListener('input',render);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(!b.dataset.filter)return;document.querySelectorAll('.tab[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.mode=b.dataset.filter;render()}));boot();
 </script>
-</body></html>
+<script src="krp-ui.js?v=20261225"></script></body></html>
 
 
