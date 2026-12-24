@@ -128,3 +128,118 @@ html.krp-dark-theme .pay-banner.warn,html.krp-dark-theme .pay-section .errmsg,ht
 @media(prefers-reduced-motion:reduce){body.krp-page *,body.krp-page *::before,body.krp-page *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 html body.krp-page .hidden,html body.krp-page .stats.hidden,html body.krp-page .panel.hidden,html body.krp-page .overview.hidden,html body.krp-page .dashboard-hero.hidden,html body.krp-page .dashboard-bottom.hidden{display:none!important}
 html body.krp-license-page.krp-nav-open{overflow:hidden!important;touch-action:none}html body.krp-license-page.krp-nav-open .sidebar{touch-action:pan-y}
+
+/* 2026-12-25 — Light/Dark contrast repair.
+   This final layer is intentionally scoped to KRP pages and their actual IDs.
+   It also overrides -webkit-text-fill-color from the host theme.css, which can
+   otherwise leave dark text on a correctly colored dark surface. */
+html:not(.krp-dark-theme) body.krp-page{
+  --krp-bg:#f2f6f7;--krp-panel:#ffffff;--krp-text:#142b3b;--krp-muted:#526b7a;
+  --krp-line:#dbe5e8;--krp-field:#f8fafb;--krp-accent:#086a56;--krp-soft:#e5f5ef;
+  --hero-bg:#edf9f5;--hero-edge:#d8f1e9;--hero-border:#a8d8ca;
+  --hero-title:#123e38;--hero-copy:#305c56;--hero-kicker:#086a56;
+  --hero-ok:#087f62;--hero-bad:#c54d6a;--hero-neutral:#b8cdc8;
+  --hero-core:#ffffff;--hero-value:#113f37;--hero-core-copy:#3b625c;
+  --hero-button:#086b57;--hero-button-text:#ffffff;--hero-secondary:#ffffff;
+  --hero-secondary-text:#075f4f;--hero-secondary-border:#90c6b8;--hero-decoration:#087f6210;
+  background:var(--krp-bg)!important;color:var(--krp-text)!important;color-scheme:light!important;
+}
+html.krp-dark-theme body.krp-page{
+  --krp-bg:#0b1220;--krp-panel:#141e2f;--krp-text:#f0f5ff;--krp-muted:#aabbd0;
+  --krp-line:#2c3b51;--krp-field:#101929;--krp-accent:#66e2b0;--krp-soft:#1c4139;
+  --hero-bg:#142b38;--hero-edge:#1e4350;--hero-border:#366573;
+  --hero-title:#f2fff9;--hero-copy:#c1dedc;--hero-kicker:#9af0cf;
+  --hero-ok:#53e0ae;--hero-bad:#f48fa4;--hero-neutral:#526b7c;
+  --hero-core:#152d3a;--hero-value:#f2fff9;--hero-core-copy:#c2d9dd;
+  --hero-button:#74e8b8;--hero-button-text:#103c31;--hero-secondary:#213e4a;
+  --hero-secondary-text:#ebfff8;--hero-secondary-border:#5d8e97;--hero-decoration:#b6f7e50c;
+  background:var(--krp-bg)!important;color:var(--krp-text)!important;color-scheme:dark!important;
+}
+/* Headings/labels receive explicit text-fill rather than inheriting global themes. */
+html body.krp-page #ulApp :is(.top h1,#viewHeading,.stat strong,.overview h3,.ov strong,.toolbar strong,.pagehead h2,.box2 h3,.card strong,.recent-row b),
+html body.krp-page.krp-access-page :is(.top h1,.stat strong,.toolbar strong,.card strong,.box h2),
+html body.krp-page.krp-pay-page :is(.pay-header h1,.pay-section h2,.info b,.pay-metric b){
+  color:var(--krp-text)!important;-webkit-text-fill-color:var(--krp-text)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp :is(.top-sub,.upd,.year-control label,.stat small,.stat .s-sub,.overview small,.section-title p,.recent-row small,.card .muted,.idrow .muted,.box2 .muted,.pagehead .muted,.quota-mini small),
+html body.krp-page.krp-access-page :is(.top p,.stat small,.identity span,.muted),
+html body.krp-page.krp-pay-page :is(.pay-header .sub,.info small,.pay-metric small,.quota-mini small,.steps,.muted,.pay-footer){
+  color:var(--krp-muted)!important;-webkit-text-fill-color:var(--krp-muted)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp :is(.stat,.overview,.panel,.list .card,.idrow,.alert,.box2),
+html body.krp-page.krp-access-page :is(.stat,.panel,.list .card,.box),
+html body.krp-page.krp-pay-page .pay-section{
+  background-color:var(--krp-panel)!important;color:var(--krp-text)!important;border-color:var(--krp-line)!important;
+}
+html body.krp-page #ulApp :is(input:not([type=checkbox]),select,textarea),
+html body.krp-page.krp-access-page :is(input:not([type=checkbox]),select,textarea),
+html body.krp-page.krp-pay-page :is(input:not([type=checkbox]),select,textarea){
+  background:var(--krp-field)!important;border-color:var(--krp-line)!important;color:var(--krp-text)!important;-webkit-text-fill-color:var(--krp-text)!important;
+}
+html body.krp-page #ulApp input::placeholder,html body.krp-page #ulApp textarea::placeholder,
+html body.krp-page.krp-access-page input::placeholder,html body.krp-page.krp-pay-page input::placeholder{
+  color:var(--krp-muted)!important;-webkit-text-fill-color:var(--krp-muted)!important;opacity:.9!important;
+}
+/* Light hero is now genuinely light, not a dark-green rectangle. */
+html body.krp-page #ulApp #dashHero{
+  background:radial-gradient(ellipse at 90% 0,var(--hero-edge),transparent 68%),linear-gradient(120deg,var(--hero-bg),var(--hero-edge))!important;
+  border:1px solid var(--hero-border)!important;color:var(--hero-title)!important;-webkit-text-fill-color:var(--hero-title)!important;
+  opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero::after{
+  border-color:var(--hero-decoration)!important;box-shadow:0 0 0 35px var(--hero-decoration),0 0 0 70px var(--hero-decoration)!important;
+}
+html body.krp-page #ulApp #dashHero #heroPendingText{
+  color:var(--hero-title)!important;-webkit-text-fill-color:var(--hero-title)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero .hero-main p,
+html body.krp-page #ulApp #dashHero .hero-legend,
+html body.krp-page #ulApp #dashHero .hero-legend span{
+  color:var(--hero-copy)!important;-webkit-text-fill-color:var(--hero-copy)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero .hero-main .hero-kicker{
+  color:var(--hero-kicker)!important;-webkit-text-fill-color:var(--hero-kicker)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero #heroRing{
+  background:conic-gradient(var(--hero-ok) 0 var(--rate),var(--hero-bad) var(--rate) 100%)!important;
+  box-shadow:0 0 0 1px var(--hero-border),0 6px 18px #102e3b18!important;
+}
+html body.krp-page #ulApp #dashHero #heroRing[aria-label="No upload attempts"]{background:var(--hero-neutral)!important}
+html body.krp-page #ulApp #dashHero #heroRing>div{background:var(--hero-core)!important}
+html body.krp-page #ulApp #dashHero #heroRing #heroSuccess{
+  color:var(--hero-value)!important;-webkit-text-fill-color:var(--hero-value)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero #heroRing small{
+  color:var(--hero-core-copy)!important;-webkit-text-fill-color:var(--hero-core-copy)!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp #dashHero .hero-legend .ok-dot{background:var(--hero-ok)!important}
+html body.krp-page #ulApp #dashHero .hero-legend .bad-dot{background:var(--hero-bad)!important}
+html body.krp-page #ulApp #dashHero .hero-actions .hero-primary{
+  background:var(--hero-button)!important;border-color:var(--hero-button)!important;color:var(--hero-button-text)!important;-webkit-text-fill-color:var(--hero-button-text)!important;text-shadow:none!important;
+}
+html body.krp-page #ulApp #dashHero .hero-actions .hero-secondary{
+  background:var(--hero-secondary)!important;border-color:var(--hero-secondary-border)!important;color:var(--hero-secondary-text)!important;-webkit-text-fill-color:var(--hero-secondary-text)!important;text-shadow:none!important;
+}
+html body.krp-page #ulApp #dashHero .hero-data{border-color:var(--hero-border)!important}
+@media(max-width:600px){
+  html body.krp-page #ulApp #dashHero .hero-data{background:color-mix(in srgb,var(--hero-core) 38%,transparent)!important}
+}
+/* Preserve semantic accent colors and guard status badge/button text in dark mode. */
+html.krp-dark-theme body.krp-page #ulApp :is(.pill.active,.pill.free,.pill.pending,.pill.inactive),
+html.krp-dark-theme body.krp-page.krp-access-page .pill,
+html.krp-dark-theme body.krp-page.krp-pay-page .pill{
+  -webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important;
+}
+html body.krp-page #ulApp .btn,html body.krp-page.krp-access-page .btn,html body.krp-page.krp-pay-page .btn,
+html body.krp-page .mobile-dock button,html body.krp-page #sideNav .nav-i{
+  -webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+html body.krp-page #ulApp #dashHero .hero-actions .hero-primary{-webkit-text-fill-color:var(--hero-button-text)!important}
+html body.krp-page #ulApp #dashHero .hero-actions .hero-secondary{-webkit-text-fill-color:var(--hero-secondary-text)!important}
+html body.krp-page.krp-pay-page .pay-metric:first-child b{color:var(--krp-accent)!important;-webkit-text-fill-color:var(--krp-accent)!important}
+html body.krp-page.krp-pay-page .pay-metric:nth-child(2) b{color:var(--krp-red)!important;-webkit-text-fill-color:var(--krp-red)!important}
+/* Keep the license page's canvas in sync with the scoped theme colors. */
+html body.krp-page.krp-license-page .mainwrap,html body.krp-page.krp-license-page #ulApp,
+html body.krp-page.krp-license-page #ulApp .board{
+  background:transparent!important;color:var(--krp-text)!important;
+}
