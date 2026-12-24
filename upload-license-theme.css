@@ -243,3 +243,89 @@ html body.krp-page.krp-license-page .mainwrap,html body.krp-page.krp-license-pag
 html body.krp-page.krp-license-page #ulApp .board{
   background:transparent!important;color:var(--krp-text)!important;
 }
+
+/* Theme-independent license workspace dimensions.
+   Keep the host application's dark-theme .wrap/.board/.top defaults away
+   from this dashboard. The same outer sizing rules apply in both themes. */
+html:root body.krp-page.krp-license-page {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+}
+html:root body.krp-page.krp-license-page > .mainwrap {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: calc(100% - var(--nav-width)) !important;
+  inline-size: calc(100% - var(--nav-width)) !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+  margin: 0 0 0 var(--nav-width) !important;
+  padding: 0 !important;
+}
+html:root body.krp-page.krp-license-page > .mainwrap > main#ulApp.wrap,
+html:root body.krp-page.krp-license-page #ulApp > #board.board {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  flex: 1 1 auto !important;
+}
+html:root body.krp-page.krp-license-page > .mainwrap > main#ulApp.wrap {
+  padding: 28px 32px 40px !important;
+}
+html:root body.krp-page.krp-license-page #ulApp > #board.board {
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html:root body.krp-page.krp-license-page #ulApp > #board.board > header.top {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  inline-size: 100% !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-width: 0 !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 17px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--krp-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width:1350px) {
+  html:root body.krp-page.krp-license-page > .mainwrap > main#ulApp.wrap {
+    padding: 23px 24px 34px !important;
+  }
+}
+@media (max-width:900px) {
+  html:root body.krp-page.krp-license-page > .mainwrap {
+    width: 100% !important;
+    inline-size: 100% !important;
+    margin: 0 !important;
+  }
+  html:root body.krp-page.krp-license-page > .mainwrap > main#ulApp.wrap {
+    padding: 22px 18px 35px !important;
+  }
+  html:root body.krp-page.krp-license-page #ulApp > #board.board > header.top {
+    padding: 0 0 13px !important;
+  }
+}
+@media (max-width:600px) {
+  html:root body.krp-page.krp-license-page > .mainwrap > main#ulApp.wrap {
+    padding: 16px 12px 28px !important;
+  }
+}
