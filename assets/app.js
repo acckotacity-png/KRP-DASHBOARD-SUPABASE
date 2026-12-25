@@ -5315,7 +5315,20 @@
 
     function setRecordsDateOptions(selectEl, dateValue, selectedValue) {
         if (!selectEl) return;
-        selectEl.innerHTML = buildRecordsDateOptions_(dateValue, selectedValue);
+        const baseDate = parseRecordsDate_(dateValue) || new Date();
+        const selected = (selectedValue || '').trim();
+        const seen = new Set();
+        const fragment = document.createDocumentFragment();
+        const addOption = (label, isSelected) => fragment.appendChild(new Option(label, label, false, isSelected));
+        for (let offset = -90; offset <= 90; offset++) {
+            const d = new Date(baseDate);
+            d.setDate(d.getDate() + offset);
+            const label = formatRecordsDate_(d);
+            seen.add(label);
+            addOption(label, selected ? selected === label : offset === 0);
+        }
+        if (selected && !seen.has(selected)) fragment.insertBefore(new Option(selected, selected, false, true), fragment.firstChild);
+        selectEl.replaceChildren(fragment);
     }
 
     function shiftRecordsMonth_(date, offset) {
@@ -5342,7 +5355,19 @@
 
     function setRecordsMonthOptions(selectEl, dateValue, selectedValue) {
         if (!selectEl) return;
-        selectEl.innerHTML = buildRecordsMonthOptions_(dateValue, selectedValue);
+        const baseDate = parseRecordsDate_(dateValue) || new Date();
+        const selected = (selectedValue || '').trim();
+        const seen = new Set();
+        const fragment = document.createDocumentFragment();
+        const addOption = (label, isSelected) => fragment.appendChild(new Option(label, label, false, isSelected));
+        for (let offset = -3; offset <= 3; offset++) {
+            const monthDate = shiftRecordsMonth_(baseDate, offset);
+            const label = RECORDS_MONTH_FORMAT.format(monthDate).replace(/\s+/g, '-');
+            seen.add(label.toLowerCase());
+            addOption(label, selected ? selected === label : offset === 0);
+        }
+        if (selected && !seen.has(selected.toLowerCase())) fragment.insertBefore(new Option(selected, selected, false, true), fragment.firstChild);
+        selectEl.replaceChildren(fragment);
     }
 
     function getRecordsTrackerFilters() {
@@ -6414,6 +6439,7 @@
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 3500);
     }
+
 
 
 
