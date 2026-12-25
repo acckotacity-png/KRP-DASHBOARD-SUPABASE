@@ -32,7 +32,7 @@ html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
   <title>KRP Transaction Ledger</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="theme.css?v=47"><script src="theme.js?v=3"></script>
+  <link rel="stylesheet" href="theme.css?v=20261024-10"><script src="theme.js?v=3"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -782,8 +782,13 @@ html.krp-dark-theme .btn-bell i,html.krp-dark-theme .btn-delete i{color:#FF6B81!
 html.krp-dark-theme .btn-sms i,html.krp-dark-theme .btn-config i{color:#38BDF8!important}
 html.krp-dark-theme .btn-print i{color:#F1F5F9!important}
 html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
-</head>
-<body>
+<style id="krp-dark-final">
+body.krp-transaction-dark,body.krp-transaction-dark .app-container,body.krp-transaction-dark .dashboard,body.krp-transaction-dark .table-wrapper{background:#06111a!important;color:#d4dee7!important}
+body.krp-transaction-dark .app-container{border-color:#2b3a47!important;box-shadow:0 10px 25px rgba(0,0,0,.45)!important}
+body.krp-transaction-dark .crm-header,body.krp-transaction-dark .dash-card,body.krp-transaction-dark .ledger-card,body.krp-transaction-dark .ledger-row{background:#0b1924!important;color:#d4dee7!important;border-color:#2b3a47!important}
+body.krp-transaction-dark .header-actions button{background:#102b35!important;color:#e8fff5!important;border-color:#2b5961!important}
+</style></head>
+<body class="krp-transaction-dark">
 
 <div class="app-container" id="app">
   <div class="crm-header">
@@ -1372,10 +1377,12 @@ html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
     }
     let html = '';
     visible.forEach((rec, idx) => {
+      const recordId = JSON.stringify(String(rec.id));
+      const monthArg = JSON.stringify(String(rec.month || ''));
       html += `<tr>
         <td><span class="badge-id">${idx + 1}</span></td>
-        <td>${rec.date}</td>
-        <td><span class="month-link" onclick="openMonthLedger('${rec.month}')"><i class="far fa-folder" style="margin-right:3px;"></i>${rec.month}</span></td>
+        <td>${escapeTxnHtml(rec.date)}</td>
+        <td><span class="month-link" onclick='openMonthLedger(${monthArg})'><i class="far fa-folder" style="margin-right:3px;"></i>${escapeTxnHtml(rec.month)}</span></td>
         <td class="id-cell">${rec.totalId}</td>
         <td class="number-cell">₹${rec.workingAmt.toFixed(2)}</td>
         <td class="number-cell">₹${rec.transferAmt.toFixed(2)}</td>
@@ -1383,13 +1390,11 @@ html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
         <td class="number-cell">₹${rec.otherAmt.toFixed(2)}</td>
         <td class="number-cell pending-cell">₹${rec.totalPending.toFixed(2)}</td>
         <td class="number-cell remaining-cell">₹${rec.remainingAmt.toFixed(2)}</td>
-        <td class="remarks-cell">${rec.remarks || '-'}<small class="remarks-meta">By ${rec.createdBy||'-'} · ${rec.timestamp||'-'}</small></td>
-        <td class="actions-cell">
-          <div class="col-actions" style="justify-content: center;">
-            <button class="edit-btn" onclick='editRecord(${JSON.stringify(String(rec.id))})' title="Edit entry" aria-label="Edit entry"><i class="fas fa-pen"></i></button>
-            <button class="delete-btn" onclick='deleteRecord(${JSON.stringify(String(rec.id))})' title="Delete entry" aria-label="Delete entry"><i class="fas fa-trash"></i></button>
-          </div>
-        </td>
+        <td class="remarks-cell">${escapeTxnHtml(rec.remarks || '-')}<small class="remarks-meta">By ${escapeTxnHtml(rec.createdBy || '-')} · ${escapeTxnHtml(rec.timestamp || '-')}</small></td>
+        <td class="actions-cell"><div class="col-actions" style="justify-content: center;">
+          <button class="edit-btn" onclick='editRecord(${recordId})' title="Edit entry" aria-label="Edit entry"><i class="fas fa-pen"></i></button>
+          <button class="delete-btn" onclick='deleteRecord(${recordId})' title="Delete entry" aria-label="Delete entry"><i class="fas fa-trash"></i></button>
+        </div></td>
       </tr>`;
     });
     tbody.innerHTML = html;
@@ -1557,9 +1562,15 @@ html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
 
   function updateStatus(msg, type = 'normal') {
     const el = document.getElementById('statusMessage');
-    if (type === 'loading') el.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> ' + msg;
-    else if (type === 'error') el.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + msg;
-    else el.innerHTML = '<i class="fas fa-circle" style="color:#1a73e8; font-size:0.5rem;"></i> ' + msg;
+    if (!el) return;
+    const icon = document.createElement('i');
+    if (type === 'loading') icon.className = 'fas fa-spinner fa-pulse';
+    else if (type === 'error') icon.className = 'fas fa-exclamation-circle';
+    else {
+      icon.className = 'fas fa-circle';
+      icon.style.cssText = 'color:#1a73e8;font-size:0.5rem';
+    }
+    el.replaceChildren(icon, document.createTextNode(' ' + String(msg == null ? '' : msg)));
     el.className = 'status-msg ' + (type !== 'normal' ? type : '');
   }
 
@@ -1608,6 +1619,13 @@ html.krp-dark-theme .btn-edit i{color:#93C5FD!important}</style>
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
