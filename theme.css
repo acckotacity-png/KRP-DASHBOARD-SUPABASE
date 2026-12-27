@@ -1364,3 +1364,29 @@ html.krp-dark-theme #statsArea .stat-pair-card:nth-child(2) .stat-pair-item:firs
   html.krp-dark-theme #statsArea .stat-pair-item .stat-count{font-size:17px!important}
   html.krp-dark-theme #statsArea .stat-pair-item .stat-amount{font-size:12px!important}
 }
+
+/* v27: page ka content header ki asli lambai ke neeche se shuru ho (theme.js naapta hai) */
+html[style*="--krp-header-bottom"] body:has(.profile-header){padding-top:calc(var(--krp-header-bottom) + 14px)!important}
+html[style*="--krp-header-bottom"] body:has(.profile-header)::before{height:calc(var(--krp-header-bottom) + 6px)!important}
+html[style*="--krp-header-bottom"] .transaction-frame-wrap{height:calc(100vh - var(--krp-header-bottom) - 26px)!important;min-height:420px!important}
+
+/* v27: Notepad - Show/Hide button aur amount */
+html body #notepadTable .notepad-card-toggle{background:#e3f4ed!important;border:1px solid #a9d5c3!important;color:#066f57!important;box-shadow:none!important;font-size:11px!important;opacity:1!important}
+html body #notepadTable .notepad-card-toggle i{color:inherit!important}
+html body #notepadTable .notepad-card-toggle:hover{background:#078a6b!important;border-color:#078a6b!important;color:#fff!important}
+html.krp-dark-theme body #notepadTable .notepad-card-toggle{background:#123c33!important;border-color:#1f6b58!important;color:#8df0cb!important}
+html.krp-dark-theme body #notepadTable .notepad-card-toggle:hover{background:#12c296!important;border-color:#12c296!important;color:#04211a!important}
+#notepadStatsArea .stat-amount{font-size:16px!important;font-weight:800!important}
+html:not(.krp-dark-theme) #notepadStatsArea .stat-card:nth-child(1) .stat-amount{color:#1d5fbf!important}
+html:not(.krp-dark-theme) #notepadStatsArea .stat-card:nth-child(2) .stat-amount{color:#06704f!important}
+html:not(.krp-dark-theme) #notepadStatsArea .stat-card:nth-child(3) .stat-amount{color:#b3261e!important}
+html.krp-dark-theme #notepadStatsArea .stat-card:nth-child(1) .stat-amount{color:#8fc0ff!important}
+html.krp-dark-theme #notepadStatsArea .stat-card:nth-child(2) .stat-amount{color:#6fe3b4!important}
+html.krp-dark-theme #notepadStatsArea .stat-card:nth-child(3) .stat-amount{color:#ff9a92!important}
+html:not(.krp-dark-theme) body .records-action-btn.update{background:#e6effc!important;color:#1d5fbf!important}
+html:not(.krp-dark-theme) body .records-action-btn.delete{background:#fdeae8!important;color:#b3261e!important}
+html.krp-dark-theme body .records-action-btn.update{background:#19304d!important;border-color:#2c4f7c!important;color:#a9cfff!important}
+html.krp-dark-theme body .records-action-btn.delete{background:#431d20!important;border-color:#6d3035!important;color:#ffb0a9!important}
+html:not(.krp-dark-theme) body #notepadTable .notepad-detail-cell span[style*="color"]:not([class]){color:#586c79!important}
+html.krp-custom-theme.krp-dark-theme body #notepadModal .notepad-actions .btn-submit{background:#0b7a5c!important;color:#fff!important}
+html:not(.krp-dark-theme) body #notepadDashboardSummary .mini-kpi span,html:not(.krp-dark-theme) body .donut-center span{color:#586c79!important}

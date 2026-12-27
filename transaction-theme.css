@@ -2,9 +2,6 @@
 :root{color-scheme:light;--bg:#eef3f1;--card:#fff;--soft:#f3f7f5;--head:#e6efeb;--line:#dae4df;--text:#142c3b;--dim:#586c79;--acc:#078a6b;--acc2:#066f57;--onacc:#fff;--hover:#f1f7f4;--field:#fff;--fline:#c4d2cb;--blue:#1d5fbf;--bluebg:#e6effc;--red:#c02f27;--redbg:#fdebea;--redline:#f3c9c6;--green:#07653f;--greenbg:#e1f6ec;--yellow:#8a5200;--yellowbg:#fff1d3;--shadow:0 4px 16px #16352b12;--veil:#0f251f80}
 html.krp-dark-theme{color-scheme:dark;--bg:#0b131b;--card:#121d28;--soft:#172431;--head:#1a2b3a;--line:#263747;--text:#e8eff5;--dim:#a3b4c2;--acc:#0ea982;--acc2:#12c296;--onacc:#04211a;--hover:#192a38;--field:#0e1822;--fline:#35495b;--blue:#8fc0ff;--bluebg:#19304d;--red:#ff9c98;--redbg:#3a1a1d;--redline:#64292d;--green:#86efc0;--greenbg:#0f3d2e;--yellow:#fcd77f;--yellowbg:#46330e;--shadow:0 6px 20px #0005;--veil:#000000a6}
 /* Dashboard ke Theme Editor se chune rang: transaction.html ka script sirf wahi rang lagata hai jo saaf padhe ja saken */
-/* Dashboard ke andar: upar ka fixed header page ke pehle 11px dhak leta hai */
-html.txn-embedded body.transaction-view{padding-top:28px}
-
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body.transaction-view{margin:0;padding:16px;background:var(--bg);color:var(--text);font:14px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;scrollbar-color:var(--fline) var(--bg)}

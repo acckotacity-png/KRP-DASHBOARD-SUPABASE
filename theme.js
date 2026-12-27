@@ -19,7 +19,30 @@
     catch (_) { return {}; }
   };
 
-  function applyPalette(palette) {
+  // Rang padhne layak hai ya nahi: 1 = bilkul nahi dikhega, 4.5+ = saaf
+  const luminance = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+      .map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const contrast = (a, b) => {
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+
+  // Jo chuna hua rang peeche ke rang par na dikhe, uski jagah original rang lagta hai (saved rang nahi badalta)
+  function readable(palette) {
+    if (!palette || !fields.every(name => validColor(palette[name]))) return palette;
+    const base = defaults[activeMode()], out = { ...palette };
+    const clear = (color, need) => Math.min(contrast(color, out.bg), contrast(color, out.surface)) >= need;
+    if (!clear(base.text, 4.5)) { out.bg = base.bg; out.surface = base.surface; out.border = base.border; }
+    if (!clear(out.text, 4.5)) out.text = base.text;
+    if (!clear(out.accent, 3)) out.accent = base.accent;
+    return out;
+  }
+
+  function applyPalette(chosen) {
+    const palette = readable(chosen);
     const root = document.documentElement;
     const valid = palette && fields.every(name => validColor(palette[name]));
     root.classList.toggle("krp-custom-theme", !!valid);
@@ -107,6 +130,22 @@
   });
   addEventListener("storage", event => { if (event.key === modeKey || event.key === customKey) apply(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (selected() === "system") apply(); });
+
+  // Upar ka fixed header jitna lamba ho, neeche utni hi jagah
+  function watchHeader() {
+    const header = document.querySelector(".profile-header");
+    if (!header) return;
+    const measure = () => {
+      if (getComputedStyle(header).position !== "fixed" || !header.offsetHeight) return;
+      const bottom = Math.ceil(header.getBoundingClientRect().bottom);
+      document.documentElement.style.setProperty("--krp-header-bottom", bottom + "px");
+    };
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(header);
+    addEventListener("resize", measure);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchHeader);
+  else watchHeader();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
   apply();
 })();
