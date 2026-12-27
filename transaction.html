@@ -11,7 +11,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
   <script src="theme.js?v=3"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<link rel="stylesheet" href="transaction-theme.css?v=3"></head>
+<link rel="stylesheet" href="transaction-theme.css?v=26"><script>
+/* Theme Editor ke rang: jo rang peeche ke rang par padha na jaye use chhod kar page ka apna rang rehta hai */
+(()=>{const R=document.documentElement,names=['bg','card','text','acc','line','onacc','acc2'];
+if(window.self!==window.top)R.classList.add('txn-embedded');
+const rgb=v=>{v=String(v||'').trim();let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v);if(!m)return null;let h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const lum=c=>{const a=c.map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+const con=(a,b)=>{a=rgb(a);b=rgb(b);if(!a||!b)return 0;a=lum(a);b=lum(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+let last='';
+function run(){
+ const cs=getComputedStyle(R),on=R.classList.contains('krp-custom-theme'),u=n=>cs.getPropertyValue('--krp-user-'+n).trim();
+ const key=[on,R.classList.contains('krp-dark-theme'),u('bg'),u('surface'),u('text'),u('accent'),u('border')].join('|');
+ if(key===last)return;last=key;names.forEach(n=>R.style.removeProperty('--'+n));if(!on)return;
+ const d=n=>getComputedStyle(R).getPropertyValue('--'+n).trim(),set=(n,v)=>R.style.setProperty('--'+n,v);
+ const text=d('text'),dim=d('dim'),okBg=v=>con(text,v)>=7&&con(dim,v)>=4.5;
+ if(okBg(u('bg'))&&okBg(u('surface'))){set('bg',u('bg'));set('card',u('surface'));if(rgb(u('border')))set('line',u('border'))}
+ const bg=d('bg'),card=d('card');
+ if(Math.min(con(u('text'),bg),con(u('text'),card),con(u('text'),d('head')))>=4.5)set('text',u('text'));
+ if(Math.min(con(u('accent'),bg),con(u('accent'),card))>=3){const a=u('accent');set('acc',a);set('acc2',a);set('onacc',con('#ffffff',a)>=con('#04211a',a)?'#ffffff':'#04211a')}
+}
+run();new MutationObserver(run).observe(R,{attributes:true,attributeFilter:['class','style']});
+})();
+</script>
+</head>
 <body class="transaction-view">
 
 <div class="app-container" id="app">
@@ -843,18 +865,3 @@
 </script>
 <script src="search-clear.js?v=2"></script></body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
