@@ -100,7 +100,7 @@
     <div class="toolbar">
       <strong id="listTitle">Payment Pending</strong>
       <div class="filters">
-        <input id="search" placeholder="Search mobile / login ID">
+        <input id="search" placeholder="Search login ID / operator">
         <select id="fProduct"><option value="">All Products</option></select>
         <select id="fYear"><option value="">All Years</option></select>
         <select id="fStatus" aria-label="User status filter"><option value="">All Status</option><option value="active">Active Users</option><option value="inactive">Deactivated Users</option><option value="pending">Payment Pending</option></select>
@@ -214,8 +214,8 @@
     <div class="field"><label>UTR / Payment Ref.</label><input id="mRef" maxlength="60"></div>
   </div>
   <div class="grid">
-    <div class="field"><label>Customer Name (invoice)</label><input id="mCustName" maxlength="80"></div>
-    <div class="field"><label>Customer Phone</label><input id="mCustPhone" inputmode="numeric" maxlength="13"></div>
+    <div class="field"><label>Operator Name (invoice)</label><input id="mCustName" maxlength="80"></div>
+    <div class="field"><label>Operator Contact No.</label><input id="mCustPhone" inputmode="numeric" maxlength="16" placeholder="10 digit mobile"></div>
   </div>
   <p class="muted" id="mCustomerHint" aria-live="polite"></p><label class="lockbox"><input type="checkbox" id="mAssign"><span><b>Lock financial year and product in Excel</b><br><small id="mAssignInfo">Excel uses this financial year and product; the user cannot change them.</small></span></label>
   <div class="field"><label>State</label><input id="mCustState" maxlength="40" list="stateList"></div>
@@ -375,7 +375,7 @@ async function loadInner(silent=false){
 
 function filtered(rows,isEntry=false){
   const q=$('search').value.trim().toLowerCase(),p=$('fProduct').value,y=$('fYear').value,st=state.tab==='all'?$('fStatus').value:'';
-  return rows.filter(r=>(!q||String(r.mobile).includes(q)||String(r.customer_name||'').toLowerCase().includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y)&&(!st||isEntry||String(r.license_status||'').toLowerCase()===st));
+  return rows.filter(r=>(!q||String(r.mobile).includes(q)||String(r.customer_name||'').toLowerCase().includes(q)||String(r.customer_phone||'').includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y)&&(!st||isEntry||String(r.license_status||'').toLowerCase()===st));
 }
 const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel',audit:'auditPanel'};
 function render(){
@@ -603,7 +603,7 @@ function licenseRows(rows){
   return rows.map(r=>({'Mobile / Login ID':r.mobile,'Product':r.product_label||prod(r.product).label||r.product,'Year':r.fin_year,
     'Status':String(r.license_status||'').toUpperCase(),'Success Entries':Number(r.success_entries||0),'Extra Free':Number(r.extra_free||0),'Failed Entries':Number(r.failed_entries||0),
     'Breakdown':r.breakdown||'','Amount (₹)':Number(r.amount??prod(r.product).amount??0),'User UTR':r.user_utr||'','UTR Submitted':xdt(r.utr_submitted_at),
-    'Paid UTR / Ref':r.payment_ref||'','Invoice No.':r.invoice_no||'','Customer':r.customer_name||'','Customer Phone':r.customer_phone||'','State':r.customer_state||'','Activated At':xdt(r.activated_at),'Requested At':xdt(r.requested_at),'Last Upload':xdt(r.last_upload),'Note':r.admin_note||'','District':r.district||'','Bank/Pacs':r.bank_pacs||'','Crop':r.crop||'','Excel Login':xdt(r.last_login)}));
+    'Paid UTR / Ref':r.payment_ref||'','Invoice No.':r.invoice_no||'','Operator Name':r.customer_name||'','Operator Contact No.':r.customer_phone||'','State':r.customer_state||'','Activated At':xdt(r.activated_at),'Requested At':xdt(r.requested_at),'Last Upload':xdt(r.last_upload),'Note':r.admin_note||'','District':r.district||'','Bank/Pacs':r.bank_pacs||'','Crop':r.crop||'','Excel Login':xdt(r.last_login)}));
 }
 function entryRows(rows){
   return rows.map(r=>({'Time':xdt(r.created_at),'Mobile / Login ID':r.mobile,'Purpose':r.purpose,'Year':r.fin_year,'Application No.':r.app_no||'',
@@ -671,6 +671,7 @@ window.openLicense=(mobile='',product='',year='',status='active')=>{
     ?`Abhi lock: ${prod(asg.product).label||asg.product} · ${asg.fin_year}. Tick karne par ye badal jayega.`
     :'Excel uses this financial year and product; the user cannot change them.';
   $('mCustName').value=row.customer_name||'';$('mCustPhone').value=row.customer_phone||'';$('mCustState').value=row.customer_state||'';['mCustName','mCustPhone','mCustState'].forEach(id=>$(id).dataset.autofill='no');$('mCustomerHint').textContent='';
+  customerLookupSeq++;if(mobile&&(!row.customer_name||!row.customer_phone||!row.customer_state))restoreCustomerDetails();
   $('licTitle').textContent=mobile?`Manage · ${mobile}`:'Activate ID';updateRate();$('licModal').classList.add('open');
 };
 function updateRate(){const p=prod($('mProduct').value);$('mRate').textContent=`${p.label||''} (${(p.purposes||[]).join(', ')}) rate: ${money(p.amount)} · एक mobile + product + year की एक ही ID बनेगी।`}
@@ -680,14 +681,33 @@ let customerLookupSeq=0;
 function applyCustomerDetails(known,key){
   if(!known)return false;
   const fill=(id,value)=>{const el=$(id);if(value&&(!el.value||el.dataset.autofill==='yes')){el.value=value;el.dataset.autofill='yes'}};
-  fill('mCustName',known.customer_name);fill('mCustState',known.customer_state);fill('mCustPhone',known.customer_phone||key);
-  if(known.customer_name||known.customer_state)$('mCustomerHint').textContent='✓ Purane registration se customer details bhar di gayi hain.';
+  fill('mCustName',known.customer_name);fill('mCustState',known.customer_state);fill('mCustPhone',known.customer_phone);
+  if(known.customer_name||known.customer_state)$('mCustomerHint').textContent='✓ Operator ki details aa gayi.';
   return !!(known.customer_name||known.customer_state||known.customer_phone);
 }
+// Excel Login form / Payment Register wala operator
+async function operatorOfLogin(id){
+  const [o,p]=await Promise.all([
+    client.from('upload_login_operators').select('op_no,upload_operators(op_name)').eq('login_id',id).limit(1),
+    client.from('upload_login_profiles').select('state').eq('login_id',id).order('last_seen',{ascending:false}).limit(1)]);
+  const x=!o.error&&o.data?.[0],st=!p.error&&p.data?.[0]?.state;
+  return x||st?{customer_name:x?.upload_operators?.op_name,customer_phone:x?.op_no,customer_state:st||''}:null;
+}
+let opSeq=0;
+$('mCustPhone').addEventListener('input',async()=>{
+  const no=mobileKey($('mCustPhone').value),my=++opSeq;if(!/^[6-9]\d{9}$/.test(no))return;
+  const {data,error}=await client.from('upload_operators').select('op_name').eq('op_no',no).maybeSingle();
+  if(my!==opSeq||error||!data)return;
+  $('mCustName').value=data.op_name;$('mCustName').dataset.autofill='yes';$('mCustomerHint').textContent='✓ Operator mil gaya: '+data.op_name;
+});
 async function restoreCustomerDetails(){
-  const raw=$('mMobile').value.trim(),key=mobileKey(raw);
-  if(key.length!==10)return;
-  const matches=(state.summary||[]).filter(r=>mobileKey(r.mobile)===key||mobileKey(r.customer_phone)===key);
+  const typed=$('mMobile').value.trim(),isNo=/^[+0-9 ()-]+$/.test(typed),key=mobileKey(typed),raw=isNo?key:typed.toLowerCase();
+  if(isNo?key.length!==10:raw.length<3)return;
+  const mine=++customerLookupSeq,op=await operatorOfLogin(raw);
+  if(mine!==customerLookupSeq)return;
+  if(op)applyCustomerDetails(op,key);
+  if(op?.customer_phone||!isNo)return;
+  const matches=(state.summary||[]).filter(r=>mobileKey(r.mobile)===key);
   const known=matches.find(r=>r.customer_name||r.customer_state||r.customer_phone);
   if(applyCustomerDetails(known,key))return;
   const seq=++customerLookupSeq;
@@ -695,7 +715,7 @@ async function restoreCustomerDetails(){
   if(seq!==customerLookupSeq||error||!data?.length)return;
   applyCustomerDetails(data[0],key);
 }$('mMobile').addEventListener('input',restoreCustomerDetails);
-$('mMobile').addEventListener('blur',restoreCustomerDetails);
+
 ['mCustName','mCustPhone','mCustState'].forEach(id=>$(id).addEventListener('input',()=>{$(id).dataset.autofill='no'}));
 
 async function setLicense(mobile,product,year,status,ref=null,note=null,extra={}){
@@ -707,6 +727,8 @@ async function setLicense(mobile,product,year,status,ref=null,note=null,extra={}
 window.quickSet=async(m,p,y,s)=>{if(s==='inactive'&&!confirm(`${m} · ${prod(p).label||p}: ${shortYear(y)} ko deactivate karein?`))return;await setLicense(m,p,y,s)};
 $('licForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!e.currentTarget.reportValidity())return;
+  const opNo=$('mCustPhone').value.trim();
+  if(opNo&&!/^[6-9]\d{9}$/.test(mobileKey(opNo))){$('mCustomerHint').textContent='Operator Contact No. 10 digit ka sahi mobile no. bharein.';$('mCustPhone').focus();return}
   // Active nahi kar rahe to user ka bheja UTR "Paid UTR" na bane
   let ref=$('mRef').value.trim();
   if($('mStatus').value!=='active'&&!mRow.payment_ref&&ref&&ref===String(mRow.user_utr||''))ref='';
@@ -720,7 +742,7 @@ $('licForm').addEventListener('submit',async e=>{
     if(error){msg(error.message);return}
   }
   if(await setLicense($('mMobile').value.trim(),$('mProduct').value,$('mYear').value.trim(),$('mStatus').value,ref,$('mNote').value.trim(),
-     {amount:$('mAmount').value===''?null:Number($('mAmount').value),extraFree:Math.max(0,Math.floor(Number($('mExtra').value)||0)),name:$('mCustName').value.trim(),phone:$('mCustPhone').value.trim(),state:$('mCustState').value.trim()}))$('licModal').classList.remove('open');
+     {amount:$('mAmount').value===''?null:Number($('mAmount').value),extraFree:Math.max(0,Math.floor(Number($('mExtra').value)||0)),name:$('mCustName').value.trim(),phone:opNo?mobileKey(opNo):'',state:$('mCustState').value.trim()}))$('licModal').classList.remove('open');
 });
 
 // ---------- DELETE ----------
