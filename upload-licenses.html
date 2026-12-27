@@ -160,7 +160,12 @@
         </div>
         <div class="field"><label>Terms &amp; conditions (one per line)</label><textarea id="terms" rows="4" maxlength="2000"></textarea></div>
         <div class="modal-actions"><button class="btn green" type="submit">Save payment settings</button></div>
-      </form>      <div class="box2 live-users-box">
+      </form>
+      <div class="box2" id="keyBox">
+        <h3>🔑 Secret Code suraksha</h3>
+        <p class="muted" id="keyInfo">Loading...</p>
+        <div class="modal-actions" style="justify-content:flex-start"><button class="btn green" type="button" id="keyToggle" disabled>...</button></div>
+      </div>      <div class="box2 live-users-box">
         <div class="live-users-head"><div><h3>🟢 Live Users</h3><p class="muted">Only active paid login IDs are shown.</p></div><b id="liveUserCount" class="live-count">0</b></div>
         <div id="liveUserList" class="live-user-list"><span class="muted">Loading...</span></div>
       </div>
@@ -224,6 +229,12 @@
   <div class="modal-actions"><button type="button" class="btn soft" data-close>Cancel</button><button class="btn green" type="submit">Save</button></div>
 </form></div>
 
+<div id="keyModal" class="modal"><div class="box">
+  <h2 id="keyTitle">Secret Code</h2>
+  <p class="muted">Nayi Excel pehle computer par apne aap jud jati hai. Doosre computer ke liye yahan se code banakar user ko dein (3 din tak, sirf ek baar chalega).</p>
+  <div id="keyBody"></div>
+  <div class="modal-actions"><button type="button" class="btn soft" data-close>Close</button><button type="button" class="btn green" id="keyNew">Naya code banayein</button></div>
+</div></div>
 <div id="qrModal" class="modal"><div class="box">
   <h2 id="qrTitle">Payment QR</h2>
   <div class="qr" id="qrBody"></div>
@@ -409,7 +420,7 @@ function render(){
   $('listPanel').classList.toggle('hidden',!!page||isDash);
   Object.entries(PAGES).forEach(([t,id])=>$(id).classList.toggle('hidden',state.tab!==t));
   if(isDash)return;
-  if(page){if(state.tab==='payment')renderPreview();if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);return}
+  if(page){if(state.tab==='payment'){renderPreview();loadKeyBox()}if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);return}
   $('ackToggle').classList.toggle('hidden',state.tab!=='alerts');
   $('fStatus').classList.toggle('hidden',state.tab!=='all');
   if(state.tab==='alerts'){
@@ -456,7 +467,7 @@ function card(r){
     <div><strong>${used.toLocaleString('en-IN')} <small class="muted" style="display:inline">success</small></strong><span class="muted">${Number(r.failed_entries||0)} failed · free ${free}${Number(r.extra_free)>0?`<b class="extra">+${Number(r.extra_free)}</b>`:''}</span><div class="quota-mini"><div class="quota-track" role="progressbar" aria-label="Entries used" aria-valuenow="${Math.min(used,limit)}" aria-valuemin="0" aria-valuemax="${Math.max(1,limit)}"><i style="width:${pct}%"></i></div><small>${unlimited?'Paid · no account limit':`${remaining} of ${limit} ${kind} remaining`}</small>${renew?'<small style="display:block;color:#b45309;font-weight:700">Limit poori - dobara payment</small>':''}</div></div>
     <div><span class="pill ${esc(r.license_status)}">${esc(r.license_status)}</span><span class="muted">${r.activated_at?'Active: '+fmt(r.activated_at):r.requested_at?'Request: '+fmt(r.requested_at):''}</span></div>
     <div class="muted">${money(r.amount??prod(r.product).amount)}${r.invoice_no?`<br><small>${esc(r.invoice_no)}</small>`:''}${r.customer_name?`<br>${esc(r.customer_name)}`:''}${r.user_utr&&r.license_status!=='active'?`<br><span class="utrtag">User UTR: ${esc(r.user_utr)}</span><br><small>${fmt(r.utr_submitted_at)}</small>`:''}${r.payment_ref?'<br>Paid UTR: '+esc(r.payment_ref):''}${past.map(x=>`<br><small>Pichhli payment: ${money(x.amount)}${x.utr?' · '+esc(x.utr):''}${x.invoice_no?' · '+esc(x.invoice_no):''}</small>`).join('')}${r.admin_note?'<br>'+esc(r.admin_note):''}</div>
-    <div class="actions">${act}<button class="btn soft sm" onclick="showQr(${k})">QR</button><button class="btn inv sm" onclick="makeInvoice(${k})">Invoice</button><button class="btn soft sm" onclick="openLicense(${k},'${esc(r.license_status)}')">Edit</button><button class="btn del sm" onclick="openDelete(${k})">Delete</button></div>
+    <div class="actions">${act}<button class="btn soft sm" onclick="showQr(${k})">QR</button><button class="btn soft sm" onclick="openKeys(${esc(JSON.stringify(String(r.mobile)))})">🔑 Code</button><button class="btn inv sm" onclick="makeInvoice(${k})">Invoice</button><button class="btn soft sm" onclick="openLicense(${k},'${esc(r.license_status)}')">Edit</button><button class="btn del sm" onclick="openDelete(${k})">Delete</button></div>
   </article>`;
 }
 
@@ -744,6 +755,44 @@ $('licForm').addEventListener('submit',async e=>{
   if(await setLicense($('mMobile').value.trim(),$('mProduct').value,$('mYear').value.trim(),$('mStatus').value,ref,$('mNote').value.trim(),
      {amount:$('mAmount').value===''?null:Number($('mAmount').value),extraFree:Math.max(0,Math.floor(Number($('mExtra').value)||0)),name:$('mCustName').value.trim(),phone:opNo?mobileKey(opNo):'',state:$('mCustState').value.trim()}))$('licModal').classList.remove('open');
 });
+
+// ---------- SECRET CODE ----------
+let keyId='';
+async function keyCall(action,login=null,id=null){
+  const {data,error}=await client.rpc('upload_key_admin',{p_action:action,p_login_id:login,p_id:id});
+  if(error){msg(/could not find|schema cache/i.test(error.message)?'Supabase mein supabase-v22-secret-code.sql RUN karein.':error.message);return null}
+  return data;
+}
+function renderKeys(d,code=''){
+  $('keyBody').innerHTML=(code?`<div class="freebox" style="text-align:center"><div class="muted">User ko ye code dein</div><div style="font-size:30px;font-weight:800;letter-spacing:4px;user-select:all">${esc(code.slice(0,4))} ${esc(code.slice(4))}</div></div>`:'')+
+    (d.devices.length?`<div style="overflow-x:auto"><table class="etable"><thead><tr><th>Computer</th><th>Juda</th><th>Aakhri upload</th><th></th></tr></thead><tbody>${d.devices.map(x=>`<tr><td>${esc(x.pc||'—')}</td><td>${fmtS(x.created_at)}</td><td>${fmtS(x.last_used)}</td><td><button type="button" class="btn del sm" data-revoke="${Number(x.id)}" title="Computer hatayein" aria-label="Computer hatayein">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Abhi koi computer juda nahi hai.</div>');
+}
+window.openKeys=async login=>{
+  keyId=login;$('keyTitle').textContent='Secret Code · '+login;$('keyBody').innerHTML='<div class="empty">Loading...</div>';$('keyModal').classList.add('open');
+  const d=await keyCall('list',login);if(login!==keyId)return;
+  if(d)renderKeys(d);else $('keyModal').classList.remove('open');
+};
+$('keyNew').onclick=async()=>{
+  const login=keyId,c=await keyCall('code',login);if(!c)return;
+  const d=await keyCall('list',login);if(d&&login===keyId)renderKeys(d,c.code);
+};
+$('keyBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-revoke]');if(!b||!confirm('Is computer ko hatayein? Is par '+keyId+' dobara chalane ke liye naya code lagega.'))return;
+  const d=await keyCall('revoke',keyId,Number(b.dataset.revoke));if(d)renderKeys(d);
+});
+async function loadKeyBox(d){
+  d=d||await keyCall('list');if(!d){$('keyInfo').textContent='Supabase mein supabase-v22-secret-code.sql RUN karein.';$('keyToggle').disabled=true;return}
+  const n=d.unlinked.length;$('keyToggle').disabled=false;$('keyToggle').dataset.on=d.require_key?'1':'';
+  $('keyToggle').textContent=d.require_key?'Purani EXE phir chalu karein':'Purani EXE band karein';$('keyToggle').className='btn '+(d.require_key?'soft':'green');
+  $('keyInfo').innerHTML=(d.require_key?'<b style="color:#08753b">Suraksha chalu:</b> sirf secret code wali nayi Excel/EXE chalegi.':'<b style="color:#9a6800">Suraksha poori nahi:</b> abhi purani EXE bhi chal rahi hai.')+
+    `<br>Active IDs jo abhi nayi Excel se nahi judi: <b>${n}</b>${n?`<br><small>${d.unlinked.slice(0,60).map(esc).join(', ')}${n>60?` ... aur ${n-60}`:''}</small>`:''}`;
+  $('keyBox').dataset.n=n;
+}
+$('keyToggle').onclick=async()=>{
+  const on=!!$('keyToggle').dataset.on,n=Number($('keyBox').dataset.n||0);
+  if(!confirm(on?'Purani EXE phir se chalu karein? Nakli entry ka rasta bhi khul jayega.':`Purani EXE band karein?${n?`\n\n${n} Active ID abhi nayi Excel se nahi judi - unka upload ruk jayega aur unhe aapse code lena padega.`:''}`))return;
+  const d=await keyCall(on?'off':'on');if(d){await loadKeyBox(d);msg(d.require_key?'Ab sirf secret code wali Excel chalegi':'Purani EXE phir chalu')}
+};
 
 // ---------- DELETE ----------
 let delKey=null;

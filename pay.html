@@ -33,7 +33,9 @@ async function load(){
   if(!(/^[6-9]\d{9}$/.test(mobile)||/^[a-z0-9_.@-]{3,60}$/.test(mobile))||!purpose||!/^\d{4}-\d{4}$/.test(year)){
     fail('Incomplete payment link. Open the Payment page again from Excel.');return;
   }
-  const {data:d,error}=await client.rpc('upload_check_license',{p_mobile:mobile,p_purpose:purpose,p_year:year});
+  const ask=fn=>client.rpc(fn,{p_mobile:mobile,p_purpose:purpose,p_year:year});
+  let {data:d,error}=await ask('upload_pay_info');
+  if(error&&/could not find|schema cache/i.test(error.message))({data:d,error}=await ask('upload_check_license'));
   if(error||!d){fail('License information is currently unavailable. Please try again later.');return}
   const title=d.title||`${d.product_label||purpose}: ${d.fin_year||year}`;
   const limit=numeric(d.free_limit),used=numeric(d.used),failed=numeric(d.failed_entries??d.failed_count??d.failed),remaining=limit===null||used===null?null:Math.max(0,limit-used);
