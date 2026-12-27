@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh"><link rel="stylesheet" href="theme.css?v=47"><script src="theme.js?v=3"></script>
   
 <link rel="stylesheet" href="upload-license-theme.css?v=20261225-layout-v4">
-</head>
+<style>.search-clear-wrap{position:relative;display:inline-block;vertical-align:middle}.search-clear-wrap input{padding-right:34px!important}.search-clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:0;border-radius:50%;background:#e7eef2;color:#526270;font-size:17px;line-height:20px;padding:0;cursor:pointer;display:none}.search-clear-wrap.has-value .search-clear-btn{display:block}.search-clear-btn:hover{background:#d5e1e7;color:#102a3c}html.krp-dark-theme .search-clear-btn{background:#29333d;color:#d8e2ea}</style></head>
 <body class="krp-page krp-license-page">
 <div class="mobile-top"><button type="button" id="krpMenuToggle" class="mobile-menu-button" aria-label="Open navigation" aria-controls="sideNav" aria-expanded="false">☰</button><div class="mobile-brand"><span class="mobile-mark">K</span><b>KRP Automation</b></div><button type="button" class="mobile-menu-button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme"><span data-theme-icon>☾</span></button></div>
 <button type="button" id="krpNavBackdrop" class="nav-backdrop" aria-label="Close navigation" hidden></button>
@@ -24,6 +24,7 @@
     <div class="nav-label">CONFIGURATION</div>
     <button class="nav-i" type="button" data-section="products" onclick="sideGo(this,'products')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></svg></span> Products</button>
     <button class="nav-i" type="button" data-section="payment" onclick="sideGo(this,'payment')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h6"/></svg></span> Payment Settings</button>
+    <button class="nav-i" type="button" onclick="location.href='payment-register.html'"><span class="ni">₹</span> Payment Register</button>
     <button class="nav-i" type="button" data-section="alerts" onclick="sideGo(this,'alerts')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zM10 21h4"/></svg></span> Alerts</button>
     <button class="nav-i" type="button" data-section="audit" onclick="sideGo(this,'audit')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 3"/></svg></span> Activity History</button>
     <button class="nav-i" type="button" data-section="storage" onclick="sideGo(this,'storage')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 2 4 3 8 3s8-1 8-3V5M4 12v7c0 2 4 3 8 3s8-1 8-3v-7"/></svg></span> Storage</button>
@@ -51,7 +52,7 @@
       <button class="btn green" type="button" id="newLicenseBtn">+ Activate ID</button>
       <button class="btn light" type="button" id="refreshBtn" title="Refresh data">↻ Refresh</button>
       <button class="btn light compact-destination" type="button" onclick="location.href='admin.html'">Access Control</button>
-      <button class="btn light compact-destination" type="button" id="paymentSettingsBtn">Payment Settings</button><button class="btn light compact-destination" type="button" onclick="location.href='index.html'">Main Dashboard</button>
+      <button class="btn light compact-destination" type="button" id="paymentSettingsBtn">Payment Settings</button><button class="btn light compact-destination" type="button" onclick="location.href='payment-register.html'">Payments</button><button class="btn light compact-destination" type="button" onclick="location.href='index.html'">Main Dashboard</button>
       <span class="upd" id="lastUpd"></span>
     </div>
   </header>
@@ -775,7 +776,7 @@ td{padding:11px 10px;border-bottom:1px solid #e6ebf2}th:last-child,td:last-child
   .pay{flex-direction:column;align-items:flex-start;gap:10px}.pay img{width:170px;height:170px}
   .sign{font-size:12px}
 }
-</style></head><body>
+</style><style>.search-clear-wrap{position:relative;display:inline-block;vertical-align:middle}.search-clear-wrap input{padding-right:34px!important}.search-clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:0;border-radius:50%;background:#e7eef2;color:#526270;font-size:17px;line-height:20px;padding:0;cursor:pointer;display:none}.search-clear-wrap.has-value .search-clear-btn{display:block}.search-clear-btn:hover{background:#d5e1e7;color:#102a3c}html.krp-dark-theme .search-clear-btn{background:#29333d;color:#d8e2ea}</style></head><body>
 <div class="page">
   <div class="row head"><div class="biz">${esc(st.biz_name||st.payee_name||'')}</div>
     <div class="title"><h1>INVOICE</h1><div>Invoice #: ${esc(lic.invoice_no)}</div><div>Date: ${esc(lic.invoice_date||'')}</div>
@@ -942,7 +943,7 @@ $('newLicenseBtn').onclick=()=>openLicense();
 $('refreshBtn').onclick=async()=>{await load(true);msg('Data refreshed')};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-['search','fProduct','fStatus'].forEach(id=>$(id).addEventListener('input',render));
+['search','fProduct','fStatus'].forEach(id=>$(id).addEventListener('input',render));function addSearchClear(input){if(!input||input.dataset.clearReady)return;input.dataset.clearReady='1';const wrap=document.createElement('span');wrap.className='search-clear-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const clear=document.createElement('button');clear.type='button';clear.className='search-clear-btn';clear.setAttribute('aria-label','Clear search');clear.title='Clear search';clear.textContent='×';wrap.appendChild(clear);const sync=()=>wrap.classList.toggle('has-value',Boolean(input.value));input.addEventListener('input',sync);clear.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));sync();input.focus()});sync()}document.querySelectorAll('input[placeholder*="Search"],input[placeholder*="search"],input[type="search"]').forEach(addSearchClear);
 $('fYear').addEventListener('change',()=>{$('dashYear').value=$('fYear').value;render()});$('dashYear').addEventListener('change',()=>{$('fYear').value=$('dashYear').value;render()});
 function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;render()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
@@ -962,6 +963,7 @@ boot();
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab){tab.click();window.scrollTo({top:0,behavior:"auto"});}});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script>
 <script src="krp-ui.js?v=20261225"></script></body></html>
+
 
 
 
