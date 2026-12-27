@@ -503,10 +503,11 @@ function idGroups(rows){
   return [...m.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)));
 }
 function idRow(g){
+  const purposes=Object.keys(g.by).sort();
   return `<article class="idrow" data-entry-mobile="${esc(g.mobile)}" data-entry-year="${esc(g.fin_year)}" role="button" tabindex="0">
     <div><strong>${esc(g.mobile)}</strong><span class="muted">Last: ${fmt(g.last)}</span></div>
-    <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year</span></div>
-    <div class="chips">${Object.entries(g.by).sort().map(([p,v])=>`<span class="chip">${esc(p)}: <b class="ok">${v.s}</b> / <b class="bad">${v.f}</b></span>`).join('')}</div>
+    <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year · Purpose: ${esc(purposes.join(' · ')||'—')}</span></div>
+    <div class="chips" aria-hidden="true"></div>
     <div class="sbig"><b class="ok">${g.s.toLocaleString('en-IN')}</b> <small>success</small> <span class="sep">·</span> <b class="bad">${g.f.toLocaleString('en-IN')}</b> <small>failed</small></div>
     <div><button class="btn soft sm" type="button">Entries ›</button></div>
   </article>`;
@@ -532,7 +533,7 @@ async function loadEntries(){
   if(error){$('entBody').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
   ent.rows.push(...(data||[]));ent.done=(data||[]).length<ent.page;
   const months=Number(state.settings.retention_months||0);
-  $('entBody').innerHTML=ent.rows.length?`<table class="etable"><thead><tr><th>Time</th><th>Purpose</th><th>Application No.</th><th>Result</th><th>Claim ID</th><th>Remark</th></tr></thead><tbody>${ent.rows.map(r=>`<tr class="${r.success?'s':'f'}"><td class="nw">${fmtS(r.created_at)}</td><td class="purpose nw">${esc(r.purpose)}</td><td class="app">${esc(r.app_no)}</td><td>${resPill(r.success)}</td><td class="app">${esc(r.claim_id||'—')}</td><td class="rem">${esc(r.remark)}</td></tr>`).join('')}</tbody></table>${ent.done&&months?`<p class="muted" style="text-align:center">${months} mahine se purani detail entries apne aap hat jaati hain (ginti upar bani rehti hai).</p>`:''}`:`<div class="empty">Detail entries nahi hain${months?` (${months} mahine se purani hat chuki hongi)`:''}. Ginti upar dikh rahi hai.</div>`;
+  $('entBody').innerHTML=ent.rows.length?`<table class="etable"><thead><tr><th>Time</th><th>Account No. / Loan Application No.</th><th>Claim ID</th><th>Remarks</th><th>Result / Status</th></tr></thead><tbody>${ent.rows.map(r=>`<tr class="${r.success?'s':'f'}"><td class="nw">${fmtS(r.created_at)}</td><td class="app">${esc(r.app_no||'—')}</td><td class="app">${esc(r.claim_id||'—')}</td><td class="rem">${esc(r.remark||'—')}</td><td>${resPill(r.success)}</td></tr>`).join('')}</tbody></table>${ent.done&&months?`<p class="muted" style="text-align:center">${months} mahine se purani detail entries apne aap hat jaati hain (ginti upar bani rehti hai).</p>`:''}`:`<div class="empty">Detail entries nahi hain${months?` (${months} mahine se purani hat chuki hongi)`:''}. Ginti upar dikh rahi hai.</div>`;
   $('entMore').classList.toggle('hidden',ent.done);
 }
 $('entMore').onclick=loadEntries;
@@ -961,6 +962,7 @@ boot();
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab){tab.click();window.scrollTo({top:0,behavior:"auto"});}});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script>
 <script src="krp-ui.js?v=20261225"></script></body></html>
+
 
 
 
