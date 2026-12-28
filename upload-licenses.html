@@ -7,7 +7,21 @@
   <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://esm.sh"><link rel="stylesheet" href="theme.css?v=47"><script src="theme.js?v=3"></script>
   
 <link rel="stylesheet" href="upload-license-theme.css?v=20261225-layout-v4">
-<style>.search-clear-wrap{position:relative;display:inline-block;vertical-align:middle}.search-clear-wrap input{padding-right:34px!important}.search-clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:0;border-radius:50%;background:#e7eef2;color:#526270;font-size:17px;line-height:20px;padding:0;cursor:pointer;display:none}.search-clear-wrap.has-value .search-clear-btn{display:block}.search-clear-btn:hover{background:#d5e1e7;color:#102a3c}html.krp-dark-theme .search-clear-btn{background:#29333d;color:#d8e2ea}</style></head>
+<style>.search-clear-wrap{position:relative;display:inline-block;vertical-align:middle}.search-clear-wrap input{padding-right:34px!important}.search-clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:0;border-radius:50%;background:#e7eef2;color:#526270;font-size:17px;line-height:20px;padding:0;cursor:pointer;display:none}.search-clear-wrap.has-value .search-clear-btn{display:block}.search-clear-btn:hover{background:#d5e1e7;color:#102a3c}html.krp-dark-theme .search-clear-btn{background:#29333d;color:#d8e2ea}</style><style>
+.earn{border:1px solid var(--krp-line);background:var(--krp-field);border-radius:12px;padding:11px 12px 12px;margin-bottom:10px}
+.earn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}.earn-hd>b{font-size:14px;color:var(--krp-text)}.earn-note{font-size:12px;color:var(--krp-muted)}
+body.krp-page .earn-hd select{width:auto!important;min-height:30px!important;height:30px;padding:2px 8px!important;font-size:12.5px!important;border-radius:8px!important}
+.earn-row{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:0}.earn-t{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:end;min-width:0;padding:0 10px;border-left:1px solid var(--krp-line)}.earn-t:first-child{padding-left:0;border-left:0}.earn-t:last-child{padding-right:0}
+html body.krp-page #ulApp .earn-t small{display:block;font-size:11.5px;line-height:1.3;color:var(--krp-muted)}.earn-t strong{display:block;font-size:21px;font-weight:750;line-height:1.35;letter-spacing:-.4px;overflow-wrap:anywhere}.earn-t span{display:block;font-size:11.5px;color:var(--krp-muted)}
+html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html body.krp-page #ulApp .e-due strong{color:var(--krp-amber)!important}
+.earn-chart{border-top:1px solid var(--krp-line);margin-top:14px;padding-top:13px}.earn-tabs{display:flex;border:1px solid var(--krp-line);border-radius:8px;overflow:hidden}
+.earn-tabs button{border:0;background:transparent;color:var(--krp-muted);font-family:inherit;font-size:12px!important;line-height:1.3;font-weight:650;min-height:0!important;padding:6px 10px!important;cursor:pointer}.earn-tabs button[aria-pressed=true]{background:var(--krp-soft);color:var(--krp-accent)}
+.earn-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline;padding:6px 0}.earn-bar span{font-size:13px;font-weight:600;color:var(--krp-text);overflow-wrap:anywhere}.earn-bar b{font-size:13.5px;color:var(--krp-text);white-space:nowrap}.earn-bar b small{font-weight:500;margin-left:7px;font-size:11.5px;color:var(--krp-muted)}
+.earn-bar i{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:var(--krp-line);overflow:hidden}.earn-bar u{display:block;height:100%;border-radius:0 4px 4px 0;background:#1c9c77;transition:width .25s}
+@media(max-width:900px){#dashBottom #recentActivityList .recent-row:nth-child(n+7){display:none}}
+@media(max-width:480px){.earn-t{padding:0 7px}.earn-t strong{font-size:17px}html body.krp-page #ulApp .earn-t small,.earn-t span{font-size:11px}}
+</style>
+</head>
 <body class="krp-page krp-license-page">
 <div class="mobile-top"><button type="button" id="krpMenuToggle" class="mobile-menu-button" aria-label="Open navigation" aria-controls="sideNav" aria-expanded="false">☰</button><div class="mobile-brand"><span class="mobile-mark">K</span><b>KRP Automation</b></div><button type="button" class="mobile-menu-button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme"><span data-theme-icon>☾</span></button></div>
 <button type="button" id="krpNavBackdrop" class="nav-backdrop" aria-label="Close navigation" hidden></button>
@@ -83,12 +97,24 @@
     <div class="stat s-cyan"><div class="s-hd"><div><small>Free Licenses</small><strong id="sFree">0</strong></div><span class="s-ic">✓</span></div><div class="s-sub">Free access</div></div>
   </section>
   <div class="dashboard-bottom" id="dashBottom"><section class="overview" id="ovPanel">
-    <div class="section-title"><div><h3>Payment overview</h3><p>Paid and outstanding license amounts</p></div><button class="btn sm soft" onclick="document.querySelector('.tab[data-tab=pending]').click()" type="button">Requests</button></div>
-    <div class="ov-grid">
-      <div class="ov recv"><span class="ov-ic green">₹</span><div><small>Payment Received</small><strong id="sReceived">₹0</strong></div></div>
-      <div class="ov due"><span class="ov-ic orange">◷</span><div><small>Pending Amount</small><strong id="sDue">₹0</strong></div></div>
-    </div>
-    <div class="payment-visual"><div class="payment-legend"><span><i class="legend-dot ok-dot"></i>Received</span><span><i class="legend-dot pending-dot"></i>Pending</span><b id="paymentShare">—</b></div><div class="payment-bar" aria-label="Payment amount distribution" role="img"><i id="receivedBar"></i><i id="dueBar"></i></div></div>
+    <div class="section-title"><div><h3>Payment overview</h3><p>Lifetime, yearly and monthly earnings</p></div><button class="btn sm soft" onclick="document.querySelector('.tab[data-tab=pending]').click()" type="button">Requests</button></div>
+    <div class="earn" id="earn_life"><div class="earn-hd"><b>Lifetime</b><span class="earn-note">All payments till today</span></div><div class="earn-row">
+      <div class="earn-t"><small>Total ID</small><strong data-v="ids">0</strong><span data-v="idsub"></span></div>
+      <div class="earn-t e-ok"><small>Total Payment Received</small><strong data-v="rec">₹0</strong><span data-v="recsub"></span></div>
+      <div class="earn-t e-due"><small>Total Payment Pending</small><strong data-v="due">₹0</strong><span data-v="duesub"></span></div>
+    </div></div>
+    <div class="earn" id="earn_year"><div class="earn-hd"><b>Yearly</b><span class="earn-note" id="earnYearNote"></span></div><div class="earn-row">
+      <div class="earn-t"><small>Total ID</small><strong data-v="ids">0</strong><span data-v="idsub"></span></div>
+      <div class="earn-t e-ok"><small>Total Payment Received</small><strong data-v="rec">₹0</strong><span data-v="recsub"></span></div>
+      <div class="earn-t e-due"><small>Total Payment Pending</small><strong data-v="due">₹0</strong><span data-v="duesub"></span></div>
+    </div></div>
+    <div class="earn" id="earn_month"><div class="earn-hd"><b>Monthly</b><select id="earnMonth" aria-label="Select month"></select></div><div class="earn-row">
+      <div class="earn-t"><small>Total ID</small><strong data-v="ids">0</strong><span data-v="idsub"></span></div>
+      <div class="earn-t e-ok"><small>Total Payment Received</small><strong data-v="rec">₹0</strong><span data-v="recsub"></span></div>
+      <div class="earn-t e-due"><small>Total Payment Pending</small><strong data-v="due">₹0</strong><span data-v="duesub"></span></div>
+    </div></div>
+    <div class="earn-chart"><div class="earn-hd"><b>Tool-wise amount received</b><div class="earn-tabs" role="group" aria-label="Chart period"><button type="button" data-e="life">Lifetime</button><button type="button" data-e="year">Yearly</button><button type="button" data-e="month">Monthly</button></div></div>
+      <div id="earnBars"></div></div>
   </section>
   <section class="overview recent-activity" id="recentActivityPanel">
     <div class="section-title"><div><h3>Recent activity</h3><p>Latest license updates</p></div><button class="btn sm soft" onclick="document.querySelector('.tab[data-tab=audit]').click()" type="button">View history</button></div>
@@ -351,7 +377,7 @@ async function load(silent=false){
   }
 }
 async function loadInner(silent=false){
-  const [sum,ent,set,pro,alr,asg,pyr,packs,pays]=await Promise.all([
+  const [sum,ent,set,pro,alr,asg,pyr,packs,pays,reg]=await Promise.all([
     client.from('upload_summary').select('*').order('last_upload',{ascending:false,nullsFirst:false}),
     client.from('upload_entry_totals').select('*').order('last_at',{ascending:false}),
     client.from('upload_settings').select('*').eq('id',1).maybeSingle(),
@@ -360,10 +386,11 @@ async function loadInner(silent=false){
     client.from('upload_login_assign').select('*'),
     client.from('upload_product_years').select('*'),
     client.from('upload_licenses').select('id,paid_limit,renew_due'),
-    client.from('upload_payments').select('*').order('closed_at',{ascending:false})
+    client.from('upload_payments').select('*').order('closed_at',{ascending:false}),
+    fetchRegister()
   ]);
   state.packs=Object.fromEntries(((packs&&!packs.error&&packs.data)||[]).map(x=>[x.id,x]));
-  state.payments=(pays&&!pays.error&&pays.data)||[];
+  state.payments=(pays&&!pays.error&&pays.data)||[];state.register=reg;
   state.pyears=(pyr&&!pyr.error&&pyr.data)||[];state.pyearsMissing=!!(pyr&&pyr.error);
   state.assign=Object.fromEntries(((asg&&!asg.error&&asg.data)||[]).map(a=>[a.login_id,a]));
   state.alerts=alr.error?[]:(alr.data||[]);
@@ -399,8 +426,8 @@ function render(){
   $('sActive').textContent=s.filter(r=>r.license_status==='active').length;
   $('sUsers').textContent=new Set(s.map(r=>r.mobile)).size;
   $('sEntries').textContent=s.reduce((a,r)=>a+Number(r.success_entries||0),0).toLocaleString('en-IN');
-  $('sReceived').textContent=money(totals(s).received);$('sDue').textContent=money(totals(s).due);
-  const recent=[...s].sort((a,b)=>new Date(b.requested_at||b.activated_at||b.last_upload||0)-new Date(a.requested_at||a.activated_at||a.last_upload||0)).slice(0,6);
+  renderEarnings();
+  const recent=[...s].sort((a,b)=>new Date(b.requested_at||b.activated_at||b.last_upload||0)-new Date(a.requested_at||a.activated_at||a.last_upload||0)).slice(0,13);
   $('recentActivityList').innerHTML=recent.length?recent.map(r=>`<div class="recent-row"><span class="recent-dot ${esc(r.license_status||'free')}"></span><div><b>${esc(r.customer_name||r.mobile)}</b><small>${esc(r.mobile)} · ${esc(String(r.license_status||'free').toUpperCase())} · ${fmt(r.requested_at||r.activated_at||r.last_upload)}</small></div></div>`).join(''):'<span class="muted">No registration activity yet.</span>';
   const page=PAGES[state.tab];
   const isDash=state.tab==='dash';
@@ -411,9 +438,6 @@ function render(){
   $('heroSuccess').textContent=attempts?rate+'%':'—';
   const queue=s.filter(r=>r.license_status==='pending').length;$('heroPendingText').textContent=queue===0?'No payments awaiting review':queue===1?'1 payment awaiting review':queue.toLocaleString('en-IN')+' payments awaiting review';
   $('heroRing').style.setProperty('--rate',rate+'%');$('heroRing').setAttribute('aria-label',attempts?rate+' percent successful entries':'No upload attempts');
-  const payTotals=totals(s),totalAmount=payTotals.received+payTotals.due,share=totalAmount?Math.round(payTotals.received/totalAmount*100):0;
-  $('paymentShare').textContent=totalAmount?share+'% received':'No amount recorded';
-  $('receivedBar').style.width=(totalAmount?share:0)+'%';$('dueBar').style.width=(totalAmount?100-share:0)+'%';
   document.querySelectorAll('.mobile-dock [data-go],.mobile-dock [data-more]').forEach(b=>{const active=b.dataset.go===state.tab||(b.hasAttribute('data-more')&&!['dash','all','pending','entries'].includes(state.tab));b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});
   $('ovPanel').classList.toggle('hidden',!isDash);$('recentActivityPanel').classList.toggle('hidden',!isDash);
   $('exportBtn').classList.toggle('hidden',!!page||isDash);
@@ -441,6 +465,50 @@ function render(){
   if(state.tab==='all')rows=[...rows].sort((a,b)=>new Date(b.requested_at||b.activated_at||b.created_at||b.last_upload||0)-new Date(a.requested_at||a.activated_at||a.created_at||a.last_upload||0));
   $('list').innerHTML=rows.length?rows.map(card).join(''):`<div class="empty">${state.tab==='pending'?'No pending payments':'No records found'}</div>`;
 }
+
+// ---------- Earnings: Payment Register se (Lifetime / Yearly / Monthly) ----------
+async function fetchRegister(){
+  const out=[];
+  for(let from=0;;from+=1000){
+    const {data,error}=await client.from('upload_payment_register').select('id,pay_date,login_id,purpose,season,amount,status,product,fin_year').eq('hidden',false).order('id').range(from,from+999);
+    if(error)return null;
+    out.push(...data);if(data.length<1000)return out;
+  }
+}
+const istDay=v=>v?new Date(v).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}):'';
+function earnRows(){
+  if(state.register)return state.register.map(r=>{
+    const p=r.product?prod(r.product):productOfPurpose(r.purpose),q=p.code?p:(state.products.find(x=>String(x.label).toUpperCase()===String(r.purpose||'').toUpperCase())||{});
+    const day=String(r.pay_date||''),y=+day.slice(0,4),fy=r.fin_year||(String(r.season||'').match(/\d{4}-\d{4}/)||[])[0]||(y?(+day.slice(5,7)>=4?`${y}-${y+1}`:`${y-1}-${y}`):'');
+    return {id:r.login_id,day,fy,amount:Number(r.amount||0),status:r.status,tool:q.code||r.product||r.purpose||'Other'};
+  });
+  // Register na mile to license ki list se
+  const st={active:'Received',pending:'Pending',free:'Free'};
+  return [...state.summary.map(r=>({id:r.mobile,day:istDay(r.license_status==='pending'?r.requested_at:(r.activated_at||r.requested_at)),fy:r.fin_year,amount:r.license_status==='free'?0:Number(r.amount??prod(r.product).amount??0),status:st[r.license_status]||(r.activated_at?'Received':''),tool:r.product})),
+    ...(state.payments||[]).map(r=>({id:r.mobile,day:istDay(r.activated_at||r.closed_at),fy:r.fin_year,amount:Number(r.amount||0),status:'Received',tool:r.product}))].filter(r=>r.status);
+}
+const monthName=k=>new Date(k+'-15T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+let earnScope='life';
+function renderEarnings(){
+  const all=earnRows(),yr=$('dashYear').value,now=istDay(new Date()).slice(0,7),box=$('earnMonth'),keepM=box.value||now;
+  const months=[...new Set([now,keepM,...all.map(r=>r.day.slice(0,7)).filter(Boolean)])].sort().reverse();
+  box.innerHTML=months.map(m=>`<option value="${esc(m)}" ${m===keepM?'selected':''}>${esc(monthName(m))}</option>`).join('');
+  $('earnYearNote').textContent=yr?'Financial Year '+yr:'All Years';
+  const sets={life:all,year:all.filter(r=>!yr||r.fy===yr),month:all.filter(r=>r.day.slice(0,7)===keepM)};
+  const ids=(rows,st)=>new Set(rows.filter(r=>!st||r.status===st).map(r=>r.id)).size,plural=n=>`${n.toLocaleString('en-IN')} payment${n===1?'':'s'}`;
+  for(const [k,rows] of Object.entries(sets)){
+    const put=(n,v)=>{$('earn_'+k).querySelector(`[data-v="${n}"]`).textContent=v},rec=rows.filter(r=>r.status==='Received'),due=rows.filter(r=>r.status==='Pending'),sum=a=>a.reduce((n,r)=>n+r.amount,0);
+    put('ids',ids(rows).toLocaleString('en-IN'));put('idsub',`${ids(rows,'Received')} paid · ${ids(rows,'Free')} free`);
+    put('rec',money(sum(rec)));put('recsub',plural(rec.length));put('due',money(sum(due)));put('duesub',plural(due.length));
+  }
+  document.querySelectorAll('.earn-tabs [data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===earnScope));
+  const tools={};state.products.filter(p=>p.active).forEach(p=>tools[p.code]={amt:0,n:0});
+  sets[earnScope].filter(r=>r.status==='Received').forEach(r=>{const t=tools[r.tool]??={amt:0,n:0};t.amt+=r.amount;t.n++});
+  const list=Object.entries(tools).sort((a,b)=>b[1].amt-a[1].amt),max=Math.max(1,...list.map(x=>x[1].amt)),total=list.reduce((n,x)=>n+x[1].amt,0);
+  $('earnBars').innerHTML=list.length?list.map(([c,t])=>`<div class="earn-bar" title="${esc(prod(c).label||c)}: ${esc(money(t.amt))} · ${plural(t.n)}"><span>${esc(prod(c).label||c)}</span><b>${money(t.amt)}<small>${total?Math.round(t.amt/total*100):0}% · ${plural(t.n)}</small></b><i><u style="width:${t.amt/max*100}%"></u></i></div>`).join(''):'<span class="muted">No payments yet.</span>';
+}
+$('earnMonth').addEventListener('change',renderEarnings);
+document.querySelectorAll('.earn-tabs [data-e]').forEach(b=>b.addEventListener('click',()=>{earnScope=b.dataset.e;renderEarnings()}));
 
 function renderAudit(rows){
  const items=rows.flatMap(r=>[['License requested',r.requested_at],['Payment reference submitted',r.utr_submitted_at],['License activated',r.activated_at],['Last upload',r.last_upload]].filter(x=>x[1]).map(([event,time])=>({event,time,r}))).sort((a,b)=>new Date(b.time)-new Date(a.time));
@@ -1048,4 +1116,4 @@ boot();
 <nav class="mobile-dock" aria-label="Quick navigation"><button type="button" data-go="dash" class="active" aria-current="page"><span>▦</span>Home</button><button type="button" data-go="all"><span>♙</span>Users</button><button type="button" data-go="pending"><span>₹</span>Payments</button><button type="button" data-go="entries"><span>▤</span>Entries</button><button type="button" data-more><span>☰</span>More</button></nav>
 <script>document.addEventListener("click",function(e){const b=e.target.closest(".mobile-dock [data-go]");if(!b)return;const key=b.dataset.go;if(key==="more"){document.querySelector(".tab[data-tab=products]").click();return}const tab=document.querySelector(".tab[data-tab="+key+"]");if(tab){tab.click();window.scrollTo({top:0,behavior:"auto"});}});</script>
 <script>document.addEventListener('click',function(e){const row=e.target.closest('.idrow[data-entry-mobile]');if(!row||typeof window.openEntries!=='function')return;window.openEntries(row.dataset.entryMobile,row.dataset.entryYear);});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idrow[data-entry-mobile]')){e.preventDefault();window.openEntries(e.target.dataset.entryMobile,e.target.dataset.entryYear);}});</script>
-<script src="krp-ui.js?v=20261225"></script></body></html>
+<script src="krp-ui.js?v=20261225"></script><script src="search-clear.js?v=2"></script></body></html>
