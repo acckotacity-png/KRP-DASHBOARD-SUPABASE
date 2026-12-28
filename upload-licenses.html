@@ -8,6 +8,10 @@
   
 <link rel="stylesheet" href="upload-license-theme.css?v=20261225-layout-v4">
 <style>.search-clear-wrap{position:relative;display:inline-block;vertical-align:middle}.search-clear-wrap input{padding-right:34px!important}.search-clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:0;border-radius:50%;background:#e7eef2;color:#526270;font-size:17px;line-height:20px;padding:0;cursor:pointer;display:none}.search-clear-wrap.has-value .search-clear-btn{display:block}.search-clear-btn:hover{background:#d5e1e7;color:#102a3c}html.krp-dark-theme .search-clear-btn{background:#29333d;color:#d8e2ea}</style><style>
+body.krp-page .list .idrow{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.25fr) minmax(136px,1fr) auto!important;align-items:center;gap:10px 16px}
+.idrow>div>strong{display:block}.idrow .ratio b{font-size:16px;font-weight:750;color:var(--krp-text)}.idrow .ratio>div{white-space:nowrap}.idrow .ratio small{font-size:12px!important;color:var(--krp-muted)}
+.idrow .ratio i{display:block;height:6px;margin-top:6px;border-radius:0 3px 3px 0;background:var(--krp-line);overflow:hidden}.idrow .ratio u{display:block;height:100%;background:#1c9c77}
+@media(max-width:760px){body.krp-page .list .idrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}body.krp-page .list .idrow>div{grid-column:auto!important}body.krp-page .list .idrow>div:last-child{grid-column:1/-1!important}.idrow>div:last-child .btn{width:100%}}
 .earn{border:1px solid var(--krp-line);background:var(--krp-field);border-radius:12px;padding:11px 12px 12px;margin-bottom:10px}
 .earn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}.earn-hd>b{font-size:14px;color:var(--krp-text)}.earn-note{font-size:12px;color:var(--krp-muted)}
 body.krp-page .earn-hd select{width:auto!important;min-height:30px!important;height:30px;padding:2px 8px!important;font-size:12.5px!important;border-radius:8px!important}
@@ -594,13 +598,15 @@ function idGroups(rows){
   }
   return [...m.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)));
 }
+// Success ratio = success / (success + failed)
+function ratio(s,f){const t=s+f;if(!t)return '—';const r=Math.round(s/t*1000)/10;return Math.min(f?99.9:100,Math.max(s?0.1:0,r))+'%'}
 function idRow(g){
   const purposes=Object.keys(g.by).sort();
   return `<article class="idrow" data-entry-mobile="${esc(g.mobile)}" data-entry-year="${esc(g.fin_year)}" role="button" tabindex="0">
     <div><strong>${esc(g.mobile)}</strong><span class="muted">Last: ${fmt(g.last)}</span></div>
     <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year · Purpose: ${esc(purposes.join(' · ')||'—')}</span></div>
-    <div class="chips" aria-hidden="true"></div>
     <div class="sbig"><b class="ok">${g.s.toLocaleString('en-IN')}</b> <small>success</small> <span class="sep">·</span> <b class="bad">${g.f.toLocaleString('en-IN')}</b> <small>failed</small></div>
+    <div class="ratio" title="${g.s} success / ${g.s+g.f} total"><div><b>${ratio(g.s,g.f)}</b> <small>success ratio</small></div><i><u style="width:${g.s+g.f?g.s/(g.s+g.f)*100:0}%"></u></i></div>
     <div><button class="btn soft sm" type="button">Entries ›</button></div>
   </article>`;
 }
@@ -609,7 +615,7 @@ window.openEntries=async(mobile,year)=>{
   Object.assign(ent,{mobile,year,rows:[],done:false});
   const g=idGroups((state.totals||[]).filter(t=>t.mobile===mobile&&t.fin_year===year))[0]||{by:{},s:0,f:0};
   $('entTitle').textContent=`Entries · ${mobile} · ${shortYear(year)}`;
-  $('entTotals').innerHTML=`<span class="chip">Total: <b class="ok">${g.s}</b> success / <b class="bad">${g.f}</b> failed</span>`+Object.entries(g.by).sort().map(([p,v])=>`<span class="chip">${esc(p)}: <b class="ok">${v.s}</b> / <b class="bad">${v.f}</b></span>`).join('');
+  $('entTotals').innerHTML=`<span class="chip">Total: <b class="ok">${g.s}</b> success / <b class="bad">${g.f}</b> failed</span><span class="chip">Success ratio: <b>${ratio(g.s,g.f)}</b></span>`+Object.entries(g.by).sort().map(([p,v])=>`<span class="chip">${esc(p)}: <b class="ok">${v.s}</b> / <b class="bad">${v.f}</b></span>`).join('');
   $('entPurpose').innerHTML='<option value="">All Purpose</option>'+Object.keys(g.by).sort().map(p=>`<option>${esc(p)}</option>`).join('');
   $('entResult').value='';$('entBody').innerHTML='<div class="empty">Loading...</div>';$('entModal').classList.add('open');
   await loadEntries();
@@ -637,7 +643,7 @@ $('entExport').onclick=async()=>{
 };
 function totalsRows(groups){
   const purposes=[...new Set(groups.flatMap(g=>Object.keys(g.by)))].sort();
-  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f};
+  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f,'Success Ratio':ratio(g.s,g.f)};
     purposes.forEach(p=>{o[`${p} Success`]=g.by[p]?.s||0;o[`${p} Failed`]=g.by[p]?.f||0});o['Pehli entry']=xdt(g.first);o['Aakhri entry']=xdt(g.last);return o});
 }
 
