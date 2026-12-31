@@ -12,6 +12,12 @@ body.krp-page .list .idrow{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 
 .idrow>div>strong{display:block}.idrow .ratio b{font-size:16px;font-weight:750;color:var(--krp-text)}.idrow .ratio>div{white-space:nowrap}.idrow .ratio small{font-size:12px!important;color:var(--krp-muted)}
 .idrow .ratio i{display:block;height:6px;margin-top:6px;border-radius:0 3px 3px 0;background:var(--krp-line);overflow:hidden}.idrow .ratio u{display:block;height:100%;background:#1c9c77}
 @media(max-width:760px){body.krp-page .list .idrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}body.krp-page .list .idrow>div{grid-column:auto!important}body.krp-page .list .idrow>div:last-child{grid-column:1/-1!important}.idrow>div:last-child .btn{width:100%}}
+.idrow .id-op{display:block;font-size:13.5px;font-weight:600;color:var(--krp-accent)}
+.hist-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:15px 17px;border-bottom:1px solid var(--krp-line)}.hist-bar .search-clear-wrap{flex:1 1 230px}.hist-bar input{flex:1 1 230px;min-width:0;width:100%}.hist-bar select{flex:0 1 170px;width:auto!important}.hist-bar #histExcel{margin-left:auto}
+#histBody{padding:15px 17px 18px}.hist-sum,.hist-hd>div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hist-hd h2{margin:0;font-size:20px;color:var(--krp-text)}.hist-hd p{margin:3px 0 10px;font-size:13.5px;color:var(--krp-muted)}
+.hist-scroll{overflow-x:auto;border:1px solid var(--krp-line);border-radius:11px}.hist-scroll table{margin:0;width:100%}.hist-t{min-width:720px}.hist-d{min-width:980px}.hist-scroll th.r,.hist-scroll td.r{text-align:right}.hist-scroll table{border-collapse:collapse;font-size:13.5px}body.krp-page .hist-scroll th{padding:11px 10px!important;font-size:12.5px!important;line-height:1.35;text-align:left;vertical-align:bottom;color:var(--krp-muted)!important;background:var(--krp-field)!important;border:0!important;border-bottom:1px solid var(--krp-line)!important}body.krp-page .hist-scroll td{padding:10px!important;font-size:13.5px!important;line-height:1.4;vertical-align:middle;color:var(--krp-text)!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--krp-line)!important}body.krp-page .hist-scroll tbody tr:last-child td{border-bottom:0!important}body.krp-page .hist-scroll th.r{text-align:right}#histPanel .chip b.ok{color:var(--krp-accent)!important}.hist-scroll{scrollbar-width:thin}.hist-t small{display:block;font-size:12px;color:var(--krp-muted)}
+body.krp-page .hist-a{border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;padding:4px 0!important;font:inherit;font-weight:700;color:var(--krp-accent)!important;cursor:pointer;text-align:left}.hist-a:hover,.hist-a:focus-visible{text-decoration:underline}#histPanel .eid-more{margin-top:12px}
+@media(max-width:600px){.hist-bar select{flex:1 1 40%}.hist-bar #histExcel,.hist-bar #histBack{flex:1 1 40%;margin:0}}
 .eid-hd{display:flex;align-items:center;gap:8px;padding:2px 3px}.eid-hd b{font-size:14px;color:var(--krp-text)}.eid-hd span{font-size:12.5px;color:var(--krp-muted)}.eid-dot{width:10px;height:10px;border-radius:50%;background:var(--krp-line)}.eid-dot.on{background:#22c58b;box-shadow:0 0 0 4px #22c58b33}
 .eid-more{width:100%}
 .earn{border:1px solid var(--krp-line);background:var(--krp-field);border-radius:12px;padding:11px 12px 12px;margin-bottom:10px}
@@ -45,6 +51,7 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <button class="nav-i" type="button" data-section="products" onclick="sideGo(this,'products')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></svg></span> Products</button>
     <button class="nav-i" type="button" data-section="payment" onclick="sideGo(this,'payment')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h6"/></svg></span> Payment Settings</button>
     <button class="nav-i" type="button" onclick="location.href='payment-register.html'"><span class="ni">₹</span> Payment Register</button>
+    <button class="nav-i" type="button" data-section="hist" onclick="sideGo(this,'hist')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-2a6 6 0 0 1 9-5.2"/><circle cx="17" cy="16.5" r="4.5"/><path d="M17 14.3v2.4l1.6 1"/></svg></span> Users History</button>
     <button class="nav-i" type="button" data-section="alerts" onclick="sideGo(this,'alerts')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zM10 21h4"/></svg></span> Alerts</button>
     <button class="nav-i" type="button" data-section="audit" onclick="sideGo(this,'audit')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 3"/></svg></span> Activity History</button>
     <button class="nav-i" type="button" data-section="storage" onclick="sideGo(this,'storage')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 2 4 3 8 3s8-1 8-3V5M4 12v7c0 2 4 3 8 3s8-1 8-3v-7"/></svg></span> Storage</button>
@@ -84,6 +91,7 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <button class="btn tab" data-tab="all">All Users</button>
     <button class="btn tab" data-tab="entries">Entries (ID-wise)</button>
     <button class="btn tab" data-tab="alerts">⚠ Alerts<span class="badge hidden" id="alertBadge">0</span></button>
+    <button class="btn tab cfg" data-tab="hist">Users History</button>
     <button class="btn tab cfg" data-tab="products">🏷 Products</button>
     <button class="btn tab cfg" data-tab="payment">💳 Payment Settings</button>
     <button class="btn tab" data-tab="audit">Activity History</button>
@@ -143,6 +151,11 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <div id="list" class="list"><div class="empty">Loading...</div></div>
   </section>
 
+  <!-- ===== PAGE: USERS HISTORY (operator-wise) ===== -->
+  <section class="panel page hidden" id="histPanel">
+    <div class="hist-bar"><button type="button" class="btn soft hidden" id="histBack">← Back</button><input type="search" id="histQ" placeholder="Search operator, mobile, login ID..." aria-label="Search operator"><select id="histProd" aria-label="Product"><option value="">All Products</option></select><select id="histYear" aria-label="Financial year"><option value="">All Years</option></select><button type="button" class="btn green" id="histExcel">⬇ Excel</button></div>
+    <div id="histBody"></div>
+  </section>
   <section class="panel page hidden" id="auditPanel"><div class="pagehead"><div><h2>License Activity History</h2><p class="muted">Recorded request, payment-reference, activation and last-upload timestamps for the selected year. This is a summary, not an immutable audit log.</p></div></div><div id="auditRows" class="list"></div></section>
   <!-- ===== PAGE: PRODUCTS & RATES ===== -->
   <section class="panel page hidden" id="productsPanel">
@@ -427,12 +440,12 @@ function filtered(rows,isEntry=false){
   const q=$('search').value.trim().toLowerCase(),p=$('fProduct').value,y=$('fYear').value,st=state.tab==='all'?$('fStatus').value:'';
   return rows.filter(r=>(!q||String(r.mobile).includes(q)||String(r.customer_name||'').toLowerCase().includes(q)||String(r.customer_phone||'').includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y)&&(!st||isEntry||String(r.license_status||'').toLowerCase()===st));
 }
-const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel',audit:'auditPanel'};
+const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel',audit:'auditPanel',hist:'histPanel'};
 function render(){
   fitSoon();
   const yr=$('dashYear').value;const s=state.summary.filter(r=>!yr||r.fin_year===yr);
   $('sFailed').textContent=s.reduce((a,r)=>a+r.bad,0).toLocaleString('en-IN');$('sFree').textContent=s.filter(r=>r.license_status==='free').length;
-  const titles={dash:'Admin Dashboard',pending:'Payment Requests',all:'User Licenses',entries:'Entry History',alerts:'Suspicious Activity',products:'Products & Financial Years',payment:'Payment Settings',storage:'Storage Management',audit:'Activity History'};$('viewHeading').textContent=titles[state.tab]||'License Management';
+  const titles={dash:'Admin Dashboard',pending:'Payment Requests',all:'User Licenses',entries:'Entry History',alerts:'Suspicious Activity',products:'Products & Financial Years',payment:'Payment Settings',storage:'Storage Management',audit:'Activity History',hist:'Users History'};$('viewHeading').textContent=titles[state.tab]||'License Management';$('dashYear').closest('.year-control').classList.toggle('hidden',state.tab==='hist');
   document.querySelectorAll('[data-section]').forEach(b=>{b.classList.toggle('on',b.dataset.section===state.tab);b.setAttribute('aria-current',b.dataset.section===state.tab?'page':'false')});
   $('sPending').textContent=s.filter(r=>r.license_status==='pending').length;
   $('sActive').textContent=s.filter(r=>r.license_status==='active').length;
@@ -456,7 +469,7 @@ function render(){
   $('listPanel').classList.toggle('hidden',!!page||isDash);
   Object.entries(PAGES).forEach(([t,id])=>$(id).classList.toggle('hidden',state.tab!==t));
   if(isDash)return;
-  if(page){if(state.tab==='payment'){renderPreview();loadKeyBox()}if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);return}
+  if(page){if(state.tab==='payment'){renderPreview();loadKeyBox()}if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);if(state.tab==='hist')renderHist();return}
   $('ackToggle').classList.toggle('hidden',state.tab!=='alerts');
   $('fStatus').classList.toggle('hidden',state.tab!=='all');
   if(state.tab==='alerts'){
@@ -481,7 +494,7 @@ function render(){
 async function fetchRegister(){
   const out=[];
   for(let from=0;;from+=1000){
-    const {data,error}=await client.from('upload_payment_register').select('id,pay_date,login_id,purpose,season,amount,status,product,fin_year').eq('hidden',false).order('id').range(from,from+999);
+    const {data,error}=await client.from('upload_payment_register').select('id,pay_date,login_id,purpose,season,amount,status,product,fin_year,op_no,op_name,bank_pacs,district,state,license_id,pay_no').eq('hidden',false).order('id').range(from,from+999);
     if(error)return null;
     out.push(...data);if(data.length<1000)return out;
   }
@@ -520,6 +533,70 @@ function renderEarnings(){
 }
 $('earnMonth').addEventListener('change',renderEarnings);
 document.querySelectorAll('.earn-tabs [data-e]').forEach(b=>b.addEventListener('click',()=>{earnScope=b.dataset.e;renderEarnings()}));
+
+// ---------- Users History: Payment Register se, operator-wise ----------
+const HIST_STEP=27,hist={key:'',shown:HIST_STEP,list:[]};
+const dmy=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?`${m[3]}-${m[2]}-${m[1]}`:''};
+function histRows(){
+  const lic=Object.fromEntries(state.summary.filter(r=>r.license_id).map(r=>[r.license_id,r])),old={};
+  [...(state.payments||[])].sort((a,b)=>Number(a.id||0)-Number(b.id||0)).forEach(x=>{(old[[x.mobile,x.product,x.fin_year].join('|')]??=[]).push(x)});
+  return (state.register||[]).map(r=>{
+    const l=lic[r.license_id],past=old[[r.login_id,r.product,r.fin_year].join('|')]||[],p=r.product?prod(r.product):productOfPurpose(r.purpose);
+    let buy=r.pay_date||'',act='';
+    if(l&&Number(r.pay_no||0)<past.length)act=istDay(past[Number(r.pay_no||0)].activated_at);          // purani (2500 ke pehle wali) payment
+    else if(l){const q=istDay(l.requested_at);if(r.status==='Received')act=istDay(l.activated_at);if(q&&!(act&&q>act))buy=q;else if(act)buy=act}
+    const y=r.fin_year||(String(r.season||'').match(/\d{4}-\d{4}/)||[])[0]||'';
+    return {id:r.id,no:String(r.op_no||'').trim(),name:String(r.op_name||'').trim(),login:r.login_id||'',buy,act,code:p.code||'',tool:r.purpose||p.label||r.product||'',
+      season:String(r.season||'').trim()||y,fy:y,bank:r.bank_pacs||'',dist:r.district||'',state:r.state||'',amount:Number(r.amount||0),status:r.status};
+  });
+}
+function histGroups(){
+  const yr=$('histYear').value,pc=$('histProd').value,m=new Map();
+  histRows().filter(r=>(!yr||r.fy===yr)&&(!pc||r.code===pc)).sort((a,b)=>b.buy.localeCompare(a.buy)||b.id-a.id).forEach(r=>{
+    const key=r.no?'n:'+r.no:r.name?'t:'+r.name.toLowerCase().replace(/\s+/g,' '):'i:'+r.login;   // mobile no. -> naam -> login ID
+    let g=m.get(key);if(!g)m.set(key,g={key,no:r.no,name:'',rows:[],rec:0,due:0});
+    if(!g.name&&r.name)g.name=r.name;
+    g.rows.push(r);if(r.status==='Received')g.rec+=r.amount;if(r.status==='Pending')g.due+=r.amount;
+  });
+  return [...m.values()].map(g=>({...g,ids:[...new Set(g.rows.map(r=>r.login))],tools:[...new Set(g.rows.map(r=>r.tool).filter(Boolean))]})).sort((a,b)=>b.rec-a.rec||b.due-a.due||a.name.localeCompare(b.name));
+}
+const histMatch=g=>{const q=$('histQ').value.trim().toLowerCase();return !q||[g.no,g.name,...g.ids,...g.tools,...g.rows.flatMap(r=>[r.bank,r.dist])].join(' ').toLowerCase().includes(q)};
+const histName=g=>g.name||'Operator not set',stPill=st=>`<span class="pill ${st==='Received'?'active':st==='Pending'?'pending':'free'}">${esc(st)}</span>`;
+function renderHist(){
+  if(state.tab!=='hist')return;
+  const fill=(id,first,list)=>{const v=$(id).value;$(id).innerHTML=first+list.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(list.some(x=>x[0]===v))$(id).value=v};
+  fill('histProd','<option value="">All Products</option>',state.products.map(p=>[p.code,p.label||p.code]));
+  fill('histYear','<option value="">All Years</option>',[...new Set(histRows().map(r=>r.fy).filter(Boolean))].sort().reverse().map(y=>[y,y]));
+  if(!state.register){$('histBody').innerHTML='<div class="empty">Payment Register load nahi hua. Refresh dabayein.</div>';return}
+  const groups=histGroups(),open=hist.key&&(groups.find(g=>g.key===hist.key)||{key:hist.key,no:'',name:hist.name||'',rows:[],ids:[],tools:[],rec:0,due:0});
+  $('histBack').classList.toggle('hidden',!open);$('histQ').classList.toggle('hidden',!!open);const xw=$('histQ').closest('.search-clear-wrap');if(xw)xw.classList.toggle('hidden',!!open);
+  if(open){
+    hist.name=open.name;hist.no=open.no||hist.no;
+    $('histBody').innerHTML=`<div class="hist-hd"><h2>${esc(histName(open))}</h2><p>${open.no?'Mobile: '+esc(open.no):'Mobile no. not set'} · ${open.ids.length} login ID · ${open.rows.length} record${open.rows.length===1?'':'s'}</p><div><span class="chip">Total Received: <b class="ok">${money(open.rec)}</b></span>${open.due?`<span class="chip">Pending: <b class="bad">${money(open.due)}</b></span>`:''}</div></div>`
+      +(open.rows.length?`<div class="hist-scroll"><table class="etable hist-d"><thead><tr><th>#</th><th>Purchase Date</th><th>Activation Date</th><th>Login ID</th><th>Purpose</th><th>Season / Financial Year</th><th>Bank / PACS Name</th><th>District</th><th>State</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>${open.rows.map((r,i)=>`<tr><td>${i+1}</td><td class="nw">${dmy(r.buy)||'—'}</td><td class="nw">${dmy(r.act)||'—'}</td><td class="nw">${esc(r.login)}</td><td>${esc(r.tool||'—')}</td><td class="nw">${esc(r.season||'—')}</td><td>${esc(r.bank||'—')}</td><td>${esc(r.dist||'—')}</td><td>${esc(r.state||'—')}</td><td class="r nw"><b>${money(r.amount)}</b></td><td>${stPill(r.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records found</div>');
+    return;
+  }
+  const list=hist.list=groups.filter(histMatch),show=list.slice(0,hist.shown),left=list.length-show.length,sum=k=>list.reduce((n,g)=>n+g[k],0);
+  $('histBody').innerHTML=`<div class="hist-sum"><span class="chip">Operators: <b>${list.length.toLocaleString('en-IN')}</b></span><span class="chip">Total Received: <b class="ok">${money(sum('rec'))}</b></span><span class="chip">Pending: <b class="bad">${money(sum('due'))}</b></span></div>`
+    +(list.length?`<div class="hist-scroll"><table class="etable hist-t"><thead><tr><th>#</th><th>Operator Name</th><th>Operator Mobile No.</th><th>Tools</th><th class="r">Login IDs</th><th class="r">Pending</th><th class="r">Total Amount</th></tr></thead><tbody>${show.map((g,i)=>`<tr><td>${i+1}</td><td><button type="button" class="hist-a" data-op="${i}">${esc(histName(g))}</button>${g.key[0]==='i'?`<small>Login ID ${esc(g.ids[0])}</small>`:''}</td><td class="nw">${g.no?`<button type="button" class="hist-a" data-op="${i}">${esc(g.no)}</button>`:'—'}</td><td>${esc(g.tools.join(', ')||'—')}</td><td class="r">${g.ids.length}</td><td class="r nw">${g.due?money(g.due):'—'}</td><td class="r nw"><b>${money(g.rec)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No operators found</div>')
+    +(left>0?`<button type="button" class="btn soft eid-more" id="histMore">More (${left.toLocaleString('en-IN')}) ↓</button>`:'');
+}
+$('histBody').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b){hist.key=hist.list[+b.dataset.op].key;hist.no='';renderHist();$('histPanel').scrollIntoView({block:'nearest'});return}if(e.target.closest('#histMore')){hist.shown+=HIST_STEP;renderHist()}});
+$('histBack').onclick=()=>{hist.key='';renderHist()};
+$('histQ').addEventListener('input',()=>{hist.shown=HIST_STEP;renderHist()});['histProd','histYear'].forEach(id=>$(id).addEventListener('change',()=>{hist.shown=HIST_STEP;renderHist()}));
+const histXls=(g,r)=>({'Operator Name':g.name,'Operator Mobile No.':g.no,'Purchase Date':dmy(r.buy),'Activation Date':dmy(r.act),'Login ID':r.login,'Purpose':r.tool,'Season / Financial Year':r.season,'Bank / PACS Name':r.bank,'District':r.dist,'State':r.state,'Amount':r.amount,'Status':r.status});
+$('histExcel').onclick=()=>{
+  const wb=XLSX.utils.book_new(),day=dmy(istDay(new Date())),groups=histGroups(),g=hist.key&&groups.find(x=>x.key===hist.key);
+  if(hist.key){
+    if(!g){msg('No records found');return}
+    XLSX.utils.book_append_sheet(wb,sheet(g.rows.map(r=>histXls(g,r))),'History');
+    XLSX.writeFile(wb,`KRP_User_${(g.no||g.name||g.ids[0]).replace(/[^\p{L}\p{N}]+/gu,'_')}_${day}.xlsx`);return;
+  }
+  const list=groups.filter(histMatch);
+  XLSX.utils.book_append_sheet(wb,sheet(list.map(x=>({'Operator Name':x.name,'Operator Mobile No.':x.no,'Tools':x.tools.join(', '),'Login IDs':x.ids.length,'Login ID List':x.ids.join(', '),'Pending':x.due,'Total Amount':x.rec}))),'Users');
+  XLSX.utils.book_append_sheet(wb,sheet(list.flatMap(x=>x.rows.map(r=>histXls(x,r)))),'Full History');
+  XLSX.writeFile(wb,`KRP_Users_History_${day}.xlsx`);
+};
 
 function renderAudit(rows){
  const items=rows.flatMap(r=>[['License requested',r.requested_at],['Payment reference submitted',r.utr_submitted_at],['License activated',r.activated_at],['Last upload',r.last_upload]].filter(x=>x[1]).map(([event,time])=>({event,time,r}))).sort((a,b)=>new Date(b.time)-new Date(a.time));
@@ -607,10 +684,11 @@ function idGroups(rows){
 }
 // Success ratio = success / (success + failed)
 function ratio(s,f){const t=s+f;if(!t)return '—';const r=Math.round(s/t*1000)/10;return Math.min(f?99.9:100,Math.max(s?0.1:0,r))+'%'}
+function opOf(mobile,year){const a=state.summary.filter(r=>r.mobile===mobile&&r.customer_name);return (a.find(r=>r.fin_year===year)||a[0]||{}).customer_name||''}
 function idRow(g){
   const purposes=Object.keys(g.by).sort();
   return `<article class="idrow" data-entry-mobile="${esc(g.mobile)}" data-entry-year="${esc(g.fin_year)}" role="button" tabindex="0">
-    <div><strong>${esc(g.mobile)}</strong><span class="muted">Last: ${fmt(g.last)}</span></div>
+    <div><strong>${esc(g.mobile)}</strong>${opOf(g.mobile,g.fin_year)?`<span class="id-op">${esc(opOf(g.mobile,g.fin_year))}</span>`:''}<span class="muted">Last: ${fmt(g.last)}</span></div>
     <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year · Purpose: ${esc(purposes.join(' · ')||'—')}</span></div>
     <div class="sbig"><b class="ok">${g.s.toLocaleString('en-IN')}</b> <small>success</small> <span class="sep">·</span> <b class="bad">${g.f.toLocaleString('en-IN')}</b> <small>failed</small></div>
     <div class="ratio" title="${g.s} success / ${g.s+g.f} total"><div><b>${ratio(g.s,g.f)}</b> <small>success ratio</small></div><i><u style="width:${g.s+g.f?g.s/(g.s+g.f)*100:0}%"></u></i></div>
@@ -653,7 +731,7 @@ const ent={mobile:'',year:'',rows:[],done:false,page:100};
 window.openEntries=async(mobile,year)=>{
   Object.assign(ent,{mobile,year,rows:[],done:false});
   const g=[...(eid.data?.live||[]),...(eid.data?.older||[])].find(t=>t.mobile===mobile&&t.fin_year===year)||{by:{},s:0,f:0};
-  $('entTitle').textContent=`Entries · ${mobile} · ${shortYear(year)}`;
+  $('entTitle').textContent=['Entries',mobile,opOf(mobile,year),shortYear(year)].filter(Boolean).join(' · ');
   $('entTotals').innerHTML=`<span class="chip">Total: <b class="ok">${g.s}</b> success / <b class="bad">${g.f}</b> failed</span><span class="chip">Success ratio: <b>${ratio(g.s,g.f)}</b></span>`+Object.entries(g.by).sort().map(([p,v])=>`<span class="chip">${esc(p)}: <b class="ok">${v.s}</b> / <b class="bad">${v.f}</b></span>`).join('');
   $('entPurpose').innerHTML='<option value="">All Purpose</option>'+Object.keys(g.by).sort().map(p=>`<option>${esc(p)}</option>`).join('');
   $('entResult').value='';$('entBody').innerHTML='<div class="empty">Loading...</div>';$('entModal').classList.add('open');
@@ -682,7 +760,7 @@ $('entExport').onclick=async()=>{
 };
 function totalsRows(groups){
   const purposes=[...new Set(groups.flatMap(g=>Object.keys(g.by)))].sort();
-  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f,'Already Insured (Success mein)':g.a||0,'Success Ratio':ratio(g.s,g.f)};
+  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Operator Name':opOf(g.mobile,g.fin_year),'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f,'Already Insured (Success mein)':g.a||0,'Success Ratio':ratio(g.s,g.f)};
     purposes.forEach(p=>{o[`${p} Success`]=g.by[p]?.s||0;o[`${p} Failed`]=g.by[p]?.f||0});o['Pehli entry']=xdt(g.first);o['Aakhri entry']=xdt(g.last);return o});
 }
 
@@ -1145,7 +1223,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.m
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 ['search','fProduct','fStatus'].forEach(id=>$(id).addEventListener('input',render));function addSearchClear(input){if(!input||input.dataset.clearReady)return;input.dataset.clearReady='1';const wrap=document.createElement('span');wrap.className='search-clear-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const clear=document.createElement('button');clear.type='button';clear.className='search-clear-btn';clear.setAttribute('aria-label','Clear search');clear.title='Clear search';clear.textContent='×';wrap.appendChild(clear);const sync=()=>wrap.classList.toggle('has-value',Boolean(input.value));input.addEventListener('input',sync);clear.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));sync();input.focus()});sync()}document.querySelectorAll('input[placeholder*="Search"],input[placeholder*="search"],input[type="search"]').forEach(addSearchClear);
 $('fYear').addEventListener('change',()=>{$('dashYear').value=$('fYear').value;render()});$('dashYear').addEventListener('change',()=>{$('fYear').value=$('dashYear').value;render()});
-function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;eid.more=0;eid.data=null;render()}
+function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;eid.more=0;eid.data=null;hist.key='';hist.shown=HIST_STEP;render();if(t==='hist')fetchRegister().then(r=>{if(r){state.register=r;if(state.tab==='hist')renderHist()}})}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
 $('showAcked').addEventListener('change',render);
 {let t=new URLSearchParams(location.search).get('tab');if(t==='settings')t='payment';if(t&&document.querySelector(`.tab[data-tab="${t}"]`)){state.tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}}
