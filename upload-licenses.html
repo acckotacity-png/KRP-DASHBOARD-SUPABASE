@@ -18,19 +18,26 @@ body.krp-page .list .idrow{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 
 .hist-scroll{overflow-x:auto;border:1px solid var(--krp-line);border-radius:11px}.hist-scroll table{margin:0;width:100%}.hist-t{min-width:720px}.hist-d{min-width:980px}.hist-scroll th.r,.hist-scroll td.r{text-align:right}.hist-scroll table{border-collapse:collapse;font-size:13.5px}body.krp-page .hist-scroll th{padding:11px 10px!important;font-size:12.5px!important;line-height:1.35;text-align:left;vertical-align:bottom;color:var(--krp-muted)!important;background:var(--krp-field)!important;border:0!important;border-bottom:1px solid var(--krp-line)!important}body.krp-page .hist-scroll td{padding:10px!important;font-size:13.5px!important;line-height:1.4;vertical-align:middle;color:var(--krp-text)!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--krp-line)!important}body.krp-page .hist-scroll tbody tr:last-child td{border-bottom:0!important}body.krp-page .hist-scroll th.r{text-align:right}#histPanel .chip b.ok{color:var(--krp-accent)!important}.hist-scroll{scrollbar-width:thin}.hist-t small{display:block;font-size:12px;color:var(--krp-muted)}
 body.krp-page .hist-a{border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;padding:4px 0!important;font:inherit;font-weight:700;color:var(--krp-accent)!important;cursor:pointer;text-align:left}.hist-a:hover,.hist-a:focus-visible{text-decoration:underline}#histPanel .eid-more{margin-top:12px}
 @media(max-width:600px){.hist-bar select{flex:1 1 40%}.hist-bar #histExcel,.hist-bar #histBack{flex:1 1 40%;margin:0}}
+#duesBody{padding:15px 17px 18px}.due-t{min-width:860px}.due-act .btn{margin:2px 4px 2px 0}#dealBody .hist-sum{margin-top:10px}#dealBody .hist-scroll{margin-top:10px}.deal-t{min-width:430px}.due-t small,.hist-d td small,.deal-t small{display:block;font-size:12px;color:var(--krp-muted)}
+.due-badge{margin-left:auto;min-width:21px;padding:1px 6px;border-radius:20px;background:#8a6a24;color:#fff;font-size:11.5px;line-height:18px;text-align:center}.due-badge.hot{background:#d23b4e}.due-badge.hidden{display:none}
+.deal-bal:not(#x):not(#y):not(#z),.hist-d td small.bal:not(#x):not(#y):not(#z){color:var(--krp-red)!important}.deal-full:not(#x):not(#y):not(#z),.deal-got:not(#x):not(#y):not(#z){color:var(--krp-accent)!important}
+.due-tag{display:inline-block;padding:2px 9px;border-radius:7px;font-size:12.5px;font-weight:650;background:var(--krp-soft);color:var(--krp-accent)}.due-tag.soon{background:#fff0d2;color:#8a5a00}.due-tag.late{background:#fde4e7;color:#a81d31}html.krp-dark-theme .due-tag.soon{background:#46361c;color:#ffd894}html.krp-dark-theme .due-tag.late{background:#55283a;color:#ffd0da}
+.deal-f{border:1px solid var(--krp-line);border-radius:12px;padding:13px 14px;margin-top:14px;background:var(--krp-field)}.deal-f h3{margin:0 0 9px!important;font-size:15.5px}
+:is(.deal-bal,.deal-full,.deal-got,.due-tag,.id-op):not(#x):not(#y):not(#z):not(#w){-webkit-text-fill-color:currentColor!important}
+html.krp-dark-theme body.krp-page :is(.panel,.modal) :is(.chip,.chip b,.sbig b,.sbig small,.muted,.muted b,.hist-scroll th,.hist-scroll td,.hist-scroll small):not(#x):not(#y):not(#z):not(.btn){-webkit-text-fill-color:currentColor!important}
 .eid-hd{display:flex;align-items:center;gap:8px;padding:2px 3px}.eid-hd b{font-size:14px;color:var(--krp-text)}.eid-hd span{font-size:12.5px;color:var(--krp-muted)}.eid-dot{width:10px;height:10px;border-radius:50%;background:var(--krp-line)}.eid-dot.on{background:#22c58b;box-shadow:0 0 0 4px #22c58b33}
 .eid-more{width:100%}
 /* ---- Dark: andar ki report / form saaf padhne ke liye (light mein kuch nahi badalta) ---- */
 html.krp-dark-theme body.krp-page{--rd-text:#eef4ff;--rd-soft:#c3d0e3;--rd-head:#22314b;--rd-row:#172236;--rd-alt:#1c2940;--rd-line:#33445f;--rd-ok:#6ff0c0;--rd-bad:#ffa3b5}
-html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#ulApp) .chip:is(.chip){background:#1d2a41!important;border:1px solid #3a4d6c!important;color:#d5e0f0!important;font-size:13.5px!important;line-height:1.35!important;padding:5px 11px!important;border-radius:8px!important}
-html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#ulApp) .chip:is(.chip) b{color:#fff!important;font-size:14px!important;font-weight:750!important}
-html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#ulApp) .chip:is(.chip) b.ok{color:var(--rd-ok)!important}html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#ulApp) .chip:is(.chip) b.bad{color:var(--rd-bad)!important}
+html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#duesPanel,#ulApp) .chip:is(.chip){background:#1d2a41!important;border:1px solid #3a4d6c!important;color:#d5e0f0!important;font-size:13.5px!important;line-height:1.35!important;padding:5px 11px!important;border-radius:8px!important}
+html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#duesPanel,#ulApp) .chip:is(.chip) b{color:#fff!important;font-size:14px!important;font-weight:750!important}
+html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#duesPanel,#ulApp) .chip:is(.chip) b.ok{color:var(--rd-ok)!important}html.krp-dark-theme body.krp-page :is(.modal,#histPanel,#duesPanel,#ulApp) .chip:is(.chip) b.bad{color:var(--rd-bad)!important}
 html.krp-dark-theme body.krp-page #listPanel .idrow .sbig b.ok{color:var(--rd-ok)!important}html.krp-dark-theme body.krp-page #listPanel .idrow .sbig b.bad{color:var(--rd-bad)!important}html.krp-dark-theme body.krp-page #listPanel .idrow .sbig small{color:var(--rd-soft)!important}
-html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel) table{border-collapse:separate!important;border-spacing:0!important}
-html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel) table th:not(#x){background:var(--rd-head)!important;color:#dce8fa!important;font-size:13px!important;font-weight:700!important;border:0!important;border-bottom:2px solid #43597b!important}
-html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel) table td:not(#x){background:var(--rd-row)!important;color:var(--rd-text)!important;font-size:14px!important;line-height:1.5!important;border:0!important;border-bottom:1px solid var(--rd-line)!important;vertical-align:middle!important}
-html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel) table tbody tr:nth-child(even) td:not(#x){background:var(--rd-alt)!important}
-html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel) table tbody tr:hover td:not(#x){background:#263857!important}
+html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel,#duesPanel,#dealModal) table{border-collapse:separate!important;border-spacing:0!important}
+html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel,#duesPanel,#dealModal) table th:not(#x){background:var(--rd-head)!important;color:#dce8fa!important;font-size:13px!important;font-weight:700!important;border:0!important;border-bottom:2px solid #43597b!important}
+html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel,#duesPanel,#dealModal) table td:not(#x){background:var(--rd-row)!important;color:var(--rd-text)!important;font-size:14px!important;line-height:1.5!important;border:0!important;border-bottom:1px solid var(--rd-line)!important;vertical-align:middle!important}
+html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel,#duesPanel,#dealModal) table tbody tr:nth-child(even) td:not(#x){background:var(--rd-alt)!important}
+html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#keyModal,#histPanel,#duesPanel,#dealModal) table tbody tr:hover td:not(#x){background:#263857!important}
 html.krp-dark-theme body.krp-page :is(#entModal,#detailModal) td.app:not(#x){color:#fff!important;font-weight:600}
 html.krp-dark-theme body.krp-page :is(#entModal,#detailModal,#histPanel,#listPanel) :is(.pill,.rpill):not(#x){font-size:12.5px!important;font-weight:700!important}html.krp-dark-theme body.krp-page .rpill.s:not(#x){background:#1d4c3b!important;color:#a9f5d4!important;border:1px solid #3a7a62!important}html.krp-dark-theme body.krp-page .rpill.f:not(#x){background:#55283a!important;color:#ffd0da!important;border:1px solid #8a4459!important}
 html.krp-dark-theme body.krp-page :is(.modal,.panel) :is(.muted,small,.chk,.ackrow,.hist-hd p,p,label.chk):not(.err):not(.msg):not(.btn):not(#x):not(#y){color:var(--rd-soft)!important}
@@ -66,6 +73,7 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <button class="nav-i on" type="button" data-section="dash" onclick="sideGo(this,'dash')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span> Dashboard</button>
     <button class="nav-i" type="button" data-section="all" onclick="sideGo(this,'all')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></span> Users</button>
     <button class="nav-i" type="button" data-section="pending" onclick="sideGo(this,'pending')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span> Payment Requests</button>
+    <button class="nav-i" type="button" data-section="dues" onclick="sideGo(this,'dues')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 7.5h6M9 10.5h6M9 7.5c5 0 5 6 0 6l4.5 4"/></svg></span> Payment Dues<b class="due-badge hidden" id="dueBadge">0</b></button>
     <button class="nav-i" type="button" data-section="entries" onclick="sideGo(this,'entries')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span> Entries</button>
     <div class="nav-label">CONFIGURATION</div>
     <button class="nav-i" type="button" data-section="products" onclick="sideGo(this,'products')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></svg></span> Products</button>
@@ -109,6 +117,7 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <button class="btn tab active" data-tab="dash">📊 Dashboard</button>
     <button class="btn tab" data-tab="pending">Payment Pending</button>
     <button class="btn tab" data-tab="all">All Users</button>
+    <button class="btn tab" data-tab="dues">Payment Dues</button>
     <button class="btn tab" data-tab="entries">Entries (ID-wise)</button>
     <button class="btn tab" data-tab="alerts">⚠ Alerts<span class="badge hidden" id="alertBadge">0</span></button>
     <button class="btn tab cfg" data-tab="hist">Users History</button>
@@ -171,6 +180,11 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <div id="list" class="list"><div class="empty">Loading...</div></div>
   </section>
 
+  <!-- ===== PAGE: PAYMENT DUES (kist / baaki) ===== -->
+  <section class="panel page hidden" id="duesPanel">
+    <div class="hist-bar"><input type="search" id="dueQ" placeholder="Search operator, mobile, login ID..." aria-label="Search dues"><select id="dueF" aria-label="Filter"><option value="due">Baaki wale</option><option value="late">Tareekh nikal gayi</option><option value="done">Poora ho gaya</option></select><button type="button" class="btn green" id="dueExcel">⬇ Excel</button></div>
+    <div id="duesBody" class="hist-body"></div>
+  </section>
   <!-- ===== PAGE: USERS HISTORY (operator-wise) ===== -->
   <section class="panel page hidden" id="histPanel">
     <div class="hist-bar"><button type="button" class="btn soft hidden" id="histBack">← Back</button><input type="search" id="histQ" placeholder="Search operator, mobile, login ID..." aria-label="Search operator"><select id="histProd" aria-label="Product"><option value="">All Products</option></select><select id="histYear" aria-label="Financial year"><option value="">All Years</option></select><button type="button" class="btn green" id="histExcel">⬇ Excel</button></div>
@@ -280,9 +294,14 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
     <div class="quick"><button type="button" class="btn soft" data-add="5">+5</button><button type="button" class="btn soft" data-add="10">+10</button><button type="button" class="btn soft" data-add="25">+25</button><button type="button" class="btn soft" data-add="50">+50</button><button type="button" class="btn soft" data-add="0">Reset 0</button></div>
   </div>
   <div class="grid">
-    <div class="field"><label>Amount ₹ (invoice / received)</label><input id="mAmount" type="number" min="0" step="1" required></div>
+    <div class="field"><label>Total Amount ₹ (deal / invoice)</label><input id="mAmount" type="number" min="0" step="1" required></div>
     <div class="field"><label>UTR / Payment Ref.</label><input id="mRef" maxlength="60"></div>
   </div>
+  <div class="grid" id="mPart">
+    <div class="field"><label>Abhi mila ₹ (received now)</label><input id="mGot" type="number" min="0" step="1"></div>
+    <div class="field"><label>Baaki kab tak dega (due date)</label><input id="mDue" type="date"></div>
+  </div>
+  <p class="muted" id="mPartInfo"></p>
   <div class="grid">
     <div class="field"><label>Operator Name (invoice)</label><input id="mCustName" maxlength="80"></div>
     <div class="field"><label>Operator Contact No.</label><input id="mCustPhone" inputmode="numeric" maxlength="16" placeholder="10 digit mobile"></div>
@@ -304,6 +323,17 @@ html body.krp-page #ulApp .e-ok strong{color:var(--krp-accent)!important}html bo
   <h2 id="qrTitle">Payment QR</h2>
   <div class="qr" id="qrBody"></div>
   <div class="modal-actions"><button type="button" class="btn soft" id="copyLink">Copy UPI Link</button><button type="button" class="btn green" data-close>Close</button></div>
+</div></div>
+<div id="dealModal" class="modal"><div class="box">
+  <h2 id="dealTitle">Kist</h2>
+  <div id="dealBody"></div>
+  <div class="modal-actions"><button type="button" class="btn green" data-close>Close</button></div>
+</div></div>
+<div id="duePopup" class="modal"><div class="box alertbox">
+  <h2>₹ Payment baaki hai</h2>
+  <p class="muted" id="duePopupText"></p>
+  <ul id="duePopupList"></ul>
+  <div class="modal-actions"><button type="button" class="btn soft" data-close>Later</button><button type="button" class="btn green" id="duePopupGo">View dues</button></div>
 </div></div>
 <div id="alertPopup" class="modal"><div class="box alertbox">
   <h2>⚠ Suspicious Activity</h2>
@@ -429,7 +459,7 @@ async function loadInner(silent=false){
     fetchRegister()
   ]);
   state.packs=Object.fromEntries(((packs&&!packs.error&&packs.data)||[]).map(x=>[x.id,x]));
-  state.payments=(pays&&!pays.error&&pays.data)||[];state.register=reg;
+  state.payments=(pays&&!pays.error&&pays.data)||[];state.register=reg;buildDeals();
   state.pyears=(pyr&&!pyr.error&&pyr.data)||[];state.pyearsMissing=!!(pyr&&pyr.error);
   state.assign=Object.fromEntries(((asg&&!asg.error&&asg.data)||[]).map(a=>[a.login_id,a]));
   state.alerts=alr.error?[]:(alr.data||[]);
@@ -448,6 +478,7 @@ async function loadInner(silent=false){
   $('alertBadge').textContent=open.length;$('alertBadge').classList.toggle('hidden',!open.length);
   render();
   if(open.length&&!alertPopupShown&&state.tab!=='alerts'){alertPopupShown=true;showAlertPopup(open)}
+  dueAlerts();
 }
 
 // Already Insured = Success (dikhane ke liye). success_entries = limit wali ginti, wo nahi badalti
@@ -460,12 +491,12 @@ function filtered(rows,isEntry=false){
   const q=$('search').value.trim().toLowerCase(),p=$('fProduct').value,y=$('fYear').value,st=state.tab==='all'?$('fStatus').value:'';
   return rows.filter(r=>(!q||String(r.mobile).includes(q)||String(r.customer_name||'').toLowerCase().includes(q)||String(r.customer_phone||'').includes(q))&&(!p||(isEntry?productOfPurpose(r.purpose).code===p:r.product===p))&&(!y||r.fin_year===y)&&(!st||isEntry||String(r.license_status||'').toLowerCase()===st));
 }
-const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel',audit:'auditPanel',hist:'histPanel'};
+const PAGES={products:'productsPanel',payment:'paymentPanel',storage:'storagePanel',audit:'auditPanel',hist:'histPanel',dues:'duesPanel'};
 function render(){
   fitSoon();
   const yr=$('dashYear').value;const s=state.summary.filter(r=>!yr||r.fin_year===yr);
   $('sFailed').textContent=s.reduce((a,r)=>a+r.bad,0).toLocaleString('en-IN');$('sFree').textContent=s.filter(r=>r.license_status==='free').length;
-  const titles={dash:'Admin Dashboard',pending:'Payment Requests',all:'User Licenses',entries:'Entry History',alerts:'Suspicious Activity',products:'Products & Financial Years',payment:'Payment Settings',storage:'Storage Management',audit:'Activity History',hist:'Users History'};$('viewHeading').textContent=titles[state.tab]||'License Management';$('dashYear').closest('.year-control').classList.toggle('hidden',state.tab==='hist');
+  const titles={dash:'Admin Dashboard',pending:'Payment Requests',all:'User Licenses',entries:'Entry History',alerts:'Suspicious Activity',products:'Products & Financial Years',payment:'Payment Settings',storage:'Storage Management',audit:'Activity History',hist:'Users History',dues:'Payment Dues'};$('viewHeading').textContent=titles[state.tab]||'License Management';$('dashYear').closest('.year-control').classList.toggle('hidden',state.tab==='hist'||state.tab==='dues');
   document.querySelectorAll('[data-section]').forEach(b=>{b.classList.toggle('on',b.dataset.section===state.tab);b.setAttribute('aria-current',b.dataset.section===state.tab?'page':'false')});
   $('sPending').textContent=s.filter(r=>r.license_status==='pending').length;
   $('sActive').textContent=s.filter(r=>r.license_status==='active').length;
@@ -489,7 +520,7 @@ function render(){
   $('listPanel').classList.toggle('hidden',!!page||isDash);
   Object.entries(PAGES).forEach(([t,id])=>$(id).classList.toggle('hidden',state.tab!==t));
   if(isDash)return;
-  if(page){if(state.tab==='payment'){renderPreview();loadKeyBox()}if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);if(state.tab==='hist')renderHist();return}
+  if(page){if(state.tab==='payment'){renderPreview();loadKeyBox()}if(state.tab==='storage')loadStorage();if(state.tab==='audit')renderAudit(s);if(state.tab==='hist')renderHist();if(state.tab==='dues')renderDues();return}
   $('ackToggle').classList.toggle('hidden',state.tab!=='alerts');
   $('fStatus').classList.toggle('hidden',state.tab!=='all');
   if(state.tab==='alerts'){
@@ -511,20 +542,47 @@ function render(){
 }
 
 // ---------- Earnings: Payment Register se (Lifetime / Yearly / Monthly) ----------
+const REG_COLS='id,pay_date,login_id,purpose,season,amount,status,product,fin_year,op_no,op_name,bank_pacs,district,state,license_id,pay_no';
 async function fetchRegister(){
-  const out=[];
+  const out=[];let cols=REG_COLS+',utr,remarks,deal_amount,due_date,parent_id';state.dealOk=true;
   for(let from=0;;from+=1000){
-    const {data,error}=await client.from('upload_payment_register').select('id,pay_date,login_id,purpose,season,amount,status,product,fin_year,op_no,op_name,bank_pacs,district,state,license_id,pay_no').eq('hidden',false).order('id').range(from,from+999);
+    let {data,error}=await client.from('upload_payment_register').select(cols).eq('hidden',false).order('id').range(from,from+999);
+    if(error&&state.dealOk&&/deal_amount|due_date|parent_id|does not exist|schema cache/i.test(error.message)){   // v25 SQL abhi nahi chali
+      state.dealOk=false;cols=REG_COLS;({data,error}=await client.from('upload_payment_register').select(cols).eq('hidden',false).order('id').range(from,from+999));
+    }
     if(error)return null;
-    out.push(...data);if(data.length<1000)return out;
+    out.push(...data);if(data.length<1000){return out}
   }
 }
+async function refreshRegister(){const r=await fetchRegister();if(r){state.register=r;buildDeals();render()}}
+// ---------- Kist: har deal ka hisaab ----------
+function buildDeals(){
+  const kids={},main={};state.deals=[];state.dealOf={};
+  (state.register||[]).forEach(r=>{if(r.parent_id)(kids[r.parent_id]??=[]).push(r)});
+  (state.register||[]).forEach(r=>{
+    if(r.parent_id)return;
+    if(r.license_id&&!(Number(main[r.license_id]?.pay_no)>Number(r.pay_no)))main[r.license_id]=r;
+    if(r.deal_amount==null)return;
+    const k=(kids[r.id]||[]).sort((a,b)=>String(a.pay_date).localeCompare(String(b.pay_date))||a.id-b.id),got=(r.status==='Received'?Number(r.amount||0):0)+k.filter(x=>x.status==='Received').reduce((n,x)=>n+Number(x.amount||0),0);
+    const d={r,kids:k,deal:Number(r.deal_amount),got,bal:Math.max(0,Number(r.deal_amount)-got),due:r.due_date||'',last:[Number(r.amount)>0?r.pay_date:'',...k.map(x=>x.pay_date)].sort().pop()||''};
+    state.deals.push(d);state.dealOf[r.id]=d;
+  });
+  state.mainOf=main;
+}
+const dayGap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+function dueInfo(d){
+  const now=istDay(new Date());if(!d.bal)return {rank:9,cls:'ok',text:'Poora mil gaya',alert:false};
+  if(!d.due){const n=dayGap(d.last||d.r.pay_date||now,now);return {rank:3,cls:n>=7?'late':'soon',text:n>0?`Tareekh tay nahi · ${n} din se kuch nahi aaya`:'Tareekh tay nahi',alert:n>=7}}
+  const n=dayGap(now,d.due);
+  return n<0?{rank:0,cls:'late',text:`${dmy(d.due)} · ${-n} din late`,alert:true}:n===0?{rank:1,cls:'late',text:'Aaj dena hai',alert:true}:{rank:2,cls:n<=3?'soon':'ok',text:`${dmy(d.due)} · ${n} din baaki`,alert:false};
+}
+const dueSort=(a,b)=>dueInfo(a).rank-dueInfo(b).rank||String(a.due||'9').localeCompare(String(b.due||'9'))||b.bal-a.bal;
 const istDay=v=>v?new Date(v).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}):'';
 function earnRows(){
   if(state.register)return state.register.map(r=>{
     const p=r.product?prod(r.product):productOfPurpose(r.purpose),q=p.code?p:(state.products.find(x=>String(x.label).toUpperCase()===String(r.purpose||'').toUpperCase())||{});
     const day=String(r.pay_date||''),y=+day.slice(0,4),fy=r.fin_year||(String(r.season||'').match(/\d{4}-\d{4}/)||[])[0]||(y?(+day.slice(5,7)>=4?`${y}-${y+1}`:`${y-1}-${y}`):'');
-    return {id:r.login_id,day,fy,amount:Number(r.amount||0),status:r.status,tool:q.code||r.product||r.purpose||'Other'};
+    return {id:r.login_id,day,fy,bal:state.dealOf?.[r.id]?.bal||0,amount:Number(r.amount||0),status:r.status,tool:q.code||r.product||r.purpose||'Other'};
   });
   // Register na mile to license ki list se
   const st={active:'Received',pending:'Pending',free:'Free'};
@@ -543,7 +601,7 @@ function renderEarnings(){
   for(const [k,rows] of Object.entries(sets)){
     const put=(n,v)=>{$('earn_'+k).querySelector(`[data-v="${n}"]`).textContent=v},rec=rows.filter(r=>r.status==='Received'),due=rows.filter(r=>r.status==='Pending'),sum=a=>a.reduce((n,r)=>n+r.amount,0);
     put('ids',ids(rows).toLocaleString('en-IN'));put('idsub',`${ids(rows,'Received')} paid · ${ids(rows,'Free')} free`);
-    put('rec',money(sum(rec)));put('recsub',plural(rec.length));put('due',money(sum(due)));put('duesub',plural(due.length));
+    put('rec',money(sum(rec)));put('recsub',plural(rec.length));{const b=rows.filter(r=>r.bal>0);put('due',money(sum(due)+b.reduce((n,r)=>n+r.bal,0)));put('duesub',b.length?`${b.length+due.length} ID se baaki`:plural(due.length))}
   }
   document.querySelectorAll('.earn-tabs [data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===earnScope));
   const tools={};state.products.filter(p=>p.active).forEach(p=>tools[p.code]={amt:0,n:0});
@@ -567,7 +625,7 @@ function histRows(){
     else if(l){const q=istDay(l.requested_at);if(r.status==='Received')act=istDay(l.activated_at);if(q&&!(act&&q>act))buy=q;else if(act)buy=act}
     const y=r.fin_year||(String(r.season||'').match(/\d{4}-\d{4}/)||[])[0]||'';
     return {id:r.id,no:String(r.op_no||'').trim(),name:String(r.op_name||'').trim(),login:r.login_id||'',buy,act,code:p.code||'',tool:r.purpose||p.label||r.product||'',
-      season:String(r.season||'').trim()||y,fy:y,bank:r.bank_pacs||'',dist:r.district||'',state:r.state||'',amount:Number(r.amount||0),status:r.status};
+      season:String(r.season||'').trim()||y,fy:y,bank:r.bank_pacs||'',dist:r.district||'',state:r.state||'',kist:!!r.parent_id,deal:state.dealOf?.[r.id]||null,amount:Number(r.amount||0),status:r.status};
   });
 }
 function histGroups(){
@@ -576,7 +634,7 @@ function histGroups(){
     const key=r.no?'n:'+r.no:r.name?'t:'+r.name.toLowerCase().replace(/\s+/g,' '):'i:'+r.login;   // mobile no. -> naam -> login ID
     let g=m.get(key);if(!g)m.set(key,g={key,no:r.no,name:'',rows:[],rec:0,due:0});
     if(!g.name&&r.name)g.name=r.name;
-    g.rows.push(r);if(r.status==='Received')g.rec+=r.amount;if(r.status==='Pending')g.due+=r.amount;
+    g.rows.push(r);if(r.status==='Received')g.rec+=r.amount;if(r.status==='Pending')g.due+=r.amount;if(r.deal)g.due+=r.deal.bal;
   });
   return [...m.values()].map(g=>({...g,ids:[...new Set(g.rows.map(r=>r.login))],tools:[...new Set(g.rows.map(r=>r.tool).filter(Boolean))]})).sort((a,b)=>b.rec-a.rec||b.due-a.due||a.name.localeCompare(b.name));
 }
@@ -593,7 +651,7 @@ function renderHist(){
   if(open){
     hist.name=open.name;hist.no=open.no||hist.no;
     $('histBody').innerHTML=`<div class="hist-hd"><h2>${esc(histName(open))}</h2><p>${open.no?'Mobile: '+esc(open.no):'Mobile no. not set'} · ${open.ids.length} login ID · ${open.rows.length} record${open.rows.length===1?'':'s'}</p><div><span class="chip">Total Received: <b class="ok">${money(open.rec)}</b></span>${open.due?`<span class="chip">Pending: <b class="bad">${money(open.due)}</b></span>`:''}</div></div>`
-      +(open.rows.length?`<div class="hist-scroll"><table class="etable hist-d"><thead><tr><th>#</th><th>Purchase Date</th><th>Activation Date</th><th>Login ID</th><th>Purpose</th><th>Season / Financial Year</th><th>Bank / PACS Name</th><th>District</th><th>State</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>${open.rows.map((r,i)=>`<tr><td>${i+1}</td><td class="nw">${dmy(r.buy)||'—'}</td><td class="nw">${dmy(r.act)||'—'}</td><td class="nw">${esc(r.login)}</td><td>${esc(r.tool||'—')}</td><td class="nw">${esc(r.season||'—')}</td><td>${esc(r.bank||'—')}</td><td>${esc(r.dist||'—')}</td><td>${esc(r.state||'—')}</td><td class="r nw"><b>${money(r.amount)}</b></td><td>${stPill(r.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records found</div>');
+      +(open.rows.length?`<div class="hist-scroll"><table class="etable hist-d"><thead><tr><th>#</th><th>Purchase Date</th><th>Activation Date</th><th>Login ID</th><th>Purpose</th><th>Season / Financial Year</th><th>Bank / PACS Name</th><th>District</th><th>State</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>${open.rows.map((r,i)=>`<tr><td>${i+1}</td><td class="nw">${dmy(r.buy)||'—'}</td><td class="nw">${dmy(r.act)||'—'}</td><td class="nw">${esc(r.login)}</td><td>${esc(r.tool||'—')}</td><td class="nw">${esc(r.season||'—')}</td><td>${esc(r.bank||'—')}</td><td>${esc(r.dist||'—')}</td><td>${esc(r.state||'—')}</td><td class="r nw"><b>${money(r.amount)}</b>${r.deal?`<small>Deal ${money(r.deal.deal)}</small>${r.deal.bal?`<small class="bal">Baaki ${money(r.deal.bal)}</small>`:''}`:r.kist?'<small>Kist</small>':''}</td><td>${stPill(r.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records found</div>');
     return;
   }
   const list=hist.list=groups.filter(histMatch),show=list.slice(0,hist.shown),left=list.length-show.length,sum=k=>list.reduce((n,g)=>n+g[k],0);
@@ -604,7 +662,7 @@ function renderHist(){
 $('histBody').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b){hist.key=hist.list[+b.dataset.op].key;hist.no='';renderHist();$('histPanel').scrollIntoView({block:'nearest'});return}if(e.target.closest('#histMore')){hist.shown+=HIST_STEP;renderHist()}});
 $('histBack').onclick=()=>{hist.key='';renderHist()};
 $('histQ').addEventListener('input',()=>{hist.shown=HIST_STEP;renderHist()});['histProd','histYear'].forEach(id=>$(id).addEventListener('change',()=>{hist.shown=HIST_STEP;renderHist()}));
-const histXls=(g,r)=>({'Operator Name':g.name,'Operator Mobile No.':g.no,'Purchase Date':dmy(r.buy),'Activation Date':dmy(r.act),'Login ID':r.login,'Purpose':r.tool,'Season / Financial Year':r.season,'Bank / PACS Name':r.bank,'District':r.dist,'State':r.state,'Amount':r.amount,'Status':r.status});
+const histXls=(g,r)=>({'Operator Name':g.name,'Operator Mobile No.':g.no,'Purchase Date':dmy(r.buy),'Activation Date':dmy(r.act),'Login ID':r.login,'Purpose':r.tool,'Season / Financial Year':r.season,'Bank / PACS Name':r.bank,'District':r.dist,'State':r.state,'Amount':r.amount,'Total Deal':r.deal?r.deal.deal:'','Baaki':r.deal?r.deal.bal:'','Kist':r.kist?'Haan':'','Status':r.status});
 $('histExcel').onclick=()=>{
   const wb=XLSX.utils.book_new(),day=dmy(istDay(new Date())),groups=histGroups(),g=hist.key&&groups.find(x=>x.key===hist.key);
   if(hist.key){
@@ -630,6 +688,7 @@ function paidLimit(r){
   return Number(pk.paid_limit??size)+Number(r.extra_free||0);
 }
 function oldPayments(r){return (state.payments||[]).filter(x=>x.mobile===r.mobile&&x.product===r.product&&x.fin_year===r.fin_year)}
+function dealLine(r){const m=state.mainOf?.[r.license_id],d=m&&state.dealOf?.[m.id];if(!d)return '';const i=dueInfo(d);return `<br><span class="deal-got">Mila: ${money(d.got)}</span>${d.bal?` <b class="deal-bal">Baaki: ${money(d.bal)}</b><br><span class="due-tag ${i.cls}">${esc(i.text)}</span>`:' <b class="deal-full">✓ Poora</b>'}`}
 function card(r){
   const paid=paidLimit(r),kind=paid===null?'free':'account',unlimited=paid===null&&r.license_status==='active',renew=!!((state.packs||{})[r.license_id]||{}).renew_due,past=oldPayments(r);
   const free=Number(state.settings.free_limit??18),used=Number(r.success_entries||0),limit=paid!==null?paid:Math.max(0,free+Number(r.extra_free||0)),remaining=Math.max(0,limit-used),pct=limit?Math.min(100,used/limit*100):100;
@@ -642,8 +701,8 @@ function card(r){
     <div><span class="purpose">${esc(r.title||`${r.product_label}: ${shortYear(r.fin_year)}`)}</span><span class="muted">${esc(r.breakdown||'')}</span></div>
     <div><strong>${r.ok.toLocaleString('en-IN')} <small class="muted" style="display:inline">success</small></strong>${r.already?`<span class="muted">${r.already.toLocaleString('en-IN')} already insured (not in limit)</span>`:''}<span class="muted">${r.bad} failed · free ${free}${Number(r.extra_free)>0?`<b class="extra">+${Number(r.extra_free)}</b>`:''}</span><div class="quota-mini"><div class="quota-track" role="progressbar" aria-label="Entries used" aria-valuenow="${Math.min(used,limit)}" aria-valuemin="0" aria-valuemax="${Math.max(1,limit)}"><i style="width:${pct}%"></i></div><small>${unlimited?'Paid · no account limit':`${remaining} of ${limit} ${kind} remaining`}</small>${renew?'<small style="display:block;color:#b45309;font-weight:700">Limit poori - dobara payment</small>':''}</div></div>
     <div><span class="pill ${esc(r.license_status)}">${esc(r.license_status)}</span><span class="muted">${r.activated_at?'Active: '+fmt(r.activated_at):r.requested_at?'Request: '+fmt(r.requested_at):''}</span></div>
-    <div class="muted">${money(r.amount??prod(r.product).amount)}${r.invoice_no?`<br><small>${esc(r.invoice_no)}</small>`:''}${r.customer_name?`<br>${esc(r.customer_name)}`:''}${r.user_utr&&r.license_status!=='active'?`<br><span class="utrtag">User UTR: ${esc(r.user_utr)}</span><br><small>${fmt(r.utr_submitted_at)}</small>`:''}${r.payment_ref?'<br>Paid UTR: '+esc(r.payment_ref):''}${past.map(x=>`<br><small>Pichhli payment: ${money(x.amount)}${x.utr?' · '+esc(x.utr):''}${x.invoice_no?' · '+esc(x.invoice_no):''}</small>`).join('')}${r.admin_note?'<br>'+esc(r.admin_note):''}</div>
-    <div class="actions">${act}<button class="btn soft sm" onclick="showQr(${k})">QR</button><button class="btn soft sm" onclick="openKeys(${esc(JSON.stringify(String(r.mobile)))})">🔑 Code</button><button class="btn inv sm" onclick="makeInvoice(${k})">Invoice</button><button class="btn soft sm" onclick="openLicense(${k},'${esc(r.license_status)}')">Edit</button><button class="btn del sm" onclick="openDelete(${k})">Delete</button></div>
+    <div class="muted">${money(state.dealOf?.[state.mainOf?.[r.license_id]?.id]?.deal??r.amount??prod(r.product).amount)}${dealLine(r)}${r.invoice_no?`<br><small>${esc(r.invoice_no)}</small>`:''}${r.customer_name?`<br>${esc(r.customer_name)}`:''}${r.user_utr&&r.license_status!=='active'?`<br><span class="utrtag">User UTR: ${esc(r.user_utr)}</span><br><small>${fmt(r.utr_submitted_at)}</small>`:''}${r.payment_ref?'<br>Paid UTR: '+esc(r.payment_ref):''}${past.map(x=>`<br><small>Pichhli payment: ${money(x.amount)}${x.utr?' · '+esc(x.utr):''}${x.invoice_no?' · '+esc(x.invoice_no):''}</small>`).join('')}${r.admin_note?'<br>'+esc(r.admin_note):''}</div>
+    <div class="actions">${act}<button class="btn soft sm" onclick="showQr(${k})">QR</button><button class="btn soft sm" onclick="openKeys(${esc(JSON.stringify(String(r.mobile)))})">🔑 Code</button>${state.mainOf?.[r.license_id]&&r.license_status!=='free'?`<button class="btn soft sm" onclick="openDeal(${Number(state.mainOf[r.license_id].id)})">₹ Kist</button>`:''}<button class="btn inv sm" onclick="makeInvoice(${k})">Invoice</button><button class="btn soft sm" onclick="openLicense(${k},'${esc(r.license_status)}')">Edit</button><button class="btn del sm" onclick="openDelete(${k})">Delete</button></div>
   </article>`;
 }
 
@@ -882,10 +941,18 @@ function updFree(){
 $('mExtra').addEventListener('input',updFree);
 document.querySelectorAll('.freebox [data-add]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.add);$('mExtra').value=n?Math.max(0,Number($('mExtra').value)||0)+n:0;updFree()});
 
+let mDeal=null;
+function partInfo(){
+  const on=$('mStatus').value==='active',a=Number($('mAmount').value||0);if(!mDeal&&!$('mGot').dataset.own)$('mGot').value=$('mAmount').value;
+  const g=Number($('mGot').value||0),bal=a-g;$('mPart').classList.toggle('hidden',!on);$('mGot').disabled=!!mDeal;$('mDue').disabled=bal<=0;
+  $('mPartInfo').classList.toggle('hidden',!on);
+  $('mPartInfo').innerHTML=bal>0?`<b class="deal-bal">Baaki rahega: ${money(bal)}</b>${mDeal?' · nayi kist "₹ Kist" button se jodein':''}`:bal<0?'<b class="deal-bal">Mili hui rakam total se zyada hai.</b>':'Poora payment mil gaya.';
+}
+$('mGot').addEventListener('input',()=>{$('mGot').dataset.own='yes';partInfo()});['mAmount','mStatus','mProduct'].forEach(id=>$(id).addEventListener('change',partInfo));$('mAmount').addEventListener('input',partInfo);
 window.openLicense=(mobile='',product='',year='',status='active')=>{
   const row=state.summary.find(r=>r.mobile===mobile&&r.product===product&&r.fin_year===year)||{};
   $('mMobile').value=mobile;$('mProduct').value=product||state.products[0]?.code||'';$('mYear').value=year||currentFY();$('mStatus').value=status;
-  $('mRef').value=row.payment_ref||row.user_utr||'';$('mNote').value=row.admin_note||'';
+  $('mRef').value=row.payment_ref||row.user_utr||'';$('mNote').value=row.admin_note||'';mDeal=null;
   $('mAmount').value=Number(row.amount)>0?Number(row.amount):Number(prod($('mProduct').value).amount||0);
   $('mExtra').value=Number(row.extra_free||0);mRow=row;updFree();
   const asg=(state.assign||{})[mobile];
@@ -895,6 +962,8 @@ window.openLicense=(mobile='',product='',year='',status='active')=>{
     :'Excel uses this financial year and product; the user cannot change them.';
   $('mCustName').value=row.customer_name||'';$('mCustPhone').value=row.customer_phone||'';$('mCustState').value=row.customer_state||'';['mCustName','mCustPhone','mCustState'].forEach(id=>$(id).dataset.autofill='no');$('mCustomerHint').textContent='';
   customerLookupSeq++;if(mobile&&(!row.customer_name||!row.customer_phone||!row.customer_state))restoreCustomerDetails();
+  {const m=state.mainOf?.[row.license_id];mDeal=(m&&state.dealOf?.[m.id])||null;$('mGot').dataset.own='';
+    if(mDeal)$('mAmount').value=mDeal.deal;$('mGot').value=mDeal?mDeal.got:$('mAmount').value;$('mDue').value=mDeal?.due||'';partInfo()}
   $('licTitle').textContent=mobile?`Manage · ${mobile}`:'Activate ID';updateRate();$('licModal').classList.add('open');
 };
 function updateRate(){const p=prod($('mProduct').value);$('mRate').textContent=`${p.label||''} (${(p.purposes||[]).join(', ')}) rate: ${money(p.amount)} · एक mobile + product + year की एक ही ID बनेगी।`}
@@ -952,6 +1021,9 @@ $('licForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!e.currentTarget.reportValidity())return;
   const opNo=$('mCustPhone').value.trim();
   if(opNo&&!/^[6-9]\d{9}$/.test(mobileKey(opNo))){$('mCustomerHint').textContent='Operator Contact No. 10 digit ka sahi mobile no. bharein.';$('mCustPhone').focus();return}
+  const tot=Number($('mAmount').value||0),got=Number($('mGot').value||0),part=$('mStatus').value==='active'&&(mDeal?(tot!==mDeal.deal||$('mDue').value!==mDeal.due):got<tot);
+  if($('mStatus').value==='active'&&got>tot){msg('Mili hui rakam total se zyada hai');$('mGot').focus();return}
+  if(part&&!state.dealOk){msg(NO_DEAL);return}
   // Active nahi kar rahe to user ka bheja UTR "Paid UTR" na bane
   let ref=$('mRef').value.trim();
   if($('mStatus').value!=='active'&&!mRow.payment_ref&&ref&&ref===String(mRow.user_utr||''))ref='';
@@ -965,8 +1037,74 @@ $('licForm').addEventListener('submit',async e=>{
     if(error){msg(error.message);return}
   }
   if(await setLicense($('mMobile').value.trim(),$('mProduct').value,$('mYear').value.trim(),$('mStatus').value,ref,$('mNote').value.trim(),
-     {amount:$('mAmount').value===''?null:Number($('mAmount').value),extraFree:Math.max(0,Math.floor(Number($('mExtra').value)||0)),name:$('mCustName').value.trim(),phone:opNo?mobileKey(opNo):'',state:$('mCustState').value.trim()}))$('licModal').classList.remove('open');
+     {amount:$('mAmount').value===''?null:Number($('mAmount').value),extraFree:Math.max(0,Math.floor(Number($('mExtra').value)||0)),name:$('mCustName').value.trim(),phone:opNo?mobileKey(opNo):'',state:$('mCustState').value.trim()})){
+    if(part&&!await dealCall('upload_deal_save',{p_id:null,p_login:am,p_product:ap,p_year:ay,p_deal:tot,p_got:mDeal?null:got,p_due:$('mDue').value||null}))return;
+    if(part)msg(`Save ho gaya · Baaki ${money(tot-got)}`);
+    $('licModal').classList.remove('open')}
 });
+
+// ---------- KIST / PAYMENT DUES ----------
+const NO_DEAL='Supabase mein supabase-v25-kist-baaki.sql RUN karein, tabhi kist chalegi.';
+async function dealCall(fn,args){
+  const {data,error}=await client.rpc(fn,args);
+  if(error){msg(/could not find|schema cache/i.test(error.message)?NO_DEAL:error.message);return null}
+  await load(true);return data||{};
+}
+let dealId=0;
+window.openDeal=id=>{if(!state.dealOk){msg(NO_DEAL);return}dealId=id;drawDeal();$('dealModal').classList.add('open')};
+function drawDeal(){
+  const r=(state.register||[]).find(x=>x.id===dealId);if(!r){$('dealModal').classList.remove('open');return}
+  const d=state.dealOf[dealId],now=istDay(new Date()),i=d&&dueInfo(d),first=Number(d?d.r.amount:r.status==='Received'?r.amount:0);
+  $('dealTitle').textContent=['Kist',r.op_name,r.login_id].filter(Boolean).join(' · ');
+  const list=d?[...(first>0?[{...d.r,first:true}]:[]),...d.kids]:[];
+  $('dealBody').innerHTML=`<p class="muted">${esc([r.purpose,r.season,r.bank_pacs].filter(Boolean).join(' · '))}</p>`
+    +(d?`<div class="hist-sum"><span class="chip">Total: <b>${money(d.deal)}</b></span><span class="chip">Mila: <b class="ok">${money(d.got)}</b></span><span class="chip">Baaki: <b class="${d.bal?'bad':'ok'}">${money(d.bal)}</b></span></div><p><span class="due-tag ${i.cls}">${esc(i.text)}</span></p>
+      <div class="hist-scroll"><table class="etable deal-t"><thead><tr><th>#</th><th>Date</th><th class="r">Amount</th><th>UTR / Note</th><th></th></tr></thead><tbody>${list.map((x,n)=>`<tr><td>${n+1}</td><td class="nw">${dmy(x.pay_date)}</td><td class="r nw"><b>${money(x.amount)}</b></td><td>${esc([x.utr,x.remarks].filter(Boolean).join(' · ')||'—')}</td><td>${x.first?'':`<button type="button" class="btn del sm" data-undo="${Number(x.id)}" aria-label="Kist hatayein" title="Kist hatayein">✕</button>`}</td></tr>`).join('')||'<tr><td colspan="5">Abhi kuch nahi mila</td></tr>'}</tbody></table></div>`:'<p>Is ID par abhi kist nahi hai. Kul tay rakam aur ab tak mila bharkar save karein.</p>')
+    +(d&&d.bal?`<form id="dealPay" class="deal-f"><h3>+ Nayi kist</h3><div class="grid"><div class="field"><label>Amount ₹</label><input name="amt" type="number" min="1" max="${d.bal}" step="1" value="${d.bal}" required></div><div class="field"><label>Date</label><input name="day" type="date" max="${now}" value="${now}" required></div><div class="field"><label>UTR (optional)</label><input name="utr" maxlength="60"></div><div class="field"><label>Note (optional)</label><input name="note" maxlength="200" placeholder="Cash / PhonePe"></div><div class="field"><label>Phir bhi baaki rahe to kab tak</label><input name="due" type="date"></div></div><button class="btn green" type="submit">Kist save karein</button></form>`:'')
+    +`<form id="dealSet" class="deal-f"><h3>${d?'Total deal / due date badlein':'Deal tay karein'}</h3><div class="grid"><div class="field"><label>Total deal ₹</label><input name="deal" type="number" min="1" step="1" value="${d?d.deal:Number(r.amount)||''}" required></div><div class="field"><label>Pehli baar mila ₹</label><input name="got" type="number" min="0" step="1" value="${first}" required></div><div class="field"><label>Baaki kab tak (due date)</label><input name="due" type="date" value="${esc(d?.due||'')}"></div></div><button class="btn soft" type="submit">Save</button></form>`;
+}
+$('dealBody').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim(),b=f.querySelector('[type=submit]');b.disabled=true;
+  const ok=f.id==='dealPay'?await dealCall('upload_deal_pay',{p_id:dealId,p_amount:Number(v('amt')),p_date:v('day')||null,p_utr:v('utr')||null,p_note:v('note')||null,p_due:v('due')||null})
+    :await dealCall('upload_deal_save',{p_id:dealId,p_login:null,p_product:null,p_year:null,p_deal:Number(v('deal')),p_got:Number(v('got')),p_due:v('due')||null});
+  b.disabled=false;if(ok){drawDeal();msg(Number(ok.balance)>0?`Save ho gaya · Baaki ${money(ok.balance)}`:'Poora payment mil gaya ✓')}
+});
+$('dealBody').addEventListener('click',async e=>{const b=e.target.closest('[data-undo]');if(!b||!confirm('Ye kist hatayein? Baaki rakam wapas badh jayegi.'))return;b.disabled=true;if(await dealCall('upload_deal_undo',{p_kist:Number(b.dataset.undo)})){drawDeal();msg('Kist hata di')}else b.disabled=false});
+function dueList(){
+  const q=$('dueQ').value.trim().toLowerCase(),f=$('dueF').value;
+  return state.deals.filter(d=>(f==='done'?!d.bal:f==='late'?d.bal&&dueInfo(d).alert:d.bal>0)&&(!q||[d.r.op_name,d.r.op_no,d.r.login_id,d.r.purpose,d.r.bank_pacs].join(' ').toLowerCase().includes(q))).sort(dueSort);
+}
+function waDue(d){
+  const n=mobileKey(d.r.op_no);if(!/^[6-9]\d{9}$/.test(n))return '';const upi=String(state.settings.upi_id||'').trim();
+  return `https://wa.me/91${n}?text=${encodeURIComponent(`Namaste ${d.r.op_name||''} ji,\nLogin ID ${d.r.login_id} (${[d.r.purpose,d.r.season].filter(Boolean).join(', ')}) ka hisaab:\nTotal: ${money(d.deal)}\nMila: ${money(d.got)}\nBaaki: ${money(d.bal)}${d.due?`\nTareekh: ${dmy(d.due)}`:''}${upi?`\nUPI: ${upi}`:''}\nKripya baaki payment kar dein. Dhanyavaad.`)}`;
+}
+function renderDues(){
+  if(state.tab!=='dues')return;
+  if(!state.dealOk){$('duesBody').innerHTML=`<div class="empty">${esc(NO_DEAL)}</div>`;return}
+  const all=state.deals.filter(d=>d.bal>0),list=dueList(),late=all.filter(d=>dueInfo(d).alert),sum=a=>a.reduce((n,d)=>n+d.bal,0);
+  $('duesBody').innerHTML=`<div class="hist-sum"><span class="chip">Kul baaki: <b class="bad">${money(sum(all))}</b></span><span class="chip">ID: <b>${all.length}</b></span><span class="chip">Turant maangein: <b class="bad">${late.length} · ${money(sum(late))}</b></span></div>`
+    +(list.length?`<div class="hist-scroll"><table class="etable due-t"><thead><tr><th>Operator / Login ID</th><th class="r">Baaki</th><th>Due Date</th><th></th><th class="r">Total Deal</th><th class="r">Mila</th><th>Tool</th><th>Last Payment</th></tr></thead><tbody>${list.map(d=>{const i=dueInfo(d),w=waDue(d);return `<tr><td><b>${esc(d.r.op_name||'Operator not set')}</b>${d.r.op_no?`<small>Mob: ${esc(d.r.op_no)}</small>`:''}<small>ID: ${esc(d.r.login_id)}</small></td><td class="r nw"><b class="${d.bal?'deal-bal':'deal-full'}">${money(d.bal)}</b></td><td><span class="due-tag ${i.cls}">${esc(i.text)}</span></td><td class="due-act"><button type="button" class="btn green sm" onclick="openDeal(${Number(d.r.id)})">${d.bal?'+ Kist':'Dekhein'}</button>${d.bal&&w?`<a class="btn soft sm" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</td><td class="r nw">${money(d.deal)}</td><td class="r nw">${money(d.got)}</td><td>${esc(d.r.purpose||'—')}<small>${esc(d.r.season||'')}</small></td><td class="nw">${d.last?dmy(d.last):'—'}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">${$('dueQ').value||$('dueF').value!=='due'?'Koi record nahi mila':'Kisi ka payment baaki nahi hai. Kist wali ID Users page ke "₹ Kist" button se jodein.'}</div>`);
+}
+$('dueQ').addEventListener('input',renderDues);$('dueF').addEventListener('change',renderDues);
+$('dueExcel').onclick=()=>{
+  const list=dueList();if(!list.length){msg('No records found');return}
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,sheet(list.map(d=>({'Operator Name':d.r.op_name||'','Operator Mobile No.':d.r.op_no||'','Login ID':d.r.login_id,'Tool':d.r.purpose||'','Season / Financial Year':d.r.season||'','Total Deal':d.deal,'Mila':d.got,'Baaki':d.bal,'Due Date':dmy(d.due),'Status':dueInfo(d).text,'Last Payment':dmy(d.last)}))),'Payment Dues');
+  XLSX.utils.book_append_sheet(wb,sheet(list.flatMap(d=>[...(Number(d.r.amount)>0?[d.r]:[]),...d.kids].map((x,n)=>({'Login ID':d.r.login_id,'Operator Name':d.r.op_name||'','Kist No.':n+1,'Date':dmy(x.pay_date),'Amount':Number(x.amount||0),'UTR':x.utr||'','Note':x.remarks||''})))),'Kist Details');
+  XLSX.writeFile(wb,`KRP_Payment_Dues_${dmy(istDay(new Date()))}.xlsx`);
+};
+// Alert: menu par ginti, aur din mein ek baar popup
+function dueAlerts(){
+  const all=state.deals.filter(d=>d.bal>0),hot=all.filter(d=>dueInfo(d).alert).sort(dueSort),b=$('dueBadge');
+  b.textContent=hot.length||all.length;b.classList.toggle('hidden',!all.length);b.classList.toggle('hot',!!hot.length);b.title=hot.length?`${hot.length} ID se turant lena hai`:`${all.length} ID par baaki`;
+  if(!hot.length||state.tab==='dues'||document.querySelector('.modal.open'))return;
+  const day=istDay(new Date());let seen=state.dueSeen;try{seen=localStorage.getItem('krp_due_popup')||seen}catch{}
+  if(seen===day)return;state.dueSeen=day;try{localStorage.setItem('krp_due_popup',day)}catch{}
+  $('duePopupText').textContent=`${hot.length} ID se kul ${money(hot.reduce((n,d)=>n+d.bal,0))} lena hai:`;
+  $('duePopupList').innerHTML=hot.slice(0,6).map(d=>`<li><b>${esc(d.r.op_name||d.r.login_id)}</b> · ${esc(d.r.login_id)} · <b class="deal-bal">${money(d.bal)}</b> <span class="muted">${esc(dueInfo(d).text)}</span></li>`).join('')+(hot.length>6?`<li class="muted">...aur ${hot.length-6}</li>`:'');
+  $('duePopup').classList.add('open');
+}
+$('duePopupGo').onclick=()=>{$('duePopup').classList.remove('open');selectTab('dues')};
 
 // ---------- SECRET CODE ----------
 let keyId='';
@@ -1036,10 +1174,11 @@ window.makeInvoice=async(m,p,y)=>{
   await load(true);
   const r=state.summary.find(x=>x.mobile===m&&x.product===p&&x.fin_year===y)||{};
   const st=state.settings,pr=prod(p),amount=Number(lic.amount??r.amount??pr.amount??0);
-  const paid=lic.status==='active';
+  const deal=state.dealOf?.[state.mainOf?.[lic.id]?.id]||null,bal=deal?deal.bal:lic.status==='active'?0:amount,ask=bal||amount;
+  const paid=lic.status==='active'&&!bal,partly=!!(deal&&bal&&deal.got);
   const link=(()=>{if(!st.upi_id||!(amount>0))return '';const enc=encodeURIComponent;
     const note=[String(pr.label||'').replace(/\//g,'-'),shortYear(y),m,lic.invoice_no].filter(Boolean).join(' ');
-    return `upi://pay?pa=${st.upi_id.trim()}&pn=${enc(st.payee_name||'')}&am=${amount.toFixed(2)}&cu=INR&tn=${enc(note)}`})();
+    return `upi://pay?pa=${st.upi_id.trim()}&pn=${enc(st.payee_name||'')}&am=${ask.toFixed(2)}&cu=INR&tn=${enc(note)}`})();
   const qr=link?await QRCode.toDataURL(link,{width:420,margin:1}):'';
   const desc=`${String(pr.label||p).split('/').join(' / ')} ID, YEAR ${shortYear(y)}`;
   const terms=String(st.terms||'').split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
@@ -1077,7 +1216,7 @@ td{padding:11px 10px;border-bottom:1px solid #e6ebf2}th:last-child,td:last-child
 <div class="page">
   <div class="row head"><div class="biz">${esc(st.biz_name||st.payee_name||'')}</div>
     <div class="title"><h1>INVOICE</h1><div>Invoice #: ${esc(lic.invoice_no)}</div><div>Date: ${esc(lic.invoice_date||'')}</div>
-      <span class="badge ${paid?'paid':lic.status==='inactive'?'inactive':'pending'}">${paid?'PAID':lic.status==='inactive'?'INACTIVE':'PAYMENT PENDING'}</span></div></div>
+      <span class="badge ${paid?'paid':lic.status==='inactive'?'inactive':'pending'}">${paid?'PAID':lic.status==='inactive'?'INACTIVE':partly?'PARTIALLY PAID':'PAYMENT PENDING'}</span></div></div>
   <hr>
   <div class="row">
     <div class="party"><b>From:</b><br>${esc(st.biz_name||st.payee_name||'')}<br>${esc(st.biz_address||'').replace(/\n/g,'<br>')}${st.biz_phones?`<br>Phone: ${esc(st.biz_phones)}`:''}</div>
@@ -1086,11 +1225,11 @@ td{padding:11px 10px;border-bottom:1px solid #e6ebf2}th:last-child,td:last-child
   <hr>
   <table><thead><tr><th>Description / Purpose</th><th>Amount</th></tr></thead><tbody>
     <tr><td>${esc(desc)}</td><td>${inr(amount)}</td></tr>
-    ${paid&&lic.payment_ref?`<tr><td style="color:#53617a">Payment received · UTR ${esc(lic.payment_ref)}${lic.activated_at?' · '+esc(new Date(lic.activated_at).toLocaleDateString('en-IN')):''}</td><td style="color:#08753b">${inr(amount)}</td></tr>`:''}
+    ${deal?[...(Number(deal.r.amount)>0?[deal.r]:[]),...deal.kids].map(x=>`<tr><td style="color:#53617a">Payment received${x.utr?' · UTR '+esc(x.utr):''} · ${esc(dmy(x.pay_date))}</td><td style="color:#08753b">${inr(x.amount)}</td></tr>`).join(''):paid&&lic.payment_ref?`<tr><td style="color:#53617a">Payment received · UTR ${esc(lic.payment_ref)}${lic.activated_at?' · '+esc(new Date(lic.activated_at).toLocaleDateString('en-IN')):''}</td><td style="color:#08753b">${inr(amount)}</td></tr>`:''}
   </tbody></table>
   <div class="total">Total Invoice Amount: Rs. ${Number(amount).toLocaleString('en-IN',{minimumFractionDigits:2})}</div>
-  ${paid?`<div class="right" style="font-size:13px;color:#08753b;font-weight:700">Balance Due: Rs. 0.00</div>`:`<div class="right" style="font-size:13px;color:#9a6800;font-weight:700">Balance Due: Rs. ${Number(amount).toLocaleString('en-IN',{minimumFractionDigits:2})}</div>`}
-  ${qr?`<div class="pay"><img src="${qr}" alt="UPI QR"><div><h3>${paid?'UPI QR':'Scan &amp; Pay'} · ${inr(amount)}</h3><p>UPI ID: <b>${esc(st.upi_id)}</b></p><p>${esc(st.payee_name||'')}</p><p style="color:#53617a">Note mein Login ID ${esc(m)} aur invoice no. apne aap aata hai.</p></div></div>`:''}
+  ${paid?`<div class="right" style="font-size:13px;color:#08753b;font-weight:700">Balance Due: Rs. 0.00</div>`:`<div class="right" style="font-size:13px;color:#9a6800;font-weight:700">Balance Due: Rs. ${Number(bal).toLocaleString('en-IN',{minimumFractionDigits:2})}</div>`}
+  ${qr?`<div class="pay"><img src="${qr}" alt="UPI QR"><div><h3>${paid?'UPI QR':'Scan &amp; Pay'} · ${inr(ask)}</h3><p>UPI ID: <b>${esc(st.upi_id)}</b></p><p>${esc(st.payee_name||'')}</p><p style="color:#53617a">Note mein Login ID ${esc(m)} aur invoice no. apne aap aata hai.</p></div></div>`:''}
   <div class="sign"><b>Authorized Signatory</b>Digital invoice · signature not required.</div>
   ${terms.length?`<hr><div class="terms"><h4>TERMS &amp; CONDITIONS</h4><ol>${terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}
 </div></body></html>`;
@@ -1243,7 +1382,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.m
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 ['search','fProduct','fStatus'].forEach(id=>$(id).addEventListener('input',render));function addSearchClear(input){if(!input||input.dataset.clearReady)return;input.dataset.clearReady='1';const wrap=document.createElement('span');wrap.className='search-clear-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);const clear=document.createElement('button');clear.type='button';clear.className='search-clear-btn';clear.setAttribute('aria-label','Clear search');clear.title='Clear search';clear.textContent='×';wrap.appendChild(clear);const sync=()=>wrap.classList.toggle('has-value',Boolean(input.value));input.addEventListener('input',sync);clear.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));sync();input.focus()});sync()}document.querySelectorAll('input[placeholder*="Search"],input[placeholder*="search"],input[type="search"]').forEach(addSearchClear);
 $('fYear').addEventListener('change',()=>{$('dashYear').value=$('fYear').value;render()});$('dashYear').addEventListener('change',()=>{$('fYear').value=$('dashYear').value;render()});
-function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;eid.more=0;eid.data=null;hist.key='';hist.shown=HIST_STEP;render();if(t==='hist')fetchRegister().then(r=>{if(r){state.register=r;if(state.tab==='hist')renderHist()}})}
+function selectTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));state.tab=t;eid.more=0;eid.data=null;hist.key='';hist.shown=HIST_STEP;render();if(t==='hist'||t==='dues')refreshRegister()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
 $('showAcked').addEventListener('change',render);
 {let t=new URLSearchParams(location.search).get('tab');if(t==='settings')t='payment';if(t&&document.querySelector(`.tab[data-tab="${t}"]`)){state.tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}}
