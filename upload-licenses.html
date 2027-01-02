@@ -25,6 +25,8 @@ body.krp-page .hist-a{border:0!important;background:none!important;box-shadow:no
 .deal-f{border:1px solid var(--krp-line);border-radius:12px;padding:13px 14px;margin-top:14px;background:var(--krp-field)}.deal-f h3{margin:0 0 9px!important;font-size:15.5px}
 :is(.deal-bal,.deal-full,.deal-got,.due-tag,.id-op):not(#x):not(#y):not(#z):not(#w){-webkit-text-fill-color:currentColor!important}
 html.krp-dark-theme body.krp-page :is(.panel,.modal) :is(.chip,.chip b,.sbig b,.sbig small,.muted,.muted b,.hist-scroll th,.hist-scroll td,.hist-scroll small):not(#x):not(#y):not(#z):not(.btn){-webkit-text-fill-color:currentColor!important}
+.ver{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:6px;font-size:12px;line-height:1.6;font-weight:650;background:var(--krp-soft);color:var(--krp-accent)}.ver.old{background:#fff0d2;color:#8a5a00}html.krp-dark-theme .ver.old{background:#46361c;color:#ffd894}.ver.none{background:transparent;padding-left:0;font-weight:500;color:var(--krp-muted)}.ver:not(#x):not(#y):not(#z):not(#w){-webkit-text-fill-color:currentColor!important}
+.ver-sum{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13px;padding:2px 3px;color:var(--krp-text)}.ver-sum .ver{margin:0}
 .eid-hd{display:flex;align-items:center;gap:8px;padding:2px 3px}.eid-hd b{font-size:14px;color:var(--krp-text)}.eid-hd span{font-size:12.5px;color:var(--krp-muted)}.eid-dot{width:10px;height:10px;border-radius:50%;background:var(--krp-line)}.eid-dot.on{background:#22c58b;box-shadow:0 0 0 4px #22c58b33}
 .eid-more{width:100%}
 /* ---- Dark: andar ki report / form saaf padhne ke liye (light mein kuch nahi badalta) ---- */
@@ -446,7 +448,7 @@ async function load(silent=false){
   }
 }
 async function loadInner(silent=false){
-  const [sum,ent,set,pro,alr,asg,pyr,packs,pays,reg]=await Promise.all([
+  const [sum,ent,set,pro,alr,asg,pyr,packs,pays,reg,ver]=await Promise.all([
     client.from('upload_summary').select('*').order('last_upload',{ascending:false,nullsFirst:false}),
     client.from('upload_entry_totals').select('mobile,purpose,fin_year,already_count').gt('already_count',0),
     client.from('upload_settings').select('*').eq('id',1).maybeSingle(),
@@ -456,7 +458,8 @@ async function loadInner(silent=false){
     client.from('upload_product_years').select('*'),
     client.from('upload_licenses').select('id,paid_limit,renew_due'),
     client.from('upload_payments').select('*').order('closed_at',{ascending:false}),
-    fetchRegister()
+    fetchRegister(),
+    getVersions()
   ]);
   state.packs=Object.fromEntries(((packs&&!packs.error&&packs.data)||[]).map(x=>[x.id,x]));
   state.payments=(pays&&!pays.error&&pays.data)||[];state.register=reg;buildDeals();
@@ -465,7 +468,7 @@ async function loadInner(silent=false){
   state.alerts=alr.error?[]:(alr.data||[]);
   const err=sum.error||set.error||pro.error;
   if(err){msg(/does not exist|schema cache|column/i.test(err.message)?'Supabase mein naya supabase-upload-licenses.sql run karein.':err.message);return}
-  state.summary=sum.data||[];state.hasAlready=!ent.error;state.settings=set.data||{};state.products=pro.data||[];addAlready((!ent.error&&ent.data)||[]);
+  state.summary=sum.data||[];state.hasAlready=!ent.error;state.settings=set.data||{};state.products=pro.data||[];setVersions(ver);addAlready((!ent.error&&ent.data)||[]);
   const opts=state.products.map(p=>`<option value="${esc(p.code)}">${esc(p.label)}${p.active?'':' (off)'}</option>`).join('');
   const keep=(id,first)=>{const v=$(id).value;$(id).innerHTML=first+opts;if([...$(id).options].some(o=>o.value===v))$(id).value=v};
   keep('fProduct','<option value="">All Products</option>');keep('mProduct','');keep('previewProduct','');
@@ -697,7 +700,7 @@ function card(r){
     ?`<button class="btn red sm" onclick="quickSet(${k},'inactive')">Deactivate</button>`
     :`<button class="btn green sm" onclick="openLicense(${k},'active')">Activate</button>`;
   return `<article class="card">
-    <div><span class="user-id-line"><strong>${esc(r.mobile)}</strong><i class="user-live-dot ${r.license_status==='active'?'online':'offline'}" title="${r.license_status==='active'?'Active':'Offline'}"></i></span><span class="muted">Last upload: ${fmt(r.last_upload)}</span>${[r.district,r.login_state,r.bank_pacs,r.crop].some(Boolean)?`<span class="muted">${esc([r.district,r.login_state].filter(Boolean).join(', '))}${r.bank_pacs?' · '+esc(r.bank_pacs):''}${r.crop?' · '+esc(r.crop):''}</span>`:''}${r.last_login?`<span class="muted">Excel login: ${fmt(r.last_login)}</span>`:''}${isLocked(r.mobile,r.product,r.fin_year)?`<span class="locktag">📌 Excel lock: ${esc(shortYear(r.fin_year))}</span>`:''}</div>
+    <div><span class="user-id-line"><strong>${esc(r.mobile)}</strong><i class="user-live-dot ${r.license_status==='active'?'online':'offline'}" title="${r.license_status==='active'?'Active':'Offline'}"></i></span><span class="muted">Last upload: ${fmt(r.last_upload)}</span>${verTags(r.mobile,r.product)}${[r.district,r.login_state,r.bank_pacs,r.crop].some(Boolean)?`<span class="muted">${esc([r.district,r.login_state].filter(Boolean).join(', '))}${r.bank_pacs?' · '+esc(r.bank_pacs):''}${r.crop?' · '+esc(r.crop):''}</span>`:''}${r.last_login?`<span class="muted">Excel login: ${fmt(r.last_login)}</span>`:''}${isLocked(r.mobile,r.product,r.fin_year)?`<span class="locktag">📌 Excel lock: ${esc(shortYear(r.fin_year))}</span>`:''}</div>
     <div><span class="purpose">${esc(r.title||`${r.product_label}: ${shortYear(r.fin_year)}`)}</span><span class="muted">${esc(r.breakdown||'')}</span></div>
     <div><strong>${r.ok.toLocaleString('en-IN')} <small class="muted" style="display:inline">success</small></strong>${r.already?`<span class="muted">${r.already.toLocaleString('en-IN')} already insured (not in limit)</span>`:''}<span class="muted">${r.bad} failed · free ${free}${Number(r.extra_free)>0?`<b class="extra">+${Number(r.extra_free)}</b>`:''}</span><div class="quota-mini"><div class="quota-track" role="progressbar" aria-label="Entries used" aria-valuenow="${Math.min(used,limit)}" aria-valuemin="0" aria-valuemax="${Math.max(1,limit)}"><i style="width:${pct}%"></i></div><small>${unlimited?'Paid · no account limit':`${remaining} of ${limit} ${kind} remaining`}</small>${renew?'<small style="display:block;color:#b45309;font-weight:700">Limit poori - dobara payment</small>':''}</div></div>
     <div><span class="pill ${esc(r.license_status)}">${esc(r.license_status)}</span><span class="muted">${r.activated_at?'Active: '+fmt(r.activated_at):r.requested_at?'Request: '+fmt(r.requested_at):''}</span></div>
@@ -764,10 +767,30 @@ function idGroups(rows){
 // Success ratio = success / (success + failed)
 function ratio(s,f){const t=s+f;if(!t)return '—';const r=Math.round(s/t*1000)/10;return Math.min(f?99.9:100,Math.max(s?0.1:0,r))+'%'}
 function opOf(mobile,year){const a=state.summary.filter(r=>r.mobile===mobile&&r.customer_name);return (a.find(r=>r.fin_year===year)||a[0]||{}).customer_name||''}
+// ---------- Excel file ka version (v26) ----------
+const getVersions=()=>client.from('upload_app_versions').select('*').order('last_seen',{ascending:false}).limit(1000);
+function setVersions({data,error}){
+  state.verOk=!error;state.versions=data||[];state.verTop={};
+  state.versions.forEach(v=>{const c=verTool(v.purpose);if(verCmp(v.version,state.verTop[c])>0)state.verTop[c]=v.version});
+}
+const verTool=p=>productOfPurpose(p).code||p;
+function verCmp(a,b){if(!b)return 1;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<6;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+// Har tool ka sabse naya dekha gaya version (ID ne aakhri baar kya chalaya)
+function versOf(mobile,product){const seen={};(state.versions||[]).forEach(v=>{const c=verTool(v.purpose);if(v.login_id===mobile&&(!product||c===product)&&!seen[c])seen[c]=v});return Object.entries(seen).map(([c,v])=>({...v,tool:c,old:verCmp(v.version,state.verTop[c])<0}))}
+function verTags(mobile,product){
+  if(!state.verOk)return '';const a=versOf(mobile,product);
+  return a.length?a.map(v=>`<span class="ver ${v.old?'old':''}" title="${esc(prod(v.tool).label||v.tool)} · aakhri baar ${esc(fmt(v.last_seen))} · ye version ${esc(fmt(v.first_seen))} se">${a.length>1?esc(prod(v.tool).label||v.tool)+' ':''}v${esc(v.version)}${v.old?' · purana':''}</span>`).join(' '):'<span class="ver none" title="Is ID ne abhi tak version bhejne wali nayi Excel nahi chalayi">Version: —</span>';
+}
+const verText=(mobile,product)=>versOf(mobile,product).map(v=>'v'+v.version+(v.old?' (purana)':'')).join(', ');
+function verSummary(){
+  if(!state.verOk||!state.versions.length)return '';
+  const m={};state.versions.forEach(v=>{const c=verTool(v.purpose),k=c+'|'+v.version;(m[k]??={c,v:v.version,ids:new Set()}).ids.add(v.login_id)});
+  return `<div class="ver-sum"><b>Excel version:</b> ${Object.values(m).sort((a,b)=>a.c.localeCompare(b.c)||verCmp(b.v,a.v)).slice(0,12).map(x=>`<span class="ver ${verCmp(x.v,state.verTop[x.c])<0?'old':''}">${esc(prod(x.c).label||x.c)} v${esc(x.v)} — ${x.ids.size} ID</span>`).join(' ')}</div>`;
+}
 function idRow(g){
   const purposes=Object.keys(g.by).sort();
   return `<article class="idrow" data-entry-mobile="${esc(g.mobile)}" data-entry-year="${esc(g.fin_year)}" role="button" tabindex="0">
-    <div><strong>${esc(g.mobile)}</strong>${opOf(g.mobile,g.fin_year)?`<span class="id-op">${esc(opOf(g.mobile,g.fin_year))}</span>`:''}<span class="muted">Last: ${fmt(g.last)}</span></div>
+    <div><strong>${esc(g.mobile)}</strong>${opOf(g.mobile,g.fin_year)?`<span class="id-op">${esc(opOf(g.mobile,g.fin_year))}</span>`:''}<span class="muted">Last: ${fmt(g.last)}</span>${verTags(g.mobile)}</div>
     <div><strong>${esc(shortYear(g.fin_year))}</strong><span class="muted">Year · Purpose: ${esc(purposes.join(' · ')||'—')}</span></div>
     <div class="sbig"><b class="ok">${g.s.toLocaleString('en-IN')}</b> <small>success</small> <span class="sep">·</span> <b class="bad">${g.f.toLocaleString('en-IN')}</b> <small>failed</small></div>
     <div class="ratio" title="${g.s} success / ${g.s+g.f} total"><div><b>${ratio(g.s,g.f)}</b> <small>success ratio</small></div><i><u style="width:${g.s+g.f?g.s/(g.s+g.f)*100:0}%"></u></i></div>
@@ -783,6 +806,7 @@ async function fetchEntryIds(){
   if(state.tab!=='entries')return;
   const key=eidKey(),q=$('search').value.trim(),seq=++eid.seq;
   if(key!==eid.key){eid.key=key;eid.more=0;eid.data=null;drawEntryIds()}
+  const vers=getVersions();
   const more=q?Math.max(eid.more,MORE_STEP):eid.more;   // search sab IDs mein
   let {data,error}=await client.rpc('upload_entry_ids',{p_q:q||null,p_product:$('fProduct').value||null,p_year:$('fYear').value||null,p_live:LIVE_MIN,p_more:more});
   if(error&&/upload_entry_ids|schema cache|does not exist/i.test(error.message)){   // v24 SQL abhi nahi chali
@@ -790,7 +814,7 @@ async function fetchEntryIds(){
     const all=idGroups(filtered(r.data||[],true)),cut=Date.now()-LIVE_MIN*60000,live=g=>new Date(g.last).getTime()>=cut,old=all.filter(g=>!live(g));
     data={live:all.filter(live),older:old.slice(0,more),older_total:old.length};
   }
-  if(seq!==eid.seq)return;
+  const vr=await vers;if(seq!==eid.seq)return;setVersions(vr);
   eid.error=error?error.message:'';if(!error)eid.data=data;
   $('lastUpd').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',second:'2-digit'});
   drawEntryIds();
@@ -800,7 +824,7 @@ function drawEntryIds(){
   const d=eid.key===eidKey()?eid.data:null;
   if(!d){$('list').innerHTML=`<div class="empty">${esc(eid.error||'Loading...')}</div>`;return}
   const left=Math.max(0,Number(d.older_total||0)-d.older.length),n=x=>Number(x).toLocaleString('en-IN');
-  $('list').innerHTML=`<div class="eid-hd"><i class="eid-dot ${d.live.length?'on':''}"></i><b>Live now: ${n(d.live.length)}</b><span>last ${LIVE_MIN} minutes</span></div>`
+  $('list').innerHTML=verSummary()+`<div class="eid-hd"><i class="eid-dot ${d.live.length?'on':''}"></i><b>Live now: ${n(d.live.length)}</b><span>last ${LIVE_MIN} minutes</span></div>`
     +(d.live.length?d.live.map(idRow).join(''):`<div class="empty">No ID is live right now.</div>`)
     +(d.older.length?`<div class="eid-hd"><b>Earlier IDs</b><span>${n(d.older.length)} of ${n(d.older_total)}</span></div>`+d.older.map(idRow).join(''):'')
     +(left?`<button type="button" class="btn soft eid-more" id="eidMore">More (${n(left)}) ↓</button>`:'');
@@ -827,7 +851,7 @@ async function loadEntries(){
   if(error){$('entBody').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
   ent.rows.push(...(data||[]));ent.done=(data||[]).length<ent.page;
   const months=Number(state.settings.retention_months||0);
-  $('entBody').innerHTML=ent.rows.length?`<table class="etable"><thead><tr><th>Time</th><th>Account No. / Loan Application No.</th><th>Claim ID</th><th>Remarks</th><th>Result / Status</th></tr></thead><tbody>${ent.rows.map(r=>`<tr class="${isOk(r)?'s':'f'}"><td class="nw">${fmtS(r.created_at)}</td><td class="app">${esc(r.app_no||'—')}</td><td class="app">${esc(r.claim_id||'—')}</td><td class="rem">${esc(r.remark||'—')}</td><td>${resPill(isOk(r))}</td></tr>`).join('')}</tbody></table>${ent.done&&months?`<p class="muted" style="text-align:center">${months} mahine se purani detail entries apne aap hat jaati hain (ginti upar bani rehti hai).</p>`:''}`:`<div class="empty">Detail entries nahi hain${months?` (${months} mahine se purani hat chuki hongi)`:''}. Ginti upar dikh rahi hai.</div>`;
+  $('entBody').innerHTML=ent.rows.length?`<table class="etable"><thead><tr><th>Time</th><th>Account No. / Loan Application No.</th><th>Claim ID</th><th>Remarks</th><th>Result / Status</th>${state.verOk?'<th>Version</th>':''}</tr></thead><tbody>${ent.rows.map(r=>`<tr class="${isOk(r)?'s':'f'}"><td class="nw">${fmtS(r.created_at)}</td><td class="app">${esc(r.app_no||'—')}</td><td class="app">${esc(r.claim_id||'—')}</td><td class="rem">${esc(r.remark||'—')}</td><td>${resPill(isOk(r))}</td>${state.verOk?`<td class="nw">${r.app_version?'v'+esc(r.app_version):'—'}</td>`:''}</tr>`).join('')}</tbody></table>${ent.done&&months?`<p class="muted" style="text-align:center">${months} mahine se purani detail entries apne aap hat jaati hain (ginti upar bani rehti hai).</p>`:''}`:`<div class="empty">Detail entries nahi hain${months?` (${months} mahine se purani hat chuki hongi)`:''}. Ginti upar dikh rahi hai.</div>`;
   $('entMore').classList.toggle('hidden',ent.done);
 }
 $('entMore').onclick=loadEntries;
@@ -839,7 +863,7 @@ $('entExport').onclick=async()=>{
 };
 function totalsRows(groups){
   const purposes=[...new Set(groups.flatMap(g=>Object.keys(g.by)))].sort();
-  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Operator Name':opOf(g.mobile,g.fin_year),'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f,'Already Insured (Success mein)':g.a||0,'Success Ratio':ratio(g.s,g.f)};
+  return groups.map(g=>{const o={'Mobile / Login ID':g.mobile,'Operator Name':opOf(g.mobile,g.fin_year),'Excel Version':verText(g.mobile),'Year':g.fin_year,'Total Success':g.s,'Total Failed':g.f,'Already Insured (Success mein)':g.a||0,'Success Ratio':ratio(g.s,g.f)};
     purposes.forEach(p=>{o[`${p} Success`]=g.by[p]?.s||0;o[`${p} Failed`]=g.by[p]?.f||0});o['Pehli entry']=xdt(g.first);o['Aakhri entry']=xdt(g.last);return o});
 }
 
@@ -882,13 +906,13 @@ function totals(s=state.summary){
 const xdt=v=>v?new Date(v).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'}):'';
 function licenseRows(rows){
   return rows.map(r=>({'Mobile / Login ID':r.mobile,'Product':r.product_label||prod(r.product).label||r.product,'Year':r.fin_year,
-    'Status':String(r.license_status||'').toUpperCase(),'Success Entries':r.ok,'Already Insured (limit mein nahi)':r.already,'Extra Free':Number(r.extra_free||0),'Failed Entries':r.bad,
+    'Status':String(r.license_status||'').toUpperCase(),'Excel Version':verText(r.mobile,r.product),'Success Entries':r.ok,'Already Insured (limit mein nahi)':r.already,'Extra Free':Number(r.extra_free||0),'Failed Entries':r.bad,
     'Breakdown':r.breakdown||'','Amount (₹)':Number(r.amount??prod(r.product).amount??0),'User UTR':r.user_utr||'','UTR Submitted':xdt(r.utr_submitted_at),
     'Paid UTR / Ref':r.payment_ref||'','Invoice No.':r.invoice_no||'','Operator Name':r.customer_name||'','Operator Contact No.':r.customer_phone||'','State':r.customer_state||'','Activated At':xdt(r.activated_at),'Requested At':xdt(r.requested_at),'Last Upload':xdt(r.last_upload),'Note':r.admin_note||'','District':r.district||'','Bank/Pacs':r.bank_pacs||'','Crop':r.crop||'','Excel Login':xdt(r.last_login)}));
 }
 function entryRows(rows){
   return rows.map(r=>({'Time':xdt(r.created_at),'Mobile / Login ID':r.mobile,'Purpose':r.purpose,'Year':r.fin_year,'Application No.':r.app_no||'',
-    'Result':isOk(r)?'Success':'Failed','Claim ID':r.claim_id||'','Remark':r.remark||''}));
+    'Result':isOk(r)?'Success':'Failed','Claim ID':r.claim_id||'','Remark':r.remark||'','Excel Version':r.app_version||''}));
 }
 function sheet(rows){const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{'':'No records found'}]);
   const keys=Object.keys(rows[0]||{'':''});ws['!cols']=keys.map(k=>({wch:Math.min(45,Math.max(k.length,...rows.slice(0,300).map(r=>String(r[k]??'').length))+2)}));return ws}
